@@ -1,0 +1,6 @@
+target/
+html/
+latex/
+*.class
+*.dat
+nbproject/private/

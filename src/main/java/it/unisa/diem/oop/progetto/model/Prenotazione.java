@@ -1,14 +1,7 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 /**
  * @file Prenotazione.java
  * @brief Rappresenta una prenotazione universitaria di un'aula.
  */
-
 package it.unisa.diem.oop.progetto.model;
 
 import java.io.Serializable;
@@ -19,12 +12,7 @@ import java.time.LocalTime;
  * @class Prenotazione
  * @brief Modella una prenotazione (singola o parte di una serie ricorrente settimanale) di un'aula.
  */
-
-/**
- *
- * @author gromp
- */
-public class Prenotazione implements Serializable{
+public class Prenotazione implements Serializable {
 
     private Aula aula;
     private Docente docente;
@@ -36,8 +24,10 @@ public class Prenotazione implements Serializable{
     private LocalDate dataFineRicorrenza;
 
     /**
-     * Costruisce una nuova prenotazione singola.
+     * @brief Costruisce una nuova prenotazione singola (non ricorrente).
      *
+     * @pre aula, docente, tipoAttivita, data, oraInizio e oraFine non null;
+     *      denominazione non nulla/vuota; oraFine successiva a oraInizio.
      * @param aula          aula prenotata
      * @param docente       docente responsabile
      * @param tipoAttivita  tipologia dell'attivita
@@ -45,6 +35,8 @@ public class Prenotazione implements Serializable{
      * @param data          data della prenotazione
      * @param oraInizio     ora di inizio
      * @param oraFine       ora di fine
+     * @throws IllegalArgumentException se un parametro obbligatorio e' nullo/vuoto
+     *                                  o se oraFine non e' successiva a oraInizio
      */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita,
                         String denominazione, LocalDate data,
@@ -52,8 +44,11 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Costruisce una nuova prenotazione con ricorrenza settimanale.
+     * @brief Costruisce una nuova prenotazione con eventuale ricorrenza settimanale.
      *
+     * @pre aula, docente, tipoAttivita, data, oraInizio e oraFine non null;
+     *      denominazione non nulla/vuota; oraFine successiva a oraInizio;
+     *      se dataFineRicorrenza != null, non deve precedere data.
      * @param aula               aula prenotata
      * @param docente            docente responsabile
      * @param tipoAttivita       tipologia dell'attivita
@@ -62,6 +57,7 @@ public class Prenotazione implements Serializable{
      * @param oraInizio          ora di inizio
      * @param oraFine            ora di fine
      * @param dataFineRicorrenza data di termine della ricorrenza (null se singola)
+     * @throws IllegalArgumentException se i vincoli sui parametri o sull'intervallo temporale sono violati
      */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita,
                         String denominazione, LocalDate data,
@@ -70,37 +66,42 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Indica se la prenotazione appartiene a una serie ricorrente.
+     * @brief Indica se la prenotazione appartiene a una serie ricorrente.
      *
-     * @return true se ricorrente, false se singola
+     * @return true se dataFineRicorrenza != null, false se singola
      */
     public boolean isRicorrente() {
         return false;
     }
-/**
-     * Verifica se la fascia oraria di questa prenotazione si sovrappone a un intervallo dato.
+
+    /**
+     * @brief Verifica se la fascia oraria di questa prenotazione si sovrappone a un intervallo dato.
      *
+     * Due fasce orarie adiacenti (es. 10:00-11:00 e 11:00-12:00) non sono considerate sovrapposte.
+     *
+     * @pre altraData != null, altroInizio != null, altraFine != null
      * @param altraData   data da confrontare
      * @param altroInizio ora di inizio da confrontare
      * @param altraFine   ora di fine da confrontare
-     * @return true se vi e' sovrapposizione temporale, false altrimenti
+     * @return true se la data coincide e gli intervalli orari si intersecano, false altrimenti
      */
     public boolean siSovrapponeA(LocalDate altraData, LocalTime altroInizio, LocalTime altraFine) {
         return false;
     }
 
     /**
-     * Verifica se questa prenotazione appartiene alla stessa serie ricorrente di un'altra.
+     * @brief Verifica se questa prenotazione appartiene alla stessa serie ricorrente di un'altra.
      *
      * @param altra prenotazione da confrontare
-     * @return true se appartengono alla stessa serie, false altrimenti
+     * @return true se entrambe sono ricorrenti e condividono aula, docente, attivita,
+     *         fascia oraria, giorno della settimana e data di fine ricorrenza; false altrimenti
      */
     public boolean stessaSerieDi(Prenotazione altra) {
         return false;
     }
 
     /**
-     * Restituisce l'aula prenotata.
+     * @brief Restituisce l'aula prenotata.
      *
      * @return aula della prenotazione
      */
@@ -109,15 +110,17 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna l'aula prenotata.
+     * @brief Aggiorna l'aula prenotata.
      *
+     * @pre aula != null
      * @param aula nuova aula
+     * @throws IllegalArgumentException se aula e' null
      */
     public void setAula(Aula aula) {
     }
 
     /**
-     * Restituisce il docente responsabile della prenotazione.
+     * @brief Restituisce il docente responsabile della prenotazione.
      *
      * @return docente responsabile
      */
@@ -126,15 +129,17 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna il docente responsabile della prenotazione.
+     * @brief Aggiorna il docente responsabile della prenotazione.
      *
+     * @pre docente != null
      * @param docente nuovo docente
+     * @throws IllegalArgumentException se docente e' null
      */
     public void setDocente(Docente docente) {
     }
 
     /**
-     * Restituisce la tipologia di attivita.
+     * @brief Restituisce la tipologia di attivita.
      *
      * @return tipo di attivita
      */
@@ -143,15 +148,17 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna la tipologia di attivita.
+     * @brief Aggiorna la tipologia di attivita.
      *
+     * @pre tipoAttivita != null
      * @param tipoAttivita nuovo tipo di attivita
+     * @throws IllegalArgumentException se tipoAttivita e' null
      */
     public void setTipoAttivita(TipoAttivita tipoAttivita) {
     }
 
     /**
-     * Restituisce la denominazione dell'attivita.
+     * @brief Restituisce la denominazione dell'attivita.
      *
      * @return denominazione dell'attivita
      */
@@ -160,15 +167,17 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna la denominazione dell'attivita.
+     * @brief Aggiorna la denominazione dell'attivita.
      *
+     * @pre denominazione != null e non composta da soli spazi.
      * @param denominazione nuova denominazione
+     * @throws IllegalArgumentException se denominazione e' nulla o vuota
      */
     public void setDenominazione(String denominazione) {
     }
 
     /**
-     * Restituisce la data della prenotazione.
+     * @brief Restituisce la data della prenotazione.
      *
      * @return data della prenotazione
      */
@@ -177,15 +186,17 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna la data della prenotazione.
+     * @brief Aggiorna la data della prenotazione.
      *
+     * @pre data != null e, se dataFineRicorrenza != null, data non successiva a dataFineRicorrenza.
      * @param data nuova data
+     * @throws IllegalArgumentException se data e' null o successiva a dataFineRicorrenza
      */
     public void setData(LocalDate data) {
     }
 
     /**
-     * Restituisce l'ora di inizio della prenotazione.
+     * @brief Restituisce l'ora di inizio della prenotazione.
      *
      * @return ora di inizio
      */
@@ -194,15 +205,17 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna l'ora di inizio della prenotazione.
+     * @brief Aggiorna l'ora di inizio della prenotazione.
      *
+     * @pre oraInizio != null e precedente a oraFine.
      * @param oraInizio nuova ora di inizio
+     * @throws IllegalArgumentException se oraInizio e' null o non precede oraFine
      */
     public void setOraInizio(LocalTime oraInizio) {
     }
 
     /**
-     * Restituisce l'ora di fine della prenotazione.
+     * @brief Restituisce l'ora di fine della prenotazione.
      *
      * @return ora di fine
      */
@@ -211,15 +224,17 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna l'ora di fine della prenotazione.
+     * @brief Aggiorna l'ora di fine della prenotazione.
      *
+     * @pre oraFine != null e successiva a oraInizio.
      * @param oraFine nuova ora di fine
+     * @throws IllegalArgumentException se oraFine e' null o non e' successiva a oraInizio
      */
     public void setOraFine(LocalTime oraFine) {
     }
 
     /**
-     * Restituisce la data di fine ricorrenza.
+     * @brief Restituisce la data di fine ricorrenza.
      *
      * @return data di termine della ricorrenza, oppure null se singola
      */
@@ -228,23 +243,41 @@ public class Prenotazione implements Serializable{
     }
 
     /**
-     * Aggiorna la data di fine ricorrenza.
+     * @brief Aggiorna la data di fine ricorrenza.
      *
+     * @pre se dataFineRicorrenza != null, non deve precedere data.
      * @param dataFineRicorrenza nuova data di fine ricorrenza
+     * @throws IllegalArgumentException se dataFineRicorrenza precede data
      */
     public void setDataFineRicorrenza(LocalDate dataFineRicorrenza) {
     }
 
+    /**
+     * @brief Confronta due prenotazioni in base ad aula, data e ora di inizio.
+     *
+     * @param o oggetto da confrontare
+     * @return true se rappresentano lo stesso slot prenotato nella stessa aula, false altrimenti
+     */
     @Override
     public boolean equals(Object o) {
         return false;
     }
 
+    /**
+     * @brief Restituisce l'hash code calcolato su aula, data e ora di inizio.
+     *
+     * @return valore hash coerente con equals
+     */
     @Override
     public int hashCode() {
         return 0;
     }
 
+    /**
+     * @brief Restituisce una descrizione testuale sintetica della prenotazione.
+     *
+     * @return stringa contenente data, fascia oraria, aula, attivita e docente
+     */
     @Override
     public String toString() {
         return null;

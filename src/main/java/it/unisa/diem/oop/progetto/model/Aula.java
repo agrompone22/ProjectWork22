@@ -1,54 +1,44 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 /**
  * @file Aula.java
  * @brief Rappresenta un'aula universitaria del dipartimento.
  */
-
 package it.unisa.diem.oop.progetto.model;
+
 import java.io.Serializable;
-/**
- *
- * @author gromp
- */
 
 /**
  * @class Aula
  * @brief Modella un'aula fisica prenotabile, identificata univocamente dal proprio codice.
  */
 public class Aula implements Serializable {
+
     private final String codice;
     private String nome;
     private String edificio;
     private int piano;
     private int capienza;
-    
-    
+
     /**
-     * Costruisce una nuova istanza di Aula.
+     * @brief Costruisce una nuova istanza di Aula.
      *
+     * @pre codice, nome ed edificio non devono essere null o vuoti; capienza > 0.
      * @param codice   codice identificativo univoco dell'aula
      * @param nome     nome descrittivo dell'aula
      * @param edificio edificio in cui si trova l'aula
      * @param piano    numero del piano (-1 seminterrato, 0 terra, 1 primo, ecc.)
-     * @param capienza numero massimo di posti disponibili
+     * @param capienza numero massimo di posti disponibili (strettamente positivo)
+     * @throws IllegalArgumentException se uno dei campi testuali e' nullo/vuoto o se capienza <= 0
      */
-    
-    
-    public Aula(String codice, String nome, String edificio, int piano, int capienza){
+    public Aula(String codice, String nome, String edificio, int piano, int capienza) {
         this.codice = codice;
         this.nome = nome;
         this.edificio = edificio;
         this.piano = piano;
         this.capienza = capienza;
     }
-    
+
     /**
-     * Restituisce il codice univoco dell'aula.
+     * @brief Restituisce il codice univoco dell'aula.
      *
      * @return codice dell'aula
      */
@@ -57,7 +47,7 @@ public class Aula implements Serializable {
     }
 
     /**
-     * Restituisce il nome dell'aula.
+     * @brief Restituisce il nome descrittivo dell'aula.
      *
      * @return nome dell'aula
      */
@@ -66,15 +56,17 @@ public class Aula implements Serializable {
     }
 
     /**
-     * Aggiorna il nome dell'aula.
+     * @brief Aggiorna il nome dell'aula.
      *
+     * @pre nome != null e non composto da soli spazi.
      * @param nome nuovo nome dell'aula
+     * @throws IllegalArgumentException se nome e' nullo o vuoto
      */
     public void setNome(String nome) {
     }
 
     /**
-     * Restituisce l'edificio in cui si trova l'aula.
+     * @brief Restituisce l'edificio in cui si trova l'aula.
      *
      * @return edificio dell'aula
      */
@@ -83,15 +75,17 @@ public class Aula implements Serializable {
     }
 
     /**
-     * Aggiorna l'edificio dell'aula.
+     * @brief Aggiorna l'edificio dell'aula.
      *
+     * @pre edificio != null e non composto da soli spazi.
      * @param edificio nuovo edificio
+     * @throws IllegalArgumentException se edificio e' nullo o vuoto
      */
     public void setEdificio(String edificio) {
     }
 
     /**
-     * Restituisce il numero del piano dell'aula.
+     * @brief Restituisce il numero del piano dell'aula.
      *
      * @return piano dell'aula
      */
@@ -100,7 +94,7 @@ public class Aula implements Serializable {
     }
 
     /**
-     * Aggiorna il piano dell'aula.
+     * @brief Aggiorna il piano dell'aula.
      *
      * @param piano nuovo numero di piano
      */
@@ -108,37 +102,52 @@ public class Aula implements Serializable {
     }
 
     /**
-     * Restituisce la capienza massima dell'aula.
+     * @brief Restituisce la capienza massima dell'aula.
      *
-     * @return numero di posti
+     * @return numero massimo di posti
      */
     public int getCapienza() {
         return 0;
     }
 
     /**
-     * Aggiorna la capienza massima dell'aula.
+     * @brief Aggiorna la capienza massima dell'aula.
      *
-     * @param capienza nuova capienza
+     * @pre capienza > 0
+     * @param capienza nuova capienza (strettamente positiva)
+     * @throws IllegalArgumentException se capienza <= 0
      */
     public void setCapienza(int capienza) {
     }
 
+    /**
+     * @brief Confronta due aule in base al loro codice identificativo (case-insensitive).
+     *
+     * @param o oggetto da confrontare
+     * @return true se o e' un'istanza di Aula con lo stesso codice, false altrimenti
+     */
     @Override
     public boolean equals(Object o) {
         return false;
     }
 
+    /**
+     * @brief Restituisce l'hash code calcolato sul codice identificativo dell'aula.
+     *
+     * @return valore hash coerente con equals
+     */
     @Override
     public int hashCode() {
         return 0;
     }
 
+    /**
+     * @brief Restituisce una rappresentazione testuale sintetica dell'aula.
+     *
+     * @return stringa contenente codice, nome, collocazione e capienza dell'aula
+     */
     @Override
     public String toString() {
         return null;
     }
 }
-
-
-
