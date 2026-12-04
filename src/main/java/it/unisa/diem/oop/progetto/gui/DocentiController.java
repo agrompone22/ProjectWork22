@@ -5,6 +5,7 @@
 package it.unisa.diem.oop.progetto.gui;
 
 import it.unisa.diem.oop.progetto.model.Docente;
+import it.unisa.diem.oop.progetto.model.Docente;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
