@@ -1,0 +1,25 @@
+var NAVTREEINDEX1 =
+{
+"functions_func.html":[1,3,1],
+"functions_vars.html":[1,3,2],
+"hierarchy.html":[1,2],
+"index.html":[],
+"interfaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_interfaccia_archivio.html":[0,0,0,0,0,0,0,2,2],
+"interfaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_interfaccia_archivio.html":[1,0,0,0,0,0,0,2,2],
+"interfaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_interfaccia_archivio.html#ab82b4405b66f27b2bb8d209b3eb428bb":[0,0,0,0,0,0,0,2,2,0],
+"interfaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_interfaccia_archivio.html#ab82b4405b66f27b2bb8d209b3eb428bb":[1,0,0,0,0,0,0,2,2,0],
+"interfaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_interfaccia_archivio.html#abec006c5fcbe087d28e4b6baca7f0702":[0,0,0,0,0,0,0,2,2,1],
+"interfaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_interfaccia_archivio.html#abec006c5fcbe087d28e4b6baca7f0702":[1,0,0,0,0,0,0,2,2,1],
+"module-info_8java.html":[2,0,0,0,0,1],
+"namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto.html":[0,0,0,0,0,0,0],
+"namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui.html":[0,0,0,0,0,0,0,0],
+"namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model.html":[0,0,0,0,0,0,0,1],
+"namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza.html":[0,0,0,0,0,0,0,2],
+"namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service.html":[0,0,0,0,0,0,0,3],
+"namespaces.html":[0,0],
+"pages.html":[],
+"":[0,0,0],
+"":[0,0,0,0],
+"":[0,0,0,0,0],
+"":[0,0,0,0,0,0]
+};
