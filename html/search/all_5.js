@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['gestoreprenotazioni_0',['GestorePrenotazioni',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html',1,'it.unisa.diem.oop.progetto.service.GestorePrenotazioni'],['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html#aab859e3fd42cf55738a04ae43a88d01a',1,'it.unisa.diem.oop.progetto.service.GestorePrenotazioni.GestorePrenotazioni()']]],
+  ['gestoreprenotazioni_2ejava_1',['GestorePrenotazioni.java',['../_gestore_prenotazioni_8java.html',1,'']]],
+  ['getaula_2',['getAula',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a54fc9f62673346af2e33c9135b624d69',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['getaule_3',['getAule',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html#a29965f8459d6a227dfb67644788fd20a',1,'it::unisa::diem::oop::progetto::persistenza::DatiArchivio']]],
+  ['getcapienza_4',['getCapienza',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a82f8f8d42fa302399a1338ccec41a4da',1,'it::unisa::diem::oop::progetto::model::Aula']]],
+  ['getcodice_5',['getCodice',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a2ead344c45ce06e5ac3a858e9f9dc471',1,'it::unisa::diem::oop::progetto::model::Aula']]],
+  ['getcognome_6',['getCognome',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html#a8f181f233e24c7bfc679f7f169f87fe0',1,'it::unisa::diem::oop::progetto::model::Docente']]],
+  ['getdata_7',['getData',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a6d2077c8844bca0ee70aa947bb2dee20',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['getdatafinericorrenza_8',['getDataFineRicorrenza',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a23fca25f1c7e6399f30485a20008d8d9',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['getdenominazione_9',['getDenominazione',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#ae923f2c6abff5b5b201d67687326884e',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['getdocente_10',['getDocente',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a1bd17fa370af5b3fd8e0c946f6087a91',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['getdocenti_11',['getDocenti',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html#a7c32a8c4de1c8c0b5f14aea324afb7cc',1,'it::unisa::diem::oop::progetto::persistenza::DatiArchivio']]],
+  ['getedificio_12',['getEdificio',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a3e3364ec703ec5e18d12fa9ef776862a',1,'it::unisa::diem::oop::progetto::model::Aula']]],
+  ['getelencoaule_13',['getElencoAule',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html#a21b2687ae15b973ac604bd31ba81b164',1,'it::unisa::diem::oop::progetto::service::GestorePrenotazioni']]],
+  ['getelencodocenti_14',['getElencoDocenti',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html#ab79153bb7bb76bd1ee13f64f1206552c',1,'it::unisa::diem::oop::progetto::service::GestorePrenotazioni']]],
+  ['getelencoprenotazioni_15',['getElencoPrenotazioni',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html#a4c3bfe1e0cd4abe9ad5e15d0a1a6fcb4',1,'it::unisa::diem::oop::progetto::service::GestorePrenotazioni']]],
+  ['getemail_16',['getEmail',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html#a16a8fb7e2185083c25c359d19b322aae',1,'it::unisa::diem::oop::progetto::model::Docente']]],
+  ['getgestore_17',['getGestore',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html#a5e88987b583e0ab0deb990e6274a1103',1,'it::unisa::diem::oop::progetto::gui::MainViewController']]],
+  ['getnome_18',['getNome',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#aa2aa61941ae0b27a9311b33cd7c996d3',1,'it.unisa.diem.oop.progetto.model.Aula.getNome()'],['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html#a2798ac4505307e290142360105117494',1,'it.unisa.diem.oop.progetto.model.Docente.getNome()']]],
+  ['getorafine_19',['getOraFine',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a135e86f74427ed38f2ef76fb6247f7b2',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['getorainizio_20',['getOraInizio',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a6340d572c4689a10f0ddca758d93573f',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['getpercorsofile_21',['getPercorsoFile',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_archivio_file.html#ae9a8857d578a18924d4acdbfb7ba41a4',1,'it::unisa::diem::oop::progetto::persistenza::ArchivioFile']]],
+  ['getpiano_22',['getPiano',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#ac73504e11b9b9969b5041d2e070dfe74',1,'it::unisa::diem::oop::progetto::model::Aula']]],
+  ['getprenotazioni_23',['getPrenotazioni',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html#a01726848eb508cf1dfecdeee54059680',1,'it::unisa::diem::oop::progetto::persistenza::DatiArchivio']]],
+  ['gettipoattivita_24',['getTipoAttivita',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#af7d4b5a61945ca7d67b1d50875b165a4',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]]
+];
