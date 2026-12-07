@@ -11,6 +11,11 @@ import java.time.LocalTime;
 /**
  * @class Prenotazione
  * @brief Modella una prenotazione (singola o parte di una serie ricorrente settimanale) di un'aula.
+ *
+ * @invariant aula != null && docente != null && tipoAttivita != null
+ * @invariant denominazione != null && !denominazione.isBlank()
+ * @invariant data != null && oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
+ * @invariant dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data)
  */
 public class Prenotazione implements Serializable {
 
@@ -28,6 +33,7 @@ public class Prenotazione implements Serializable {
      *
      * @pre aula, docente, tipoAttivita, data, oraInizio e oraFine non null;
      *      denominazione non nulla/vuota; oraFine successiva a oraInizio.
+     * @post !isRicorrente() && getDataFineRicorrenza() == null
      * @param aula          aula prenotata
      * @param docente       docente responsabile
      * @param tipoAttivita  tipologia dell'attivita
@@ -49,6 +55,7 @@ public class Prenotazione implements Serializable {
      * @pre aula, docente, tipoAttivita, data, oraInizio e oraFine non null;
      *      denominazione non nulla/vuota; oraFine successiva a oraInizio;
      *      se dataFineRicorrenza != null, non deve precedere data.
+     * @post isRicorrente() == (dataFineRicorrenza != null)
      * @param aula               aula prenotata
      * @param docente            docente responsabile
      * @param tipoAttivita       tipologia dell'attivita
@@ -113,6 +120,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna l'aula prenotata.
      *
      * @pre aula != null
+     * @post getAula().equals(aula)
      * @param aula nuova aula
      * @throws IllegalArgumentException se aula e' null
      */
@@ -132,6 +140,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna il docente responsabile della prenotazione.
      *
      * @pre docente != null
+     * @post getDocente().equals(docente)
      * @param docente nuovo docente
      * @throws IllegalArgumentException se docente e' null
      */
@@ -151,6 +160,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna la tipologia di attivita.
      *
      * @pre tipoAttivita != null
+     * @post getTipoAttivita() == tipoAttivita
      * @param tipoAttivita nuovo tipo di attivita
      * @throws IllegalArgumentException se tipoAttivita e' null
      */
@@ -170,6 +180,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna la denominazione dell'attivita.
      *
      * @pre denominazione != null e non composta da soli spazi.
+     * @post getDenominazione().equals(denominazione)
      * @param denominazione nuova denominazione
      * @throws IllegalArgumentException se denominazione e' nulla o vuota
      */
@@ -189,6 +200,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna la data della prenotazione.
      *
      * @pre data != null e, se dataFineRicorrenza != null, data non successiva a dataFineRicorrenza.
+     * @post getData().equals(data)
      * @param data nuova data
      * @throws IllegalArgumentException se data e' null o successiva a dataFineRicorrenza
      */
@@ -208,6 +220,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna l'ora di inizio della prenotazione.
      *
      * @pre oraInizio != null e precedente a oraFine.
+     * @post getOraInizio().equals(oraInizio)
      * @param oraInizio nuova ora di inizio
      * @throws IllegalArgumentException se oraInizio e' null o non precede oraFine
      */
@@ -227,6 +240,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna l'ora di fine della prenotazione.
      *
      * @pre oraFine != null e successiva a oraInizio.
+     * @post getOraFine().equals(oraFine)
      * @param oraFine nuova ora di fine
      * @throws IllegalArgumentException se oraFine e' null o non e' successiva a oraInizio
      */
@@ -246,6 +260,7 @@ public class Prenotazione implements Serializable {
      * @brief Aggiorna la data di fine ricorrenza.
      *
      * @pre se dataFineRicorrenza != null, non deve precedere data.
+     * @post isRicorrente() == (dataFineRicorrenza != null)
      * @param dataFineRicorrenza nuova data di fine ricorrenza
      * @throws IllegalArgumentException se dataFineRicorrenza precede data
      */

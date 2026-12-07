@@ -9,6 +9,11 @@ import java.io.Serializable;
 /**
  * @class Aula
  * @brief Modella un'aula fisica prenotabile, identificata univocamente dal proprio codice.
+ *
+ * @invariant codice != null && !codice.isBlank()
+ * @invariant nome != null && !nome.isBlank()
+ * @invariant edificio != null && !edificio.isBlank()
+ * @invariant capienza > 0
  */
 public class Aula implements Serializable {
 
@@ -22,6 +27,8 @@ public class Aula implements Serializable {
      * @brief Costruisce una nuova istanza di Aula.
      *
      * @pre codice, nome ed edificio non devono essere null o vuoti; capienza > 0.
+     * @post getCodice().equals(codice) && getNome().equals(nome) && getEdificio().equals(edificio)
+     *       && getPiano() == piano && getCapienza() == capienza
      * @param codice   codice identificativo univoco dell'aula
      * @param nome     nome descrittivo dell'aula
      * @param edificio edificio in cui si trova l'aula
@@ -59,6 +66,7 @@ public class Aula implements Serializable {
      * @brief Aggiorna il nome dell'aula.
      *
      * @pre nome != null e non composto da soli spazi.
+     * @post getNome().equals(nome)
      * @param nome nuovo nome dell'aula
      * @throws IllegalArgumentException se nome e' nullo o vuoto
      */
@@ -78,6 +86,7 @@ public class Aula implements Serializable {
      * @brief Aggiorna l'edificio dell'aula.
      *
      * @pre edificio != null e non composto da soli spazi.
+     * @post getEdificio().equals(edificio)
      * @param edificio nuovo edificio
      * @throws IllegalArgumentException se edificio e' nullo o vuoto
      */
@@ -96,6 +105,7 @@ public class Aula implements Serializable {
     /**
      * @brief Aggiorna il piano dell'aula.
      *
+     * @post getPiano() == piano
      * @param piano nuovo numero di piano
      */
     public void setPiano(int piano) {
@@ -114,6 +124,7 @@ public class Aula implements Serializable {
      * @brief Aggiorna la capienza massima dell'aula.
      *
      * @pre capienza > 0
+     * @post getCapienza() == capienza
      * @param capienza nuova capienza (strettamente positiva)
      * @throws IllegalArgumentException se capienza <= 0
      */

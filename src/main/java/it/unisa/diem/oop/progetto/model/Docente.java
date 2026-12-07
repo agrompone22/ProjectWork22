@@ -9,6 +9,10 @@ import java.io.Serializable;
 /**
  * @class Docente
  * @brief Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.
+ *
+ * @invariant email != null && !email.isBlank()
+ * @invariant nome != null && !nome.isBlank()
+ * @invariant cognome != null && !cognome.isBlank()
  */
 public class Docente implements Serializable {
 
@@ -20,6 +24,7 @@ public class Docente implements Serializable {
      * @brief Costruisce una nuova istanza di Docente.
      *
      * @pre email, nome e cognome non devono essere null o vuoti.
+     * @post getEmail().equals(email) && getNome().equals(nome) && getCognome().equals(cognome)
      * @param email   e-mail istituzionale univoca del docente
      * @param nome    nome del docente
      * @param cognome cognome del docente
@@ -53,6 +58,7 @@ public class Docente implements Serializable {
      * @brief Aggiorna il nome del docente.
      *
      * @pre nome != null e non composto da soli spazi.
+     * @post getNome().equals(nome)
      * @param nome nuovo nome del docente
      * @throws IllegalArgumentException se nome e' nullo o vuoto
      */
@@ -72,6 +78,7 @@ public class Docente implements Serializable {
      * @brief Aggiorna il cognome del docente.
      *
      * @pre cognome != null e non composto da soli spazi.
+     * @post getCognome().equals(cognome)
      * @param cognome nuovo cognome del docente
      * @throws IllegalArgumentException se cognome e' nullo o vuoto
      */
@@ -108,5 +115,4 @@ public class Docente implements Serializable {
     public String toString() {
         return null;
     }
-    
 }
