@@ -13,6 +13,8 @@ import java.util.List;
 /**
  * @class DatiArchivio
  * @brief Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.
+ *
+ * @invariant aule != null && docenti != null && prenotazioni != null
  */
 public class DatiArchivio implements Serializable {
 
@@ -24,6 +26,8 @@ public class DatiArchivio implements Serializable {
 
     /**
      * @brief Costruisce un contenitore archivio vuoto.
+     *
+     * @post getAule().isEmpty() && getDocenti().isEmpty() && getPrenotazioni().isEmpty()
      */
     public DatiArchivio() {
         this.aule = null;

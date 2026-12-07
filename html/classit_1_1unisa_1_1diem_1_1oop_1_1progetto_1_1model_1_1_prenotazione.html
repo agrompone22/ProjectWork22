@@ -174,6 +174,13 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Modella una prenotazione (singola o parte di una serie ricorrente settimanale) di un'aula. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>aula != null &amp;&amp; docente != null &amp;&amp; tipoAttivita != null </dd>
+<dd>
+denominazione != null &amp;&amp; !denominazione.isBlank() </dd>
+<dd>
+data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFine) </dd>
+<dd>
+dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac8af925d7d467f4b05ea0d1e7568bf1a" name="ac8af925d7d467f4b05ea0d1e7568bf1a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac8af925d7d467f4b05ea0d1e7568bf1a">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[1/2]</span></h2>
@@ -221,6 +228,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Costruisce una nuova prenotazione singola (non ricorrente). </p>
 <dl class="section pre"><dt>Precondition</dt><dd>aula, docente, tipoAttivita, data, oraInizio e oraFine non null; denominazione non nulla/vuota; oraFine successiva a oraInizio. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>!isRicorrente() &amp;&amp; <a class="el" href="#a23fca25f1c7e6399f30485a20008d8d9" title="Restituisce la data di fine ricorrenza.">getDataFineRicorrenza()</a> == null </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>aula prenotata </td></tr>
@@ -293,6 +301,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Costruisce una nuova prenotazione con eventuale ricorrenza settimanale. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>aula, docente, tipoAttivita, data, oraInizio e oraFine non null; denominazione non nulla/vuota; oraFine successiva a oraInizio; se dataFineRicorrenza != null, non deve precedere data. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a23639ab82dff39079e386496647a32d8" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> == (dataFineRicorrenza != null) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>aula prenotata </td></tr>
@@ -559,6 +568,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna l'aula prenotata. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>aula != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a54fc9f62673346af2e33c9135b624d69" title="Restituisce l&#39;aula prenotata.">getAula()</a>.equals(aula) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>nuova aula </td></tr>
@@ -591,6 +601,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna la data della prenotazione. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>data != null e, se dataFineRicorrenza != null, data non successiva a dataFineRicorrenza. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a6d2077c8844bca0ee70aa947bb2dee20" title="Restituisce la data della prenotazione.">getData()</a>.equals(data) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>nuova data </td></tr>
@@ -623,6 +634,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna la data di fine ricorrenza. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>se dataFineRicorrenza != null, non deve precedere data. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a23639ab82dff39079e386496647a32d8" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> == (dataFineRicorrenza != null) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dataFineRicorrenza</td><td>nuova data di fine ricorrenza </td></tr>
@@ -655,6 +667,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna la denominazione dell'attivita. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>denominazione != null e non composta da soli spazi. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#ae923f2c6abff5b5b201d67687326884e" title="Restituisce la denominazione dell&#39;attivita.">getDenominazione()</a>.equals(denominazione) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">denominazione</td><td>nuova denominazione </td></tr>
@@ -687,6 +700,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna il docente responsabile della prenotazione. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>docente != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a1bd17fa370af5b3fd8e0c946f6087a91" title="Restituisce il docente responsabile della prenotazione.">getDocente()</a>.equals(docente) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente</td><td>nuovo docente </td></tr>
@@ -719,6 +733,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna l'ora di fine della prenotazione. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>oraFine != null e successiva a oraInizio. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a135e86f74427ed38f2ef76fb6247f7b2" title="Restituisce l&#39;ora di fine della prenotazione.">getOraFine()</a>.equals(oraFine) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">oraFine</td><td>nuova ora di fine </td></tr>
@@ -751,6 +766,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna l'ora di inizio della prenotazione. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>oraInizio != null e precedente a oraFine. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a6340d572c4689a10f0ddca758d93573f" title="Restituisce l&#39;ora di inizio della prenotazione.">getOraInizio()</a>.equals(oraInizio) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">oraInizio</td><td>nuova ora di inizio </td></tr>
@@ -783,6 +799,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna la tipologia di attivita. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>tipoAttivita != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#af7d4b5a61945ca7d67b1d50875b165a4" title="Restituisce la tipologia di attivita.">getTipoAttivita()</a> == tipoAttivita </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">tipoAttivita</td><td>nuovo tipo di attivita </td></tr>

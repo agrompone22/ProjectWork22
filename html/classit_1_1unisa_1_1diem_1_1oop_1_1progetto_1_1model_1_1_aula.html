@@ -152,6 +152,13 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Modella un'aula fisica prenotabile, identificata univocamente dal proprio codice. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>codice != null &amp;&amp; !codice.isBlank() </dd>
+<dd>
+nome != null &amp;&amp; !nome.isBlank() </dd>
+<dd>
+edificio != null &amp;&amp; !edificio.isBlank() </dd>
+<dd>
+capienza &gt; 0 </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a21aeb311e9baaf8c038177b332074aa2" name="a21aeb311e9baaf8c038177b332074aa2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a21aeb311e9baaf8c038177b332074aa2">&#9670;&#160;</a></span>Aula()</h2>
@@ -189,6 +196,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a>. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>codice, nome ed edificio non devono essere null o vuoti; capienza &gt; 0. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a2ead344c45ce06e5ac3a858e9f9dc471" title="Restituisce il codice univoco dell&#39;aula.">getCodice()</a>.equals(codice) &amp;&amp; <a class="el" href="#aa2aa61941ae0b27a9311b33cd7c996d3" title="Restituisce il nome descrittivo dell&#39;aula.">getNome()</a>.equals(nome) &amp;&amp; <a class="el" href="#a3e3364ec703ec5e18d12fa9ef776862a" title="Restituisce l&#39;edificio in cui si trova l&#39;aula.">getEdificio()</a>.equals(edificio) &amp;&amp; <a class="el" href="#ac73504e11b9b9969b5041d2e070dfe74" title="Restituisce il numero del piano dell&#39;aula.">getPiano()</a> == piano &amp;&amp; <a class="el" href="#a82f8f8d42fa302399a1338ccec41a4da" title="Restituisce la capienza massima dell&#39;aula.">getCapienza()</a> == capienza </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>codice identificativo univoco dell'aula </td></tr>
@@ -372,6 +380,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna la capienza massima dell'aula. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>capienza &gt; 0 </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a82f8f8d42fa302399a1338ccec41a4da" title="Restituisce la capienza massima dell&#39;aula.">getCapienza()</a> == capienza </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">capienza</td><td>nuova capienza (strettamente positiva) </td></tr>
@@ -404,6 +413,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna l'edificio dell'aula. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>edificio != null e non composto da soli spazi. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a3e3364ec703ec5e18d12fa9ef776862a" title="Restituisce l&#39;edificio in cui si trova l&#39;aula.">getEdificio()</a>.equals(edificio) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">edificio</td><td>nuovo edificio </td></tr>
@@ -436,6 +446,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna il nome dell'aula. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>nome != null e non composto da soli spazi. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#aa2aa61941ae0b27a9311b33cd7c996d3" title="Restituisce il nome descrittivo dell&#39;aula.">getNome()</a>.equals(nome) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nome</td><td>nuovo nome dell'aula </td></tr>
@@ -467,6 +478,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Aggiorna il piano dell'aula. </p>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#ac73504e11b9b9969b5041d2e070dfe74" title="Restituisce il numero del piano dell&#39;aula.">getPiano()</a> == piano </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">piano</td><td>nuovo numero di piano </td></tr>

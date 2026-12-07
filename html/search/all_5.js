@@ -24,5 +24,6 @@ var searchData=
   ['getpercorsofile_21',['getPercorsoFile',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_archivio_file.html#ae9a8857d578a18924d4acdbfb7ba41a4',1,'it::unisa::diem::oop::progetto::persistenza::ArchivioFile']]],
   ['getpiano_22',['getPiano',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#ac73504e11b9b9969b5041d2e070dfe74',1,'it::unisa::diem::oop::progetto::model::Aula']]],
   ['getprenotazioni_23',['getPrenotazioni',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html#a01726848eb508cf1dfecdeee54059680',1,'it::unisa::diem::oop::progetto::persistenza::DatiArchivio']]],
-  ['gettipoattivita_24',['getTipoAttivita',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#af7d4b5a61945ca7d67b1d50875b165a4',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]]
+  ['getstage_24',['getStage',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html#adf45cbd22868b36cf11dc55576350a10',1,'it::unisa::diem::oop::progetto::gui::MainViewController']]],
+  ['gettipoattivita_25',['getTipoAttivita',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#af7d4b5a61945ca7d67b1d50875b165a4',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]]
 ];

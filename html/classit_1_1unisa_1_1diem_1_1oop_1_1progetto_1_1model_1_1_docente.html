@@ -144,6 +144,11 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>email != null &amp;&amp; !email.isBlank() </dd>
+<dd>
+nome != null &amp;&amp; !nome.isBlank() </dd>
+<dd>
+cognome != null &amp;&amp; !cognome.isBlank() </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4c6a1d090600e984c923ed1bfb726441" name="a4c6a1d090600e984c923ed1bfb726441"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c6a1d090600e984c923ed1bfb726441">&#9670;&#160;</a></span>Docente()</h2>
@@ -171,6 +176,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a>. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>email, nome e cognome non devono essere null o vuoti. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a16a8fb7e2185083c25c359d19b322aae" title="Restituisce l&#39;e-mail istituzionale univoca del docente.">getEmail()</a>.equals(email) &amp;&amp; <a class="el" href="#a2798ac4505307e290142360105117494" title="Restituisce il nome del docente.">getNome()</a>.equals(nome) &amp;&amp; <a class="el" href="#a8f181f233e24c7bfc679f7f169f87fe0" title="Restituisce il cognome del docente.">getCognome()</a>.equals(cognome) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>e-mail istituzionale univoca del docente </td></tr>
@@ -312,6 +318,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna il cognome del docente. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>cognome != null e non composto da soli spazi. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a8f181f233e24c7bfc679f7f169f87fe0" title="Restituisce il cognome del docente.">getCognome()</a>.equals(cognome) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cognome</td><td>nuovo cognome del docente </td></tr>
@@ -344,6 +351,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Aggiorna il nome del docente. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>nome != null e non composto da soli spazi. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a2798ac4505307e290142360105117494" title="Restituisce il nome del docente.">getNome()</a>.equals(nome) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nome</td><td>nuovo nome del docente </td></tr>

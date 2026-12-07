@@ -17,8 +17,9 @@ var searchData=
   ['setorafine_14',['setOraFine',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a73974964cef871011d8db37ed7253ec0',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
   ['setorainizio_15',['setOraInizio',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#aa34f0f9b1b82abfb7c36855a4c226837',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
   ['setpiano_16',['setPiano',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a93286741b16b1e7f71bfc2507b859912',1,'it::unisa::diem::oop::progetto::model::Aula']]],
-  ['settipoattivita_17',['setTipoAttivita',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a07455d9c59863480a8e058ad53a153ee',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
-  ['sisovrapponea_18',['siSovrapponeA',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a682eb5cd0328abad0acba47544d5b624',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
-  ['start_19',['start',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1_app.html#a0acc50821939108aff22b92c8eaf69b7',1,'it::unisa::diem::oop::progetto::App']]],
-  ['stessaseriedi_20',['stessaSerieDi',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#abd3a2bfe82b920bab6260fbdeae17468',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]]
+  ['setstage_17',['setStage',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html#a3843ac8b62c32822bc6efb417d5ab28b',1,'it::unisa::diem::oop::progetto::gui::MainViewController']]],
+  ['settipoattivita_18',['setTipoAttivita',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a07455d9c59863480a8e058ad53a153ee',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['sisovrapponea_19',['siSovrapponeA',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#a682eb5cd0328abad0acba47544d5b624',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]],
+  ['start_20',['start',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1_app.html#a0acc50821939108aff22b92c8eaf69b7',1,'it::unisa::diem::oop::progetto::App']]],
+  ['stessaseriedi_21',['stessaSerieDi',['../classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html#abd3a2bfe82b920bab6260fbdeae17468',1,'it::unisa::diem::oop::progetto::model::Prenotazione']]]
 ];

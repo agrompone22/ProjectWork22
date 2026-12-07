@@ -112,24 +112,29 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_main_view_con
 </div><!--header-->
 <div class="contents">
 
-<p>Controller principale dell'interfaccia grafica JavaFX.  
+<p>Controller JavaFX principale che coordina i sotto-controller della vista.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import it.unisa.diem.oop.progetto.service.GestorePrenotazioni;</code><br />
+<div class="textblock"><code>import it.unisa.diem.oop.progetto.model.Docente;</code><br />
+<code>import it.unisa.diem.oop.progetto.service.GestorePrenotazioni;</code><br />
 <code>import java.net.URL;</code><br />
 <code>import java.util.ResourceBundle;</code><br />
+<code>import javafx.fxml.FXML;</code><br />
 <code>import javafx.fxml.Initializable;</code><br />
+<code>import javafx.scene.control.Tab;</code><br />
+<code>import javafx.scene.control.TabPane;</code><br />
+<code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui_2EMainViewController" id="r_it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui_2EMainViewController"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html">it.unisa.diem.oop.progetto.gui.MainViewController</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la finestra principale e coordina le operazioni con <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html" title="Gestore centrale della logica applicativa per le prenotazioni delle aule.">GestorePrenotazioni</a>.  <a href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.  <a href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Packages</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui" id="r_it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui.html">it.unisa.diem.oop.progetto.gui</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Controller principale dell'interfaccia grafica JavaFX. </p>
+<div class="textblock"><p>Controller JavaFX principale che coordina i sotto-controller della vista. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
