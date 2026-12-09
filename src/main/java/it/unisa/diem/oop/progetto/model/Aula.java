@@ -5,11 +5,13 @@
 package it.unisa.diem.oop.progetto.model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  * @class Aula
  * @brief Modella un'aula fisica prenotabile, identificata univocamente dal proprio codice.
  *
+ * @author Gruppo 22
  * @invariant codice != null && !codice.isBlank()
  * @invariant nome != null && !nome.isBlank()
  * @invariant edificio != null && !edificio.isBlank()
@@ -17,31 +19,33 @@ import java.io.Serializable;
  */
 public class Aula implements Serializable {
 
-    private final String codice;
+    private static final long serialVersionUID = 1L;
+
+    private String codice;
     private String nome;
     private String edificio;
     private int piano;
     private int capienza;
 
     /**
-     * @brief Costruisce una nuova istanza di Aula.
+     * @brief Costruisce una nuova istanza di Aula validando tutti i campi obbligatori.
      *
      * @pre codice, nome ed edificio non devono essere null o vuoti; capienza > 0.
-     * @post getCodice().equals(codice) && getNome().equals(nome) && getEdificio().equals(edificio)
+     * @post getCodice().equals(codice.trim()) && getNome().equals(nome.trim()) && getEdificio().equals(edificio.trim())
      *       && getPiano() == piano && getCapienza() == capienza
      * @param codice   codice identificativo univoco dell'aula
      * @param nome     nome descrittivo dell'aula
      * @param edificio edificio in cui si trova l'aula
      * @param piano    numero del piano (-1 seminterrato, 0 terra, 1 primo, ecc.)
-     * @param capienza numero massimo di posti disponibili (strettamente positivo)
-     * @throws IllegalArgumentException se uno dei campi testuali e' nullo/vuoto o se capienza <= 0
+     * @param capienza numero massimo di posti disponibili (strettamente maggiore di 0)
+     * @throws IllegalArgumentException se uno dei campi obbligatori non è valido
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
-        this.codice = codice;
-        this.nome = nome;
-        this.edificio = edificio;
-        this.piano = piano;
-        this.capienza = capienza;
+        setCodice(codice);
+        setNome(nome);
+        setEdificio(edificio);
+        setPiano(piano);
+        setCapienza(capienza);
     }
 
     /**
@@ -50,7 +54,22 @@ public class Aula implements Serializable {
      * @return codice dell'aula
      */
     public String getCodice() {
-        return null;
+        return codice;
+    }
+
+    /**
+     * @brief Aggiorna il codice identificativo univoco dell'aula.
+     *
+     * @pre codice != null e non composto da soli spazi.
+     * @post getCodice().equals(codice.trim())
+     * @param codice nuovo codice identificativo
+     * @throws IllegalArgumentException se il codice è nullo o vuoto
+     */
+    public void setCodice(String codice) {
+        if (codice == null || codice.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice dell'aula non può essere vuoto o nullo.");
+        }
+        this.codice = codice.trim();
     }
 
     /**
@@ -59,18 +78,22 @@ public class Aula implements Serializable {
      * @return nome dell'aula
      */
     public String getNome() {
-        return null;
+        return nome;
     }
 
     /**
      * @brief Aggiorna il nome dell'aula.
      *
      * @pre nome != null e non composto da soli spazi.
-     * @post getNome().equals(nome)
+     * @post getNome().equals(nome.trim())
      * @param nome nuovo nome dell'aula
-     * @throws IllegalArgumentException se nome e' nullo o vuoto
+     * @throws IllegalArgumentException se il nome è nullo o vuoto
      */
     public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto o nullo.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -79,18 +102,22 @@ public class Aula implements Serializable {
      * @return edificio dell'aula
      */
     public String getEdificio() {
-        return null;
+        return edificio;
     }
 
     /**
      * @brief Aggiorna l'edificio dell'aula.
      *
      * @pre edificio != null e non composto da soli spazi.
-     * @post getEdificio().equals(edificio)
+     * @post getEdificio().equals(edificio.trim())
      * @param edificio nuovo edificio
-     * @throws IllegalArgumentException se edificio e' nullo o vuoto
+     * @throws IllegalArgumentException se l'edificio è nullo o vuoto
      */
     public void setEdificio(String edificio) {
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio dell'aula non può essere vuoto o nullo.");
+        }
+        this.edificio = edificio.trim();
     }
 
     /**
@@ -99,7 +126,7 @@ public class Aula implements Serializable {
      * @return piano dell'aula
      */
     public int getPiano() {
-        return 0;
+        return piano;
     }
 
     /**
@@ -109,6 +136,7 @@ public class Aula implements Serializable {
      * @param piano nuovo numero di piano
      */
     public void setPiano(int piano) {
+        this.piano = piano;
     }
 
     /**
@@ -117,7 +145,7 @@ public class Aula implements Serializable {
      * @return numero massimo di posti
      */
     public int getCapienza() {
-        return 0;
+        return capienza;
     }
 
     /**
@@ -125,21 +153,32 @@ public class Aula implements Serializable {
      *
      * @pre capienza > 0
      * @post getCapienza() == capienza
-     * @param capienza nuova capienza (strettamente positiva)
-     * @throws IllegalArgumentException se capienza <= 0
+     * @param capienza nuova capienza (strettamente maggiore di 0)
+     * @throws IllegalArgumentException se la capienza è minore o uguale a zero
      */
     public void setCapienza(int capienza) {
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere un numero intero strettamente maggiore di 0.");
+        }
+        this.capienza = capienza;
     }
 
     /**
      * @brief Confronta due aule in base al loro codice identificativo (case-insensitive).
      *
      * @param o oggetto da confrontare
-     * @return true se o e' un'istanza di Aula con lo stesso codice, false altrimenti
+     * @return true se o è un'istanza di Aula con lo stesso codice, false altrimenti
      */
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Aula)) {
+            return false;
+        }
+        Aula aula = (Aula) o;
+        return codice.equalsIgnoreCase(aula.codice);
     }
 
     /**
@@ -149,7 +188,7 @@ public class Aula implements Serializable {
      */
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(codice.toLowerCase());
     }
 
     /**
@@ -159,6 +198,6 @@ public class Aula implements Serializable {
      */
     @Override
     public String toString() {
-        return null;
+        return codice + " - " + nome + " (" + edificio + ", piano " + piano + ", capienza " + capienza + ")";
     }
 }
