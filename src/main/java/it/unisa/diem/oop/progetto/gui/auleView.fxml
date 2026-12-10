@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox spacing="12.0" styleClass="section-pane"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="it.unisa.diem.oop.progetto.gui.AuleController">
+    <padding>
+        <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
+    </padding>
+
+    <!-- Colonna sinistra: Dati aula -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="295.0" minWidth="250.0" styleClass="side-scroll">
+        <content>
+            <VBox spacing="10.0" styleClass="booking-card">
+                <VBox spacing="2.0">
+                    <Label text="Dati aula" styleClass="card-heading"/>
+                    <Label text="Inserisci una nuova aula o modifica i dati" styleClass="card-kicker"/>
+                </VBox>
+
+                <Separator styleClass="neon-separator"/>
+
+                <VBox spacing="4.0">
+                    <Label text="Codice identificativo *" styleClass="field-label"/>
+                    <TextField fx:id="txtCodiceAula" promptText="Es. P1, A3"/>
+                </VBox>
+
+                <VBox spacing="4.0">
+                    <Label text="Nome aula *" styleClass="field-label"/>
+                    <TextField fx:id="txtNomeAula" promptText="Es. Aula P1"/>
+                </VBox>
+
+                <VBox spacing="4.0">
+                    <Label text="Edificio *" styleClass="field-label"/>
+                    <TextField fx:id="txtEdificioAula" promptText="Es. Edificio F2"/>
+                </VBox>
+
+                <HBox spacing="8.0">
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Piano *" styleClass="field-label"/>
+                        <TextField fx:id="txtPianoAula" promptText="Es. 0, 1"/>
+                    </VBox>
+                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <Label text="Capienza *" styleClass="field-label"/>
+                        <TextField fx:id="txtCapienzaAula" promptText="Es. 120"/>
+                    </VBox>
+                </HBox>
+
+                <Separator styleClass="neon-separator"/>
+
+                <VBox spacing="8.0">
+                    <Button text="Aggiungi aula" onAction="#handleAggiungiAula"
+                            maxWidth="1.7976931348623157E308" styleClass="btn-neon-cta"/>
+                    <Button text="Modifica selezionata" onAction="#handleModificaAula"
+                            maxWidth="1.7976931348623157E308" styleClass="btn-secondary"/>
+                    <Button text="Elimina selezionata" onAction="#handleEliminaAula"
+                            maxWidth="1.7976931348623157E308" styleClass="btn-danger"/>
+                    <Button text="Pulisci campi" onAction="#handlePulisciCampiAula"
+                            maxWidth="1.7976931348623157E308" styleClass="btn-ghost"/>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+
+    <!-- Colonna destra: Ricerca ed elenco aule -->
+    <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+        <FlowPane hgap="8.0" vgap="8.0" alignment="CENTER_LEFT" styleClass="toolbar-card">
+            <Label text="Cerca:" styleClass="section-label"/>
+            <TextField fx:id="txtFiltroCodiceAula" promptText="Codice" prefWidth="95.0"/>
+            <TextField fx:id="txtFiltroNomeAula" promptText="Nome" prefWidth="130.0"/>
+            <TextField fx:id="txtFiltroEdificioAula" promptText="Edificio" prefWidth="120.0"/>
+            <TextField fx:id="txtFiltroCapienzaAula" promptText="Capienza min" prefWidth="105.0"/>
+            <Button text="Cerca" onAction="#handleCercaAule" styleClass="btn-secondary"/>
+            <Button text="Reset" onAction="#handleResetFiltroAule" styleClass="btn-ghost"/>
+            <Label text="Ordina per:" styleClass="section-label"/>
+            <ComboBox fx:id="cmbOrdineAule" onAction="#handleCambiaOrdineAule" prefWidth="155.0"/>
+        </FlowPane>
+
+        <TableView fx:id="tabellaAule" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodiceAula" text="Codice" minWidth="95.0" prefWidth="120.0"/>
+                <TableColumn fx:id="colNomeAula" text="Nome" minWidth="140.0" prefWidth="220.0"/>
+                <TableColumn fx:id="colEdificioAula" text="Edificio" minWidth="120.0" prefWidth="180.0"/>
+                <TableColumn fx:id="colPianoAula" text="Piano" minWidth="90.0" prefWidth="115.0"/>
+                <TableColumn fx:id="colCapienzaAula" text="Capienza" minWidth="100.0" prefWidth="125.0"/>
+            </columns>
+        </TableView>
+    </VBox>
+</HBox>
