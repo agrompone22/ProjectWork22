@@ -8,6 +8,7 @@ import it.unisa.diem.oop.progetto.model.Aula;
 import it.unisa.diem.oop.progetto.model.Docente;
 import it.unisa.diem.oop.progetto.model.Prenotazione;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,6 +16,7 @@ import java.util.List;
  * @brief Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.
  *
  * @invariant aule != null && docenti != null && prenotazioni != null
+ *
  */
 public class DatiArchivio implements Serializable {
 
@@ -26,13 +28,11 @@ public class DatiArchivio implements Serializable {
 
     /**
      * @brief Costruisce un contenitore archivio vuoto.
-     *
-     * @post getAule().isEmpty() && getDocenti().isEmpty() && getPrenotazioni().isEmpty()
      */
     public DatiArchivio() {
-        this.aule = null;
-        this.docenti = null;
-        this.prenotazioni = null;
+        this.aule = new ArrayList<>();
+        this.docenti = new ArrayList<>();
+        this.prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -43,9 +43,9 @@ public class DatiArchivio implements Serializable {
      * @param prenotazioni lista delle prenotazioni da salvare
      */
     public DatiArchivio(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) {
-        this.aule = null;
-        this.docenti = null;
-        this.prenotazioni = null;
+        this.aule = (aule != null) ? new ArrayList<>(aule) : new ArrayList<>();
+        this.docenti = (docenti != null) ? new ArrayList<>(docenti) : new ArrayList<>();
+        this.prenotazioni = (prenotazioni != null) ? new ArrayList<>(prenotazioni) : new ArrayList<>();
     }
 
     /**
@@ -54,7 +54,7 @@ public class DatiArchivio implements Serializable {
      * @return lista di oggetti Aula
      */
     public List<Aula> getAule() {
-        return null;
+        return new ArrayList<>(aule);
     }
 
     /**
@@ -63,7 +63,7 @@ public class DatiArchivio implements Serializable {
      * @return lista di oggetti Docente
      */
     public List<Docente> getDocenti() {
-        return null;
+        return new ArrayList<>(docenti);
     }
 
     /**
@@ -72,6 +72,6 @@ public class DatiArchivio implements Serializable {
      * @return lista di oggetti Prenotazione
      */
     public List<Prenotazione> getPrenotazioni() {
-        return null;
+        return new ArrayList<>(prenotazioni);
     }
 }

@@ -7,10 +7,19 @@ package it.unisa.diem.oop.progetto.service;
 import it.unisa.diem.oop.progetto.model.Aula;
 import it.unisa.diem.oop.progetto.model.Docente;
 import it.unisa.diem.oop.progetto.model.Prenotazione;
+import it.unisa.diem.oop.progetto.persistenza.ArchivioFile;
+import it.unisa.diem.oop.progetto.persistenza.DatiArchivio;
 import it.unisa.diem.oop.progetto.persistenza.InterfacciaArchivio;
+import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -19,7 +28,11 @@ import java.util.Map;
  * @brief Gestore centrale della logica applicativa per le prenotazioni delle aule.
  *
  * Coordina le collezioni di aule, docenti e prenotazioni, applicando i vincoli
- * di integrita, unicita e non sovrapposizione temporale.
+ * di integrità, unicità e non sovrapposizione temporale.
+ *
+ * @invariant aule != null && docenti != null && prenotazioni != null && archivio != null
+ *
+ * @author Gruppo 22
  */
 public class GestorePrenotazioni {
 
@@ -33,59 +46,159 @@ public class GestorePrenotazioni {
      * @brief Costruisce un nuovo gestore delle prenotazioni con collezioni vuote.
      *
      * @param archivio implementazione dello strato di persistenza
+     * @pre archivio != null
+     * @post Le collezioni sono vuote e isModificato() == false.
+     * @throws IllegalArgumentException se l'interfaccia di persistenza è nulla
      */
     public GestorePrenotazioni(InterfacciaArchivio archivio) {
-        this.aule = null;
-        this.docenti = null;
-        this.prenotazioni = null;
+        if (archivio == null) {
+            throw new IllegalArgumentException("L'interfaccia di persistenza non può essere nulla.");
+        }
         this.archivio = archivio;
+        this.aule = new HashMap<>();
+        this.docenti = new HashMap<>();
+        this.prenotazioni = new ArrayList<>();
         this.modificato = false;
     }
-
-    // =========================================================================
-    // PERSISTENZA E STATO ARCHIVIO
-    // =========================================================================
 
     /**
      * @brief Indica se sono presenti modifiche non ancora salvate su file.
      *
-     * @return true se l'archivio ha modifiche pendenti, false altrimenti
+     * @return true se ci sono modifiche non salvate, false altrimenti
      */
     public boolean isModificato() {
-        return false;
+        return modificato;
     }
 
     /**
-     * @brief Salva lo stato corrente dell'archivio sul supporto persistente.
+     * @brief Salva lo stato corrente dell'archivio sul supporto persistente predefinito.
      *
      * @throws IOException in caso di errore durante la scrittura su file
      */
     public void salvaArchivio() throws IOException {
+        DatiArchivio dati = new DatiArchivio(
+                new ArrayList<>(aule.values()),
+                new ArrayList<>(docenti.values()),
+                new ArrayList<>(prenotazioni)
+        );
+        archivio.salva(dati);
+        this.modificato = false;
     }
 
     /**
-     * @brief Carica lo stato dell'archivio dal supporto persistente nelle collezioni in memoria.
+     * @brief Carica lo stato dell'archivio dal supporto persistente predefinito nelle collezioni in memoria.
      *
      * @throws IOException in caso di errore durante la lettura da file
      * @throws ClassNotFoundException se i dati serializzati non sono compatibili
      */
     public void caricaArchivio() throws IOException, ClassNotFoundException {
+        DatiArchivio dati = archivio.carica();
+        sostituisciArchivio(dati, false);
     }
 
-    // =========================================================================
-    // GESTIONE AULE
-    // =========================================================================
+    /**
+     * @brief Carica lo stato dell'archivio da un file esterno nelle collezioni in memoria.
+     *
+     * Delega la lettura allo strato di persistenza e riallinea i riferimenti canonici
+     * di aule e docenti sulle prenotazioni caricate, contrassegnando l'archivio come modificato.
+     *
+     * @param file file esistente da cui leggere l'archivio
+     * @throws IOException in caso di errore durante la lettura da file
+     * @throws ClassNotFoundException se i dati serializzati non sono compatibili
+     */
+    public void caricaArchivioDaFile(File file) throws IOException, ClassNotFoundException {
+        caricaArchivioDaFile(file, true);
+    }
 
     /**
-     * @brief Registra una nuova aula nel sistema.
+     * @brief Carica lo stato dell'archivio da un file specificando se contrassegnarlo come modificato.
+     *
+     * @param file            file esistente da cui leggere l'archivio
+     * @param segnaModificato true se i dati provengono da un file esterno diverso dall'archivio predefinito
+     * @throws IOException in caso di errore durante la lettura da file
+     * @throws ClassNotFoundException se i dati serializzati non sono compatibili
+     */
+    public void caricaArchivioDaFile(File file, boolean segnaModificato) throws IOException, ClassNotFoundException {
+        DatiArchivio dati = ArchivioFile.leggiDaFileEsistente(file);
+        sostituisciArchivio(dati, segnaModificato);
+    }
+
+    /**
+     * @brief Sostituisce l'archivio della sessione corrente con i dati forniti.
+     *
+     * Ricollega ogni prenotazione alle istanze canoniche di Aula e Docente in mappa
+     * per garantire che successive modifiche di codice o e-mail si riflettano ovunque.
+     *
+     * @param dati            contenitore dei dati caricati
+     * @param segnaModificato true se i dati provengono da un file esterno non ancora salvato nell'archivio locale
+     * @throws IllegalArgumentException se dati è nullo
+     */
+    public void sostituisciArchivio(DatiArchivio dati, boolean segnaModificato) {
+        if (dati == null) {
+            throw new IllegalArgumentException("I dati dell'archivio non possono essere nulli.");
+        }
+        this.aule.clear();
+        this.docenti.clear();
+        this.prenotazioni.clear();
+
+        if (dati.getAule() != null) {
+            for (Aula a : dati.getAule()) {
+                if (a != null && a.getCodice() != null) {
+                    this.aule.put(a.getCodice().trim().toLowerCase(), a);
+                }
+            }
+        }
+        if (dati.getDocenti() != null) {
+            for (Docente d : dati.getDocenti()) {
+                if (d != null && d.getEmail() != null) {
+                    this.docenti.put(d.getEmail().trim().toLowerCase(), d);
+                }
+            }
+        }
+        if (dati.getPrenotazioni() != null) {
+            for (Prenotazione p : dati.getPrenotazioni()) {
+                if (p != null) {
+                    if (p.getAula() != null && p.getAula().getCodice() != null) {
+                        Aula canonica = this.aule.get(p.getAula().getCodice().trim().toLowerCase());
+                        if (canonica != null) {
+                            p.setAula(canonica);
+                        }
+                    }
+                    if (p.getDocente() != null && p.getDocente().getEmail() != null) {
+                        Docente canonico = this.docenti.get(p.getDocente().getEmail().trim().toLowerCase());
+                        if (canonico != null) {
+                            p.setDocente(canonico);
+                        }
+                    }
+                    this.prenotazioni.add(p);
+                }
+            }
+        }
+        this.modificato = segnaModificato;
+    }
+
+    /**
+     * @brief Registra una nuova aula nel sistema verificando l'univocità del codice.
      *
      * @param aula l'aula da aggiungere
+     * @pre aula != null && !aule.containsKey(aula.getCodice().toLowerCase())
+     * @post L'aula è registrata in archivio e isModificato() == true.
+     * @throws IllegalArgumentException se l'aula è nulla o il codice è già in uso
      */
     public void aggiungiAula(Aula aula) {
+        if (aula == null) {
+            throw new IllegalArgumentException("L'aula da aggiungere non può essere nulla.");
+        }
+        String chiave = aula.getCodice().toLowerCase();
+        if (aule.containsKey(chiave)) {
+            throw new IllegalArgumentException("Esiste già un'aula con codice: " + aula.getCodice());
+        }
+        aule.put(chiave, aula);
+        modificato = true;
     }
 
     /**
-     * @brief Aggiorna i dati di un'aula esistente identificata dal codice.
+     * @brief Aggiorna i dati di un'aula esistente mantenendo invariato il codice identificativo.
      *
      * @param codice   codice univoco dell'aula da modificare
      * @param nome     nuovo nome dell'aula
@@ -94,147 +207,629 @@ public class GestorePrenotazioni {
      * @param capienza nuova capienza massima
      */
     public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) {
+        modificaAula(codice, codice, nome, edificio, piano, capienza);
     }
 
     /**
-     * @brief Rimuove un'aula dal sistema dato il suo codice identificativo.
+     * @brief Aggiorna i dati (incluso eventualmente il codice) di un'aula esistente.
+     *
+     * Tutte le prenotazioni già associate all'aula continuano a riferirsi alla stessa istanza
+     * e riportano automaticamente il codice aggiornato (RF1.2).
+     *
+     * @param codiceOriginale codice attuale dell'aula selezionata
+     * @param nuovoCodice     nuovo codice identificativo (o uguale al precedente)
+     * @param nome            nuovo nome dell'aula
+     * @param edificio        nuovo edificio
+     * @param piano           nuovo piano
+     * @param capienza        nuova capienza massima
+     * @throws IllegalArgumentException se l'aula non esiste, i dati non sono validi o il nuovo codice è duplicato
+     */
+    public void modificaAula(String codiceOriginale, String nuovoCodice, String nome,
+                             String edificio, int piano, int capienza) {
+        if (codiceOriginale == null || codiceOriginale.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice dell'aula da modificare non può essere vuoto.");
+        }
+        String vecchiaChiave = codiceOriginale.trim().toLowerCase();
+        Aula esistente = aule.get(vecchiaChiave);
+        if (esistente == null) {
+            throw new IllegalArgumentException("Nessuna aula trovata con codice: " + codiceOriginale);
+        }
+
+        Aula validata = new Aula(nuovoCodice, nome, edificio, piano, capienza);
+        String nuovaChiave = validata.getCodice().toLowerCase();
+        if (!nuovaChiave.equals(vecchiaChiave) && aule.containsKey(nuovaChiave)) {
+            throw new IllegalArgumentException("Esiste già un'altra aula con codice: " + validata.getCodice());
+        }
+
+        esistente.setCodice(validata.getCodice());
+        esistente.setNome(validata.getNome());
+        esistente.setEdificio(validata.getEdificio());
+        esistente.setPiano(validata.getPiano());
+        esistente.setCapienza(validata.getCapienza());
+
+        if (!nuovaChiave.equals(vecchiaChiave)) {
+            aule.remove(vecchiaChiave);
+            aule.put(nuovaChiave, esistente);
+        }
+        modificato = true;
+    }
+
+    /**
+     * @brief Rimuove un'aula dal sistema dato il suo codice identificativo, se priva di prenotazioni.
      *
      * @param codice codice univoco dell'aula da rimuovere
+     * @pre codice != null && !codice.trim().isEmpty() && aula esistente && nessuna prenotazione associata
+     * @post L'aula è rimossa dall'archivio e isModificato() == true.
+     * @throws IllegalArgumentException se il codice è vuoto o l'aula non esiste
+     * @throws IllegalStateException se esistono prenotazioni associate all'aula
      */
     public void rimuoviAula(String codice) {
+        if (codice == null || codice.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice dell'aula non può essere vuoto.");
+        }
+        String chiave = codice.trim().toLowerCase();
+        Aula daRimuovere = aule.get(chiave);
+        if (daRimuovere == null) {
+            throw new IllegalArgumentException("Nessuna aula trovata con codice: " + codice);
+        }
+        for (Prenotazione p : prenotazioni) {
+            if (p.getAula() == daRimuovere || p.getAula().equals(daRimuovere)) {
+                throw new IllegalStateException("Impossibile eliminare l'aula " + daRimuovere.getCodice()
+                        + ": esistono prenotazioni associate.");
+            }
+        }
+        aule.remove(chiave);
+        modificato = true;
     }
 
     /**
-     * @brief Restituisce l'elenco completo delle aule registrate.
+     * @brief Restituisce l'elenco completo delle aule registrate ordinate per codice.
      *
-     * @return lista delle aule presenti nel sistema ordinata per codice
+     * @return lista delle aule presenti nel sistema
      */
     public List<Aula> getElencoAule() {
-        return null;
+        return getElencoAuleOrdinate(Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER));
     }
 
     /**
-     * @brief Cerca le aule che soddisfano i criteri di filtro specificati.
+     * @brief Restituisce l'elenco delle aule ordinato secondo il comparatore specificato.
      *
-     * @param codice      filtro sul codice dell'aula (null o vuoto se non applicato)
+     * @param comparatore criterio di ordinamento (se nullo usa l'ordine per codice)
+     * @return lista ordinata delle aule
+     */
+    public List<Aula> getElencoAuleOrdinate(Comparator<Aula> comparatore) {
+        List<Aula> risultato = new ArrayList<>(aule.values());
+        Comparator<Aula> criterio = (comparatore != null)
+                ? comparatore
+                : Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER);
+        risultato.sort(criterio);
+        return risultato;
+    }
+
+    /**
+     * @brief Cerca le aule per nome, codice e capienza minima.
+     *
      * @param nome        filtro sul nome dell'aula (null o vuoto se non applicato)
-     * @param capienzaMin capienza minima richiesta (<= 0 se non applicato)
+     * @param codice      filtro sul codice dell'aula (null o vuoto se non applicato)
+     * @param capienzaMin capienza minima richiesta (0 se non applicata)
      * @return lista delle aule corrispondenti ai criteri
      */
-    public List<Aula> cercaAule(String codice, String nome, int capienzaMin) {
-        return null;
+    public List<Aula> cercaAule(String nome, String codice, int capienzaMin) {
+        return cercaAule(nome, codice, null, capienzaMin);
     }
 
-    // =========================================================================
-    // GESTIONE DOCENTI
-    // =========================================================================
+    /**
+     * @brief Cerca le aule che soddisfano i criteri di filtro specificati (RF1.6, UC05).
+     *
+     * @param nome        filtro sul nome dell'aula (null o vuoto se non applicato)
+     * @param codice      filtro sul codice dell'aula (null o vuoto se non applicato)
+     * @param edificio    filtro sull'edificio dell'aula (null o vuoto se non applicato)
+     * @param capienzaMin capienza minima richiesta (0 se non applicata; non può essere negativa)
+     * @return lista delle aule corrispondenti ai criteri
+     * @throws IllegalArgumentException se capienzaMin è negativa
+     */
+    public List<Aula> cercaAule(String nome, String codice, String edificio, int capienzaMin) {
+        if (capienzaMin < 0) {
+            throw new IllegalArgumentException("La capienza minima richiesta non può essere negativa.");
+        }
+        String filtroNome = (nome == null) ? "" : nome.trim().toLowerCase();
+        String filtroCodice = (codice == null) ? "" : codice.trim().toLowerCase();
+        String filtroEdificio = (edificio == null) ? "" : edificio.trim().toLowerCase();
+
+        List<Aula> risultato = new ArrayList<>();
+        for (Aula a : getElencoAule()) {
+            boolean matchNome = filtroNome.isEmpty()
+                    || (a.getNome() != null && a.getNome().toLowerCase().contains(filtroNome));
+            boolean matchCodice = filtroCodice.isEmpty()
+                    || a.getCodice().toLowerCase().contains(filtroCodice);
+            boolean matchEdificio = filtroEdificio.isEmpty()
+                    || (a.getEdificio() != null && a.getEdificio().toLowerCase().contains(filtroEdificio));
+            boolean matchCapienza = capienzaMin == 0 || a.getCapienza() >= capienzaMin;
+            if (matchNome && matchCodice && matchEdificio && matchCapienza) {
+                risultato.add(a);
+            }
+        }
+        return risultato;
+    }
 
     /**
-     * @brief Registra un nuovo docente nel sistema.
+     * @brief Registra un nuovo docente nel sistema verificando l'univocità dell'e-mail istituzionale.
      *
      * @param docente il docente da aggiungere
+     * @pre docente != null && !docenti.containsKey(docente.getEmail().toLowerCase())
+     * @post Il docente è registrato in archivio e isModificato() == true.
+     * @throws IllegalArgumentException se il docente è nullo o l'e-mail è già registrata
      */
     public void aggiungiDocente(Docente docente) {
+        if (docente == null) {
+            throw new IllegalArgumentException("Il docente da aggiungere non può essere nullo.");
+        }
+        String chiave = docente.getEmail().toLowerCase();
+        if (docenti.containsKey(chiave)) {
+            throw new IllegalArgumentException("Esiste già un docente con e-mail: " + docente.getEmail());
+        }
+        docenti.put(chiave, docente);
+        modificato = true;
     }
 
     /**
-     * @brief Aggiorna i dati anagrafici di un docente esistente.
+     * @brief Aggiorna nome e cognome di un docente esistente mantenendo invariata l'e-mail.
      *
      * @param email   e-mail istituzionale univoca del docente da modificare
      * @param nome    nuovo nome del docente
      * @param cognome nuovo cognome del docente
      */
     public void modificaDocente(String email, String nome, String cognome) {
+        modificaDocente(email, email, nome, cognome);
     }
 
     /**
-     * @brief Rimuove un docente dal sistema e cancella a cascata le sue prenotazioni.
+     * @brief Aggiorna i dati anagrafici e/o l'e-mail istituzionale di un docente esistente.
+     *
+     * Tutte le prenotazioni già associate al docente continuano a riferirsi alla stessa istanza
+     * e riportano automaticamente l'e-mail aggiornata (RF2.2).
+     *
+     * @param emailOriginale e-mail attuale del docente selezionato
+     * @param nuovaEmail     nuova e-mail istituzionale (@unisa.it)
+     * @param nome           nuovo nome del docente
+     * @param cognome        nuovo cognome del docente
+     * @throws IllegalArgumentException se il docente non esiste, i dati non sono validi o la nuova e-mail è duplicata
+     */
+    public void modificaDocente(String emailOriginale, String nuovaEmail, String nome, String cognome) {
+        if (emailOriginale == null || emailOriginale.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'e-mail del docente da modificare non può essere vuota.");
+        }
+        String vecchiaChiave = emailOriginale.trim().toLowerCase();
+        Docente esistente = docenti.get(vecchiaChiave);
+        if (esistente == null) {
+            throw new IllegalArgumentException("Nessun docente trovato con e-mail: " + emailOriginale);
+        }
+
+        Docente validato = new Docente(nuovaEmail, nome, cognome);
+        String nuovaChiave = validato.getEmail().toLowerCase();
+        if (!nuovaChiave.equals(vecchiaChiave) && docenti.containsKey(nuovaChiave)) {
+            throw new IllegalArgumentException("Esiste già un altro docente con e-mail: " + validato.getEmail());
+        }
+
+        esistente.setEmail(validato.getEmail());
+        esistente.setNome(validato.getNome());
+        esistente.setCognome(validato.getCognome());
+
+        if (!nuovaChiave.equals(vecchiaChiave)) {
+            docenti.remove(vecchiaChiave);
+            docenti.put(nuovaChiave, esistente);
+        }
+        modificato = true;
+    }
+
+    /**
+     * @brief Conta quante prenotazioni sono attualmente associate a un dato docente.
+     *
+     * @param docente docente da verificare
+     * @return numero di prenotazioni associate
+     */
+    public int contaPrenotazioniDocente(Docente docente) {
+        if (docente == null) {
+            return 0;
+        }
+        int conteggio = 0;
+        for (Prenotazione p : prenotazioni) {
+            if (p.getDocente() == docente || p.getDocente().equals(docente)) {
+                conteggio++;
+            }
+        }
+        return conteggio;
+    }
+
+    /**
+     * @brief Rimuove un docente dal sistema eliminando a cascata tutte le sue prenotazioni (RF2.3, RF2.4).
      *
      * @param email e-mail univoca del docente da rimuovere
+     * @pre email != null && !email.trim().isEmpty() && docente esistente
+     * @post Il docente e tutte le sue prenotazioni sono rimossi dall'archivio; isModificato() == true.
+     * @throws IllegalArgumentException se l'e-mail è vuota o il docente non esiste
      */
     public void rimuoviDocente(String email) {
+        if (email == null || email.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'e-mail del docente non può essere vuota.");
+        }
+        String chiave = email.trim().toLowerCase();
+        Docente daRimuovere = docenti.get(chiave);
+        if (daRimuovere == null) {
+            throw new IllegalArgumentException("Nessun docente trovato con e-mail: " + email);
+        }
+        Iterator<Prenotazione> it = prenotazioni.iterator();
+        while (it.hasNext()) {
+            Prenotazione p = it.next();
+            if (p.getDocente() == daRimuovere || p.getDocente().equals(daRimuovere)) {
+                it.remove();
+            }
+        }
+        docenti.remove(chiave);
+        modificato = true;
     }
 
     /**
-     * @brief Restituisce l'elenco completo dei docenti registrati.
+     * @brief Restituisce l'elenco completo dei docenti registrati ordinato per cognome e nome.
      *
-     * @return lista dei docenti presenti nel sistema ordinata per cognome e nome
+     * @return lista dei docenti presenti nel sistema
      */
     public List<Docente> getElencoDocenti() {
-        return null;
+        return getElencoDocentiOrdinati(
+                Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER)
+        );
     }
 
     /**
-     * @brief Cerca i docenti che soddisfano i criteri di filtro specificati.
+     * @brief Restituisce l'elenco dei docenti ordinato secondo il comparatore specificato.
+     *
+     * @param comparatore criterio di ordinamento (se nullo usa cognome e nome)
+     * @return lista ordinata dei docenti
+     */
+    public List<Docente> getElencoDocentiOrdinati(Comparator<Docente> comparatore) {
+        List<Docente> risultato = new ArrayList<>(docenti.values());
+        Comparator<Docente> criterio = (comparatore != null)
+                ? comparatore
+                : Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER);
+        risultato.sort(criterio);
+        return risultato;
+    }
+
+    /**
+     * @brief Cerca i docenti che soddisfano i filtri per cognome e/o e-mail istituzionale.
      *
      * @param cognome filtro sul cognome del docente (null o vuoto se non applicato)
      * @param email   filtro sull'e-mail del docente (null o vuoto se non applicato)
      * @return lista dei docenti corrispondenti ai criteri
      */
     public List<Docente> cercaDocenti(String cognome, String email) {
-        return null;
+        return cercaDocenti(null, cognome, email);
     }
 
-    // =========================================================================
-    // GESTIONE PRENOTAZIONI
-    // =========================================================================
+    /**
+     * @brief Cerca i docenti che soddisfano i filtri per nome, cognome e/o e-mail istituzionale (RF2.6, UC10).
+     *
+     * @param nome    filtro sul nome del docente (null o vuoto se non applicato)
+     * @param cognome filtro sul cognome del docente (null o vuoto se non applicato)
+     * @param email   filtro sull'e-mail del docente (null o vuoto se non applicato)
+     * @return lista dei docenti corrispondenti ai criteri
+     */
+    public List<Docente> cercaDocenti(String nome, String cognome, String email) {
+        String filtroNome = (nome == null) ? "" : nome.trim().toLowerCase();
+        String filtroCognome = (cognome == null) ? "" : cognome.trim().toLowerCase();
+        String filtroEmail = (email == null) ? "" : email.trim().toLowerCase();
+
+        List<Docente> risultato = new ArrayList<>();
+        for (Docente d : getElencoDocenti()) {
+            boolean matchNome = filtroNome.isEmpty() || d.getNome().toLowerCase().contains(filtroNome);
+            boolean matchCognome = filtroCognome.isEmpty() || d.getCognome().toLowerCase().contains(filtroCognome);
+            boolean matchEmail = filtroEmail.isEmpty() || d.getEmail().toLowerCase().contains(filtroEmail);
+            if (matchNome && matchCognome && matchEmail) {
+                risultato.add(d);
+            }
+        }
+        return risultato;
+    }
 
     /**
-     * @brief Individua tutte le aule libere in una specifica data e fascia oraria.
+     * @brief Individua tutte le aule libere in una specifica data e fascia oraria (RF3.0).
      *
      * @param data   data richiesta
      * @param inizio ora di inizio della fascia richiesta
      * @param fine   ora di fine della fascia richiesta
      * @return lista delle aule disponibili nell'intervallo indicato
+     * @throws IllegalArgumentException se i parametri sono nulli o l'intervallo orario non è valido
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime inizio, LocalTime fine) {
-        return null;
+        if (data == null || inizio == null || fine == null) {
+            throw new IllegalArgumentException("Data, ora di inizio e ora di fine sono obbligatorie.");
+        }
+        if (!fine.isAfter(inizio)) {
+            throw new IllegalArgumentException("L'ora di fine deve essere strettamente successiva all'ora di inizio.");
+        }
+
+        List<Aula> disponibili = new ArrayList<>();
+        for (Aula aula : getElencoAule()) {
+            boolean occupata = false;
+            for (Prenotazione p : prenotazioni) {
+                if (p.getAula().equals(aula) && p.siSovrapponeA(data, inizio, fine)) {
+                    occupata = true;
+                    break;
+                }
+            }
+            if (!occupata) {
+                disponibili.add(aula);
+            }
+        }
+        return disponibili;
     }
 
     /**
-     * @brief Registra una nuova prenotazione (singola o serie ricorrente) previa verifica di disponibilita.
+     * @brief Registra una nuova prenotazione (singola o serie ricorrente) previa validazione temporale e verifica conflitti.
+     *
+     * Verifica che la prima occorrenza non sia nel passato rispetto alla data e all'ora correnti (RF3.5)
+     * e che non vi siano sovrapposizioni per aula o docente (RF3.3, RF3.4).
      *
      * @param prenotazione la prenotazione da inserire
+     * @pre prenotazione != null && aula e docente registrati && prima occorrenza >= istante corrente && assenza di conflitti
+     * @post Tutte le occorrenze generate sono aggiunte in archivio e isModificato() == true.
+     * @throws IllegalArgumentException se i riferimenti o l'intervallo temporale non sono validi
+     * @throws IllegalStateException in caso di conflitto di prenotazione per aula o docente
      */
     public void aggiungiPrenotazione(Prenotazione prenotazione) {
+        aggiungiPrenotazione(prenotazione, LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES));
     }
 
     /**
-     * @brief Rimuove una singola prenotazione dal sistema.
+     * @brief Registra una nuova prenotazione confrontando la prima occorrenza con l'istante di riferimento fornito.
+     *
+     * @param prenotazione      la prenotazione da inserire
+     * @param istanteRiferimento data e ora correnti per la verifica RF3.5
+     */
+    public void aggiungiPrenotazione(Prenotazione prenotazione, LocalDateTime istanteRiferimento) {
+        if (prenotazione == null) {
+            throw new IllegalArgumentException("La prenotazione non può essere nulla.");
+        }
+        Aula aulaSistema = aule.get(prenotazione.getAula().getCodice().toLowerCase());
+        if (aulaSistema == null) {
+            throw new IllegalArgumentException("L'aula selezionata non è registrata nel sistema.");
+        }
+        Docente docenteSistema = docenti.get(prenotazione.getDocente().getEmail().toLowerCase());
+        if (docenteSistema == null) {
+            throw new IllegalArgumentException("Il docente selezionato non è registrato nel sistema.");
+        }
+
+        if (istanteRiferimento != null) {
+            LocalDateTime inizioPrimaOccorrenza = LocalDateTime.of(
+                    prenotazione.getData(),
+                    prenotazione.getOraInizio()
+            );
+            if (inizioPrimaOccorrenza.isBefore(istanteRiferimento)) {
+                throw new IllegalArgumentException(
+                        "La data e l'ora di inizio della prenotazione devono essere uguali o successive alla data e all'ora correnti."
+                );
+            }
+        }
+
+        prenotazione.setAula(aulaSistema);
+        prenotazione.setDocente(docenteSistema);
+
+        List<Prenotazione> occorrenze = generaOccorrenze(prenotazione);
+        verificaAssenzaConflittiSerie(occorrenze);
+
+        prenotazioni.addAll(occorrenze);
+        modificato = true;
+    }
+
+    private List<Prenotazione> generaOccorrenze(Prenotazione base) {
+        List<Prenotazione> lista = new ArrayList<>();
+        if (!base.isRicorrente()) {
+            lista.add(base);
+            return lista;
+        }
+
+        LocalDate corrente = base.getData();
+        LocalDate termine = base.getDataFineRicorrenza();
+        while (!corrente.isAfter(termine)) {
+            lista.add(new Prenotazione(
+                    base.getAula(),
+                    base.getDocente(),
+                    base.getTipoAttivita(),
+                    base.getDenominazione(),
+                    corrente,
+                    base.getOraInizio(),
+                    base.getOraFine(),
+                    termine
+            ));
+            corrente = corrente.plusWeeks(1);
+        }
+        return lista;
+    }
+
+    private void verificaAssenzaConflittiSerie(List<Prenotazione> occorrenze) {
+        List<LocalDate> dateConflittoAula = new ArrayList<>();
+        List<LocalDate> dateConflittoDocente = new ArrayList<>();
+
+        for (Prenotazione candidata : occorrenze) {
+            for (Prenotazione esistente : prenotazioni) {
+                if (esistente.siSovrapponeA(candidata.getData(), candidata.getOraInizio(), candidata.getOraFine())) {
+                    if (esistente.getAula().equals(candidata.getAula())
+                            && !dateConflittoAula.contains(candidata.getData())) {
+                        dateConflittoAula.add(candidata.getData());
+                    }
+                    if (esistente.getDocente().equals(candidata.getDocente())
+                            && !dateConflittoDocente.contains(candidata.getData())) {
+                        dateConflittoDocente.add(candidata.getData());
+                    }
+                }
+            }
+        }
+
+        if (!dateConflittoAula.isEmpty()) {
+            Prenotazione rif = occorrenze.get(0);
+            throw new IllegalStateException("Conflitto aula: l'aula " + rif.getAula().getCodice()
+                    + " è già occupata nelle date: " + formattaElencoDate(dateConflittoAula) + ".");
+        }
+        if (!dateConflittoDocente.isEmpty()) {
+            Prenotazione rif = occorrenze.get(0);
+            throw new IllegalStateException("Conflitto docente: il docente " + rif.getDocente().getCognome()
+                    + " è già impegnato nelle date: " + formattaElencoDate(dateConflittoDocente) + ".");
+        }
+    }
+
+    private String formattaElencoDate(List<LocalDate> date) {
+        List<String> formattate = new ArrayList<>();
+        for (LocalDate d : date) {
+            if (d != null) {
+                formattate.add(d.format(Prenotazione.FORMATO_DATA_IT));
+            }
+        }
+        return String.join(", ", formattate);
+    }
+
+    /**
+     * @brief Rimuove una singola prenotazione (autonoma o singola occorrenza di una serie) dal sistema (RF3.8).
      *
      * @param prenotazione la prenotazione da rimuovere
+     * @pre prenotazione != null
+     * @post La prenotazione è rimossa dall'archivio se presente; in tal caso isModificato() == true.
+     * @throws IllegalArgumentException se la prenotazione è nulla
      */
     public void rimuoviPrenotazione(Prenotazione prenotazione) {
+        if (prenotazione == null) {
+            throw new IllegalArgumentException("La prenotazione da rimuovere non può essere nulla.");
+        }
+        if (prenotazioni.remove(prenotazione)) {
+            modificato = true;
+        }
     }
 
     /**
-     * @brief Rimuove tutte le occorrenze future della serie ricorrente a partire da una data.
+     * @brief Individua tutte le occorrenze future di una serie ricorrente a partire da una data selezionata (RF3.9, UC16).
+     *
+     * La data selezionata deve essere uguale o successiva alla data odierna; vengono selezionate
+     * solo le occorrenze con data uguale o successiva a quella indicata e data/ora di inizio future.
      *
      * @param riferimento prenotazione appartenente alla serie ricorrente
-     * @param daData      data a partire dalla quale (inclusa) eliminare le occorrenze
-     * @return numero di prenotazioni rimosse
+     * @param daData      data selezionata a partire dalla quale individuare le occorrenze
+     * @return lista ordinata delle occorrenze future da eliminare
+     * @throws IllegalArgumentException se riferimento non è ricorrente o daData precede la data corrente
      */
-    public int rimuoviSerieRicorrente(Prenotazione riferimento, LocalDate daData) {
-        return 0;
+    public List<Prenotazione> individuaOccorrenzeFutureSerie(Prenotazione riferimento, LocalDate daData) {
+        return individuaOccorrenzeFutureSerie(riferimento, daData, LocalDateTime.now());
     }
 
     /**
-     * @brief Restituisce l'elenco completo delle prenotazioni registrate.
+     * @brief Individua le occorrenze future di una serie ricorrente rispetto all'istante di conferma fornito.
      *
-     * @return lista delle prenotazioni presenti nel sistema ordinata cronologicamente
+     * @param riferimento     prenotazione appartenente alla serie
+     * @param daData          data selezionata dall'operatore
+     * @param istanteConferma data e ora del momento della conferma
+     * @return lista ordinata delle occorrenze future individuata
+     */
+    public List<Prenotazione> individuaOccorrenzeFutureSerie(Prenotazione riferimento, LocalDate daData,
+                                                             LocalDateTime istanteConferma) {
+        if (riferimento == null) {
+            throw new IllegalArgumentException("La prenotazione di riferimento non può essere nulla.");
+        }
+        if (!riferimento.isRicorrente()) {
+            throw new IllegalArgumentException("La prenotazione selezionata non appartiene a una serie ricorrente.");
+        }
+        if (daData == null) {
+            throw new IllegalArgumentException("La data di partenza per la cancellazione non può essere nulla.");
+        }
+        LocalDate oggi = (istanteConferma != null) ? istanteConferma.toLocalDate() : LocalDate.now();
+        if (daData.isBefore(oggi)) {
+            throw new IllegalArgumentException("La data selezionata deve essere uguale o successiva alla data corrente.");
+        }
+
+        List<Prenotazione> trovate = new ArrayList<>();
+        for (Prenotazione corrente : prenotazioni) {
+            if (corrente.stessaSerieDi(riferimento) && !corrente.getData().isBefore(daData)) {
+                boolean futura = (istanteConferma == null)
+                        || LocalDateTime.of(corrente.getData(), corrente.getOraInizio()).isAfter(istanteConferma);
+                if (futura) {
+                    trovate.add(corrente);
+                }
+            }
+        }
+        trovate.sort(Comparator.comparing(Prenotazione::getData).thenComparing(Prenotazione::getOraInizio));
+        return trovate;
+    }
+
+    /**
+     * @brief Rimuove in un'unica operazione le occorrenze future di una serie ricorrente a partire da una data (RF3.9).
+     *
+     * @param riferimento prenotazione appartenente alla serie ricorrente
+     * @param daData      data selezionata (>= data corrente)
+     * @return numero di occorrenze effettivamente rimosse
+     */
+    public int rimuoviSerieRicorrenteDaData(Prenotazione riferimento, LocalDate daData) {
+        return rimuoviSerieRicorrenteDaData(riferimento, daData, LocalDateTime.now());
+    }
+
+    /**
+     * @brief Rimuove le occorrenze future di una serie ricorrente rispetto all'istante di conferma specificato.
+     *
+     * @param riferimento     prenotazione appartenente alla serie
+     * @param daData          data selezionata
+     * @param istanteConferma istante della conferma
+     * @return numero di occorrenze rimosse
+     */
+    public int rimuoviSerieRicorrenteDaData(Prenotazione riferimento, LocalDate daData,
+                                            LocalDateTime istanteConferma) {
+        List<Prenotazione> daEliminare = individuaOccorrenzeFutureSerie(riferimento, daData, istanteConferma);
+        if (!daEliminare.isEmpty()) {
+            prenotazioni.removeAll(daEliminare);
+            modificato = true;
+        }
+        return daEliminare.size();
+    }
+
+    /**
+     * @brief Rimuove le occorrenze future della serie ricorrente a partire dalla data della prenotazione o da oggi.
+     *
+     * @param prenotazione una prenotazione appartenente alla serie da eliminare
+     */
+    public void rimuoviSerieRicorrente(Prenotazione prenotazione) {
+        if (prenotazione == null) {
+            throw new IllegalArgumentException("La prenotazione di riferimento non può essere nulla.");
+        }
+        LocalDate oggi = LocalDate.now();
+        LocalDate partenza = prenotazione.getData().isBefore(oggi) ? oggi : prenotazione.getData();
+        rimuoviSerieRicorrenteDaData(prenotazione, partenza);
+    }
+
+    /**
+     * @brief Restituisce l'elenco completo delle prenotazioni registrate in ordine cronologico (RF3.6).
+     *
+     * @return lista delle prenotazioni ordinate per data e ora di inizio
      */
     public List<Prenotazione> getElencoPrenotazioni() {
-        return null;
+        List<Prenotazione> risultato = new ArrayList<>(prenotazioni);
+        risultato.sort(Comparator.comparing(Prenotazione::getData)
+                .thenComparing(Prenotazione::getOraInizio));
+        return risultato;
     }
 
     /**
-     * @brief Filtra le prenotazioni per aula e/o per docente.
+     * @brief Filtra le prenotazioni per aula e/o per docente mantenendo l'ordine cronologico (RF3.7).
      *
      * @param aula    aula su cui filtrare (null per tutte le aule)
      * @param docente docente su cui filtrare (null per tutti i docenti)
      * @return lista delle prenotazioni corrispondenti ai filtri
      */
     public List<Prenotazione> filtraPrenotazioni(Aula aula, Docente docente) {
-        return null;
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : getElencoPrenotazioni()) {
+            boolean matchAula = (aula == null) || p.getAula().equals(aula);
+            boolean matchDocente = (docente == null) || p.getDocente().equals(docente);
+            if (matchAula && matchDocente) {
+                risultato.add(p);
+            }
+        }
+        return risultato;
     }
 }

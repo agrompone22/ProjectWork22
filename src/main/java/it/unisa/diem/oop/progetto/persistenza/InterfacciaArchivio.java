@@ -15,10 +15,10 @@ public interface InterfacciaArchivio {
     /**
      * @brief Salva l'intero stato dell'archivio sul supporto persistente.
      *
-     * @pre dati != null
      * @param dati contenitore con le collezioni di aule, docenti e prenotazioni
+     * @pre dati != null
+     * @post Lo stato dell'archivio è persistito sul supporto configurato.
      * @throws IOException se si verifica un errore durante la scrittura
-     * @throws IllegalArgumentException se dati e' null
      */
     void salva(DatiArchivio dati) throws IOException;
 
@@ -26,8 +26,9 @@ public interface InterfacciaArchivio {
      * @brief Carica l'intero stato dell'archivio dal supporto persistente.
      *
      * @return oggetto DatiArchivio contenente i dati caricati (o vuoto al primo avvio)
+     * @post Restituisce un oggetto DatiArchivio non nullo.
      * @throws IOException se si verifica un errore durante la lettura
-     * @throws ClassNotFoundException se la classe serializzata non e' compatibile
+     * @throws ClassNotFoundException se la classe serializzata non è compatibile
      */
     DatiArchivio carica() throws IOException, ClassNotFoundException;
 }
