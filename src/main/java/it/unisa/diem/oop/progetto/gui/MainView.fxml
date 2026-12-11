@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane prefHeight="660.0" prefWidth="1080.0"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="it.unisa.diem.oop.progetto.gui.MainViewController">
+
+    <top>
+        <fx:include fx:id="archivio" source="ArchivioView.fxml"/>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabPanePrincipale" tabClosingPolicy="UNAVAILABLE">
+
+            <Tab fx:id="tabPrenotazioni" text="Gestione prenotazioni">
+                <fx:include fx:id="prenotazioni" source="PrenotazioniView.fxml"/>
+            </Tab>
+
+            <Tab text="Gestione aule">
+                <fx:include fx:id="aule" source="AuleView.fxml"/>
+            </Tab>
+
+            <Tab text="Gestione docenti">
+                <fx:include fx:id="docenti" source="DocentiView.fxml"/>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

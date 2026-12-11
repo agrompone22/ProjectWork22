@@ -162,8 +162,8 @@ public class ArchivioController implements Initializable {
             fileChooser.setInitialDirectory(dirCorrente);
         }
         fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("File Archivio (.obj, *.dat)", ".obj", "*.dat"),
-                new FileChooser.ExtensionFilter("Tutti i file (.)", ".")
+                new FileChooser.ExtensionFilter("File Archivio (*.obj, *.dat)", "*.obj", "*.dat"),
+                new FileChooser.ExtensionFilter("Tutti i file (*.*)", "*.*")
         );
 
         File fileSelezionato = fileChooser.showOpenDialog(mainController.getStage());
