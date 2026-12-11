@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox spacing="14.0" alignment="CENTER_LEFT" styleClass="header-bar"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="it.unisa.diem.oop.progetto.gui.ArchivioController">
+
+    <VBox spacing="1.0" alignment="CENTER_LEFT">
+        <Label text="Gestione Prenotazioni Aule" styleClass="header-title"/>
+        <HBox spacing="8.0" alignment="CENTER_LEFT">
+            <Label text="Università di Salerno • DIEM" styleClass="header-subtitle"/>
+            <Label fx:id="lblOrologioLive" text="--/--/---- --:--" styleClass="live-clock"/>
+        </HBox>
+    </VBox>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <HBox spacing="8.0" alignment="CENTER">
+        <Label fx:id="lblKpiAule" text="Aule: 0" styleClass="kpi-chip"/>
+        <Label fx:id="lblKpiDocenti" text="Docenti: 0" styleClass="kpi-chip"/>
+        <Label fx:id="lblKpiPrenotazioni" text="Prenotazioni: 0" styleClass="kpi-chip"/>
+    </HBox>
+
+    <Label fx:id="lblStatoArchivio" text="Salvato" styleClass="badge-salvato"/>
+
+    <HBox spacing="8.0" alignment="CENTER_RIGHT">
+        <Button text="Salva" onAction="#handleSalvaArchivio" styleClass="btn-primary"/>
+        <Button text="Carica archivio" onAction="#handleCaricaArchivio" styleClass="btn-header"/>
+    </HBox>
+</HBox>
