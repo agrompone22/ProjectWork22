@@ -1,4 +1,3 @@
-
 /**
  * @file App.java
  * @brief Classe principale (entry point) dell'applicazione
@@ -13,12 +12,12 @@ import it.unisa.diem.oop.progetto.service.GestorePrenotazioni;
 import java.io.IOException;
 import java.net.URL;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -151,16 +150,12 @@ public class App extends Application {
         stage.setMinHeight(640);
         stage.setScene(scene);
 
-        // Impedisce la chiusura accidentale in presenza di modifiche non salvate.
+        // Delega a MainViewController la gestione delle modifiche non salvate (Salva / Scarta / Annulla).
         stage.setOnCloseRequest(event -> {
-            if (this.gestore != null && this.gestore.isModificato()) {
-                Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-                conferma.setTitle("Modifiche non salvate");
-                conferma.setHeaderText(null);
-                conferma.setContentText("Ci sono modifiche non salvate su file. Vuoi uscire comunque?");
-                if (conferma.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
-                    event.consume();
-                }
+            if (controller != null && !controller.chiediConfermaModificheNonSalvate()) {
+                event.consume();
+            } else {
+                Platform.exit();
             }
         });
 

@@ -1,4 +1,3 @@
-
 /**
  * @file MainViewController.java
  * @brief Controller JavaFX principale che coordina i sotto-controller della vista.
