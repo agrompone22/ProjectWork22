@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Gestisce anagrafica docenti, ricerca per nome/cognome/e-mail e dettaglio interattivo delle prenotazioni effettuate.  
+<p>Gestisce anagrafica docenti, ricerca per nome/cognome/e-mail e dettaglio interattivo delle prenotazioni effettuate (RF2.0-RF2.7).  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for it.unisa.diem.oop.progetto.gui.DocentiController:</div>
@@ -124,14 +124,16 @@ Inheritance diagram for it.unisa.diem.oop.progetto.gui.DocentiController:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2a24f6ffc4b0029fa41a3c560ee5b6e7" id="r_a2a24f6ffc4b0029fa41a3c560ee5b6e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2a24f6ffc4b0029fa41a3c560ee5b6e7">initialize</a> (URL url, ResourceBundle rb)</td></tr>
-<tr class="memdesc:a2a24f6ffc4b0029fa41a3c560ee5b6e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la tabella dei docenti e i criteri di ordinamento.  <br /></td></tr>
+<tr class="memdesc:a2a24f6ffc4b0029fa41a3c560ee5b6e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la vista di gestione docenti dopo il caricamento FXML.  <br /></td></tr>
 <tr class="memitem:a24bf5de1668bd6be783e079418e1942e" id="r_a24bf5de1668bd6be783e079418e1942e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a24bf5de1668bd6be783e079418e1942e">setMainController</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html">MainViewController</a> mainController)</td></tr>
 <tr class="memdesc:a24bf5de1668bd6be783e079418e1942e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collega questo sotto-controller al controller principale.  <br /></td></tr>
 <tr class="memitem:aa469fd34b4e0d4ed1b972ef6516c28c5" id="r_aa469fd34b4e0d4ed1b972ef6516c28c5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa469fd34b4e0d4ed1b972ef6516c28c5">aggiornaTabellaDocenti</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt; docenti)</td></tr>
 <tr class="memdesc:aa469fd34b4e0d4ed1b972ef6516c28c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tabella dei docenti e i relativi contatori di prenotazioni preservando la selezione.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Gestisce anagrafica docenti, ricerca per nome/cognome/e-mail e dettaglio interattivo delle prenotazioni effettuate. </p>
+<div class="textblock"><p>Gestisce anagrafica docenti, ricerca per nome/cognome/e-mail e dettaglio interattivo delle prenotazioni effettuate (RF2.0-RF2.7). </p>
+<p>Coordina i controlli definiti nella vista FXML della gestione docenti. Delega al gestore le operazioni sull'archivio e al controller principale l'aggiornamento delle viste, le notifiche e la navigazione. </p><dl class="section note"><dt>Note</dt><dd>I controlli annotati con <code>FXML</code> vengono iniettati dal FXMLLoader; il controller principale viene associato separatamente tramite <a class="el" href="#a24bf5de1668bd6be783e079418e1942e" title="Collega questo sotto-controller al controller principale.">setMainController()</a>.</dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="aa469fd34b4e0d4ed1b972ef6516c28c5" name="aa469fd34b4e0d4ed1b972ef6516c28c5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa469fd34b4e0d4ed1b972ef6516c28c5">&#9670;&#160;</a></span>aggiornaTabellaDocenti()</h2>
@@ -155,6 +157,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>docenti != null; la tabella è inizializzata e gli elementi sono compatibili con il comparatore corrente. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La tabella contiene una copia ordinata degli elementi ricevuti; la selezione precedente viene ripristinata se esiste un docente con la stessa e-mail, ignorando maiuscole e minuscole. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>L'elenco ricevuto non viene riordinato direttamente. Il conteggio viene aggiornato tramite le factory delle celle. </dd></dl>
 
 </div>
 </div>
@@ -177,14 +182,17 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inizializza la tabella dei docenti e i criteri di ordinamento. </p>
+<p>Inizializza la vista di gestione docenti dopo il caricamento FXML. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">url</td><td>percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice </td></tr>
-    <tr><td class="paramname">rb</td><td>risorse utilizzate per localizzare l'oggetto radice </td></tr>
+    <tr><td class="paramname">url</td><td>posizione della risorsa FXML, se disponibile </td></tr>
+    <tr><td class="paramname">rb</td><td>risorse di localizzazione, se disponibili </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>La tabella e le colonne FXML necessarie sono state iniettate. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La tabella è configurata; se presente, il selettore contiene i criteri di ordinamento e ha come valore iniziale Cognome e Nome. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>I parametri sono previsti da Initializable e non vengono utilizzati direttamente. </dd></dl>
 
 </div>
 </div>
@@ -206,10 +214,12 @@ Public Member Functions</h2></td></tr>
 <p>Collega questo sotto-controller al controller principale. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">mainController</td><td>istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a> </td></tr>
+    <tr><td class="paramname">mainController</td><td>riferimento al controller principale; può essere nullo </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il riferimento interno al controller principale coincide con quello ricevuto. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>L'associazione non aggiorna automaticamente la tabella. </dd></dl>
 
 </div>
 </div>

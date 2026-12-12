@@ -1,6 +1,8 @@
+
 /**
  * @file App.java
- * @brief Classe principale (entry point) dell'applicazione JavaFX di gestione prenotazioni.
+ * @brief Classe principale (entry point) dell'applicazione
+ * JavaFX di gestione delle prenotazioni.
  */
 package it.unisa.diem.oop.progetto;
 
@@ -23,23 +25,82 @@ import javafx.stage.Stage;
 
 /**
  * @class App
- * @brief Inizializza la persistenza su file (.obj), il servizio applicativo e la finestra JavaFX principale.
+ * @brief Classe responsabile dell'avvio dell'applicazione
+ * per la gestione delle prenotazioni delle aule universitarie.
+ *
+ * @details Inizializza lo strato di persistenza, il servizio
+ * applicativo e l'interfaccia grafica JavaFX.
+ *
+ * Si occupa del caricamento dell'archivio iniziale,
+ * della configurazione della finestra principale e
+ * dell'associazione tra il servizio applicativo
+ * e il controller principale.
+ *
+ * Gestisce inoltre la richiesta di conferma alla chiusura
+ * dell'applicazione in presenza di modifiche non salvate.
+ *
+ * @note Estende la classe Application di JavaFX.
+ * @note La logica applicativa e' delegata al GestorePrenotazioni,
+ * mentre la persistenza e' affidata ad ArchivioFile.
+ *
+ * @author Gruppo 22
  */
 public class App extends Application {
 
+    /** @brief Percorso del file utilizzato per la persistenza dell'archivio. */
     public static final String PERCORSO_ARCHIVIO = "archivio.obj";
+
+    /** @brief Percorso della risorsa FXML relativa alla vista principale. */
     private static final String PERCORSO_FXML = "/it/unisa/diem/oop/progetto/gui/MainView.fxml";
+
+    /** @brief Percorso del foglio di stile CSS dell'applicazione. */
     private static final String PERCORSO_CSS = "/it/unisa/diem/oop/progetto/gui/style.css";
+
+    /** @brief Percorso dell'immagine utilizzata come icona dell'applicazione. */
     private static final String PERCORSO_LOGO = "/it/unisa/diem/oop/progetto/gui/UNISALOGO.png";
+
+    /** @brief Titolo visualizzato nella finestra principale. */
     private static final String TITOLO_FINESTRA = "Gestione Prenotazioni Aule - UNISA DIEM";
 
+    /** @brief Istanza del servizio responsabile della logica applicativa. */
     private GestorePrenotazioni gestore;
 
     /**
-     * @brief Avvia la scena principale e carica l'archivio se gia presente su disco.
+     * @brief Inizializza e avvia l'interfaccia grafica dell'applicazione.
+     *
+     * @details Esegue le seguenti operazioni:
+     *
+     * - Inizializza lo strato di persistenza su file.
+     * - Crea il servizio applicativo GestorePrenotazioni.
+     * - Tenta il caricamento dell'archivio esistente.
+     * - Carica la vista principale mediante FXMLLoader.
+     * - Collega il controller principale al servizio applicativo.
+     * - Configura le dimensioni, lo stile e l'icona della finestra.
+     * - Registra il gestore dell'evento di chiusura.
+     * - Visualizza la finestra principale.
      *
      * @param stage finestra principale fornita dal runtime JavaFX
-     * @throws IOException se il caricamento del file FXML fallisce
+     *
+     * @pre stage != null
+     * @pre Il runtime JavaFX deve essere inizializzato.
+     *
+     * @post In caso di successo, il servizio applicativo e'
+     * inizializzato e la finestra principale viene visualizzata.
+     * @post Se il controller principale e' disponibile,
+     * gli vengono associati lo Stage e il GestorePrenotazioni.
+     * @post Viene configurata la richiesta di conferma
+     * alla chiusura in presenza di modifiche non salvate.
+     *
+     * @throws IOException se la risorsa FXML non viene trovata
+     * oppure il suo caricamento fallisce
+     *
+     * @note Gli errori durante il caricamento dell'archivio
+     * vengono comunicati all'operatore mediante un dialogo
+     * di avviso, senza interrompere direttamente l'avvio.
+     * @note Il foglio di stile e il logo vengono applicati
+     * soltanto se le rispettive risorse sono disponibili.
+     * @note La chiusura dell'applicazione non comporta
+     * il salvataggio automatico delle modifiche.
      */
     @Override
     public void start(Stage stage) throws IOException {
@@ -90,6 +151,7 @@ public class App extends Application {
         stage.setMinHeight(640);
         stage.setScene(scene);
 
+        // Impedisce la chiusura accidentale in presenza di modifiche non salvate.
         stage.setOnCloseRequest(event -> {
             if (this.gestore != null && this.gestore.isModificato()) {
                 Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
@@ -105,6 +167,27 @@ public class App extends Application {
         stage.show();
     }
 
+    /**
+     * @brief Mostra una finestra di avviso relativa a un errore.
+     *
+     * @details Utilizza un dialogo JavaFX di tipo WARNING
+     * per comunicare all'operatore eventuali problemi
+     * riscontrati durante l'inizializzazione dell'applicazione.
+     *
+     * @param titolo titolo della finestra di avviso
+     * @param intestazione descrizione sintetica del problema
+     * @param dettaglio informazioni aggiuntive sull'errore,
+     * eventualmente nulle
+     *
+     * @pre Il runtime JavaFX deve essere inizializzato.
+     * @post Viene visualizzata una finestra di avviso
+     * e viene attesa la sua chiusura.
+     *
+     * @note Se il parametro dettaglio e' nullo,
+     * viene utilizzata una stringa vuota.
+     * @note Il metodo non modifica direttamente
+     * i dati dell'archivio.
+     */
     private void mostraAvvisoErrore(String titolo, String intestazione, String dettaglio) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle(titolo);
@@ -114,9 +197,16 @@ public class App extends Application {
     }
 
     /**
-     * @brief Punto di ingresso standard per l'avvio dell'applicazione JavaFX.
+     * @brief Punto di ingresso standard dell'applicazione Java.
      *
-     * @param args argomenti da riga di comando
+     * @details Delega al runtime JavaFX l'avvio
+     * dell'applicazione e la gestione del relativo ciclo di vita.
+     *
+     * @param args argomenti ricevuti dalla riga di comando
+     *
+     * @note Il metodo launch() avvia il runtime JavaFX,
+     * che provvede successivamente a invocare start().
+     * @see start(Stage)
      */
     public static void main(String[] args) {
         launch(args);

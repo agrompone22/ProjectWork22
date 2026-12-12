@@ -1,6 +1,8 @@
+
 /**
  * @file ArchivioController.java
- * @brief Controller JavaFX dedicato alla barra superiore, contatori sintetici e persistenza dell'archivio.
+ * @brief Controller JavaFX dedicato alla barra superiore,
+ * ai contatori sintetici e alla persistenza dell'archivio.
  */
 package it.unisa.diem.oop.progetto.gui;
 
@@ -23,35 +25,73 @@ import javafx.util.Duration;
 
 /**
  * @class ArchivioController
- * @brief Gestisce la barra superiore con riepilogo archivio, stato modifiche e comandi Salva / Carica (RF3.10, NF8).
+ * @brief Gestisce il riepilogo dell'archivio, lo stato delle modifiche
+ * e i comandi di salvataggio e caricamento (RF3.10, NF8).
  *
- * @invariant STILE_SALVATO != null && STILE_NON_SALVATO != null && FORMATO_OROLOGIO != null
- * @invariant mainController == null || mainController.getGestore() != null
+ * @details Il controller gestisce la barra superiore dell'applicazione,
+ * visualizzando la data e l'ora correnti, il numero di aule,
+ * docenti e prenotazioni e lo stato di salvataggio dell'archivio.
+ *
+ * Le operazioni di persistenza vengono delegate al servizio
+ * applicativo GestorePrenotazioni attraverso il MainViewController.
+ *
+ * @invariant STILE_SALVATO != null
+ * @invariant STILE_NON_SALVATO != null
+ * @invariant FORMATO_OROLOGIO != null
+ *
+ * @note Il controller e' associato alla vista ArchivioView.fxml.
+ * @note Durante l'inizializzazione, il controller principale
+ * e il servizio applicativo possono non essere ancora disponibili.
+ *
  * @author Gruppo 22
  */
 public class ArchivioController implements Initializable {
 
+    /** @brief Classe CSS utilizzata quando l'archivio risulta salvato. */
     private static final String STILE_SALVATO = "badge-salvato";
+
+    /** @brief Classe CSS utilizzata in presenza di modifiche non salvate. */
     private static final String STILE_NON_SALVATO = "badge-non-salvato";
+
+    /** @brief Formato italiano utilizzato per visualizzare data e ora. */
     private static final DateTimeFormatter FORMATO_OROLOGIO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
+    /** @brief Riferimento al controller principale dell'applicazione. */
     private MainViewController mainController;
 
+    /** @brief Etichetta contenente la data e l'ora correnti. */
     @FXML private Label lblOrologioLive;
+
+    /** @brief Etichetta indicante lo stato di salvataggio dell'archivio. */
     @FXML private Label lblStatoArchivio;
+
+    /** @brief Contatore del numero di aule registrate. */
     @FXML private Label lblKpiAule;
+
+    /** @brief Contatore del numero di docenti registrati. */
     @FXML private Label lblKpiDocenti;
+
+    /** @brief Contatore del numero di prenotazioni registrate. */
     @FXML private Label lblKpiPrenotazioni;
 
     /**
      * @brief Inizializza il controller dopo il caricamento della vista FXML.
      *
-     * Avvia l'orologio live della barra superiore e imposta lo stato iniziale
-     * dei contatori e del badge di salvataggio.
+     * @details Avvia l'orologio della barra superiore e richiede
+     * l'aggiornamento iniziale dei contatori e dello stato dell'archivio.
      *
-     * @param url percorso usato per risolvere i riferimenti relativi della radice FXML (può essere null)
-     * @param rb  risorse per la localizzazione della vista (può essere null)
-     * @post L'orologio periodico è avviato (se lblOrologioLive != null) e le etichette di stato sono inizializzate.
+     * @param url percorso utilizzato per risolvere i riferimenti
+     * relativi della radice FXML, eventualmente nullo
+     * @param rb risorse utilizzate per la localizzazione
+     * della vista, eventualmente nulle
+     *
+     * @post Se lblOrologioLive non e' nulla, viene avviato
+     * l'aggiornamento periodico dell'orologio.
+     * @post Viene invocato il metodo aggiornaStatoArchivio().
+     *
+     * @note Il metodo viene invocato automaticamente dal FXMLLoader.
+     * @note Il servizio applicativo potrebbe non essere
+     * ancora associato al controller principale.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -60,9 +100,19 @@ public class ArchivioController implements Initializable {
     }
 
     /**
-     * @brief Avvia l'aggiornamento periodico dell'etichetta con data e ora correnti.
+     * @brief Avvia l'aggiornamento periodico della data e dell'ora.
      *
-     * @post Se lblOrologioLive != null, mostra data e ora nel formato dd/MM/yyyy HH:mm con aggiornamento ogni 15 secondi.
+     * @details Imposta inizialmente la data e l'ora correnti
+     * nell'apposita etichetta e crea una Timeline JavaFX
+     * con aggiornamento ogni 15 secondi.
+     *
+     * @post Se lblOrologioLive non e' nulla, l'etichetta
+     * visualizza la data e l'ora nel formato dd/MM/yyyy HH:mm.
+     * @post L'aggiornamento periodico viene avviato
+     * con un numero indefinito di cicli.
+     *
+     * @note Se l'etichetta non e' disponibile,
+     * il metodo termina senza effettuare operazioni.
      */
     private void avviaOrologioLive() {
         if (lblOrologioLive == null) {
@@ -79,9 +129,19 @@ public class ArchivioController implements Initializable {
     /**
      * @brief Collega questo sotto-controller al controller principale.
      *
-     * @pre mainController != null
-     * @param mainController istanza di MainViewController che coordina l'applicazione
-     * @post this.mainController == mainController e i contatori/stato archivio sono sincronizzati con il gestore.
+     * @details Memorizza il riferimento ricevuto e richiede
+     * l'aggiornamento dello stato dell'archivio.
+     *
+     * @param mainController istanza di MainViewController
+     * che coordina l'applicazione, eventualmente nulla
+     *
+     * @post this.mainController == mainController
+     * @post Viene invocato il metodo aggiornaStatoArchivio().
+     * @post Se il gestore e' disponibile, vengono aggiornati
+     * i contatori presenti nella vista.
+     *
+     * @note Le operazioni di salvataggio e caricamento
+     * richiedono un controller principale e un gestore disponibili.
      */
     public void setMainController(MainViewController mainController) {
         this.mainController = mainController;
@@ -89,10 +149,25 @@ public class ArchivioController implements Initializable {
     }
 
     /**
-     * @brief Aggiorna i contatori sintetici (KPI) e l'indicatore visivo di stato salvataggio.
+     * @brief Aggiorna i contatori sintetici e l'indicatore
+     * visivo dello stato di salvataggio.
      *
-     * @post Se mainController != null e getGestore() != null, le label KPI riflettono le dimensioni correnti
-     *       di aule, docenti e prenotazioni e lblStatoArchivio mostra lo stile coerente con isModificato().
+     * @details Recupera dal servizio applicativo il numero
+     * di aule, docenti e prenotazioni registrati.
+     *
+     * Aggiorna inoltre il testo e lo stile CSS dell'indicatore
+     * di salvataggio in funzione del valore di isModificato().
+     *
+     * @post Se il gestore e' disponibile, i contatori presenti
+     * riflettono le dimensioni correnti delle collezioni.
+     * @post Se sono presenti modifiche non salvate,
+     * l'indicatore mostra il relativo messaggio e stile CSS.
+     * @post In assenza di modifiche non salvate o del gestore,
+     * l'indicatore visualizza "Salvato", se presente.
+     *
+     * @note I componenti grafici non disponibili vengono ignorati.
+     * @note In assenza del gestore, i contatori non vengono aggiornati.
+     * @note Il metodo non modifica i dati dell'archivio.
      */
     public void aggiornaStatoArchivio() {
         GestorePrenotazioni gestore = mainController != null ? mainController.getGestore() : null;
@@ -117,12 +192,26 @@ public class ArchivioController implements Initializable {
     }
 
     /**
-     * @brief Gestisce la richiesta esplicita di salvataggio dell'archivio su file locale (RF3.10).
+     * @brief Gestisce la richiesta esplicita di salvataggio
+     * dell'archivio su file locale (RF3.10).
      *
-     * @pre mainController != null && mainController.verificaGestoreDisponibile()
-     * @post Se il salvataggio riesce, l'archivio è persistito su disco, gestore.isModificato() == false,
-     *       il badge di stato è aggiornato a "Salvato" e viene mostrato un messaggio di conferma;
-     *       in caso di errore viene mostrato un alert di errore.
+     * @details Verifica la disponibilita' del servizio applicativo
+     * e delega al GestorePrenotazioni il salvataggio dei dati.
+     *
+     * In caso di successo aggiorna lo stato dell'archivio
+     * e mostra un messaggio di conferma all'operatore.
+     *
+     * @post Se il salvataggio riesce, l'archivio viene
+     * scritto sul supporto persistente predefinito.
+     * @post In caso di salvataggio riuscito,
+     * isModificato() == false.
+     * @post In caso di successo, viene aggiornato
+     * l'indicatore di salvataggio.
+     *
+     * @note Se il controller principale o il gestore
+     * non sono disponibili, l'operazione non viene eseguita.
+     * @note Gli errori di salvataggio vengono intercettati
+     * e comunicati mediante una finestra di dialogo.
      */
     @FXML
     private void handleSalvaArchivio() {
@@ -139,15 +228,37 @@ public class ArchivioController implements Initializable {
     }
 
     /**
-     * @brief Gestisce il caricamento dell'archivio da un file selezionato dall'utente tramite FileChooser (RF3.10).
+     * @brief Gestisce il caricamento dell'archivio da un file
+     * selezionato dall'operatore (RF3.10).
      *
-     * Chiede conferma in presenza di modifiche non salvate, delega la lettura allo strato service
-     * e aggiorna tutte le viste del controller principale.
+     * @details Mostra un FileChooser per consentire
+     * la selezione del file da caricare.
      *
-     * @pre mainController != null && mainController.verificaGestoreDisponibile()
-     * @post Se l'utente seleziona un file valido e conferma, i dati in memoria sono sostituiti con quelli
-     *       del file selezionato, l'intera interfaccia grafica è aggiornata e viene mostrato un messaggio informativo;
-     *       in caso di file corrotto o non valido viene mostrato un alert di errore senza alterare i dati correnti.
+     * Prima di sostituire i dati correnti, richiede
+     * la conferma in presenza di modifiche non salvate (NF8).
+     *
+     * Confronta il percorso canonico del file selezionato
+     * con quello dell'archivio predefinito per determinare
+     * il valore del flag delle modifiche dopo il caricamento.
+     *
+     * @post Se il caricamento riesce, i dati in memoria
+     * vengono sostituiti con quelli del file selezionato.
+     * @post Se viene caricato l'archivio predefinito,
+     * isModificato() == false.
+     * @post Se viene caricato un archivio esterno,
+     * isModificato() == true.
+     * @post In caso di successo, viene richiesto
+     * l'aggiornamento complessivo dell'interfaccia grafica
+     * e viene mostrato un messaggio informativo.
+     *
+     * @note Se l'operatore annulla la selezione del file
+     * o non conferma l'operazione, il caricamento non viene eseguito.
+     * @note I formati proposti dal FileChooser sono .obj e .dat,
+     * ma e' consentita anche la selezione di altri file.
+     * @note Gli errori di lettura, deserializzazione e caricamento
+     * vengono comunicati all'operatore mediante un dialogo.
+     * @note Il caricamento di un archivio esterno non comporta
+     * il salvataggio automatico nel file predefinito.
      */
     @FXML
     private void handleCaricaArchivio() {

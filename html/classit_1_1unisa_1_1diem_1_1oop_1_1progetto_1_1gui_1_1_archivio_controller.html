@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Gestisce la barra superiore con riepilogo archivio, stato modifiche e comandi Salva / Carica.  
+<p>Gestisce il riepilogo dell'archivio, lo stato delle modifiche e i comandi di salvataggio e caricamento (RF3.10, NF8).  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for it.unisa.diem.oop.progetto.gui.ArchivioController:</div>
@@ -124,14 +124,25 @@ Inheritance diagram for it.unisa.diem.oop.progetto.gui.ArchivioController:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:af899c45d5380d1f54163e90950f7522b" id="r_af899c45d5380d1f54163e90950f7522b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af899c45d5380d1f54163e90950f7522b">initialize</a> (URL url, ResourceBundle rb)</td></tr>
-<tr class="memdesc:af899c45d5380d1f54163e90950f7522b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la barra superiore avviando l'orologio live e aggiornando lo stato dell'archivio.  <br /></td></tr>
+<tr class="memdesc:af899c45d5380d1f54163e90950f7522b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza il controller dopo il caricamento della vista FXML.  <br /></td></tr>
 <tr class="memitem:a336b5cb28f60bd12d03e05584e3930c5" id="r_a336b5cb28f60bd12d03e05584e3930c5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a336b5cb28f60bd12d03e05584e3930c5">setMainController</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html">MainViewController</a> mainController)</td></tr>
 <tr class="memdesc:a336b5cb28f60bd12d03e05584e3930c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collega questo sotto-controller al controller principale.  <br /></td></tr>
 <tr class="memitem:a808c6e6be5ac8aca5ea5ccb33efdae0a" id="r_a808c6e6be5ac8aca5ea5ccb33efdae0a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a808c6e6be5ac8aca5ea5ccb33efdae0a">aggiornaStatoArchivio</a> ()</td></tr>
-<tr class="memdesc:a808c6e6be5ac8aca5ea5ccb33efdae0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i contatori sintetici e l'indicatore di stato salvataggio.  <br /></td></tr>
+<tr class="memdesc:a808c6e6be5ac8aca5ea5ccb33efdae0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i contatori sintetici e l'indicatore visivo dello stato di salvataggio.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Gestisce la barra superiore con riepilogo archivio, stato modifiche e comandi Salva / Carica. </p>
+<div class="textblock"><p>Gestisce il riepilogo dell'archivio, lo stato delle modifiche e i comandi di salvataggio e caricamento (RF3.10, NF8). </p>
+<p>Il controller gestisce la barra superiore dell'applicazione, visualizzando la data e l'ora correnti, il numero di aule, docenti e prenotazioni e lo stato di salvataggio dell'archivio.</p>
+<p>Le operazioni di persistenza vengono delegate al servizio applicativo <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html" title="Gestore centrale della logica applicativa per le prenotazioni delle aule.">GestorePrenotazioni</a> attraverso il <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a>.</p>
+<dl class="section invariant"><dt>Invariant</dt><dd>STILE_SALVATO != null </dd>
+<dd>
+STILE_NON_SALVATO != null </dd>
+<dd>
+FORMATO_OROLOGIO != null</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il controller e' associato alla vista ArchivioView.fxml. </dd>
+<dd>
+Durante l'inizializzazione, il controller principale e il servizio applicativo possono non essere ancora disponibili.</dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a808c6e6be5ac8aca5ea5ccb33efdae0a" name="a808c6e6be5ac8aca5ea5ccb33efdae0a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a808c6e6be5ac8aca5ea5ccb33efdae0a">&#9670;&#160;</a></span>aggiornaStatoArchivio()</h2>
@@ -148,7 +159,19 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna i contatori sintetici e l'indicatore di stato salvataggio. </p>
+<p>Aggiorna i contatori sintetici e l'indicatore visivo dello stato di salvataggio. </p>
+<p>Recupera dal servizio applicativo il numero di aule, docenti e prenotazioni registrati.</p>
+<p>Aggiorna inoltre il testo e lo stile CSS dell'indicatore di salvataggio in funzione del valore di isModificato().</p>
+<dl class="section post"><dt>Postcondition</dt><dd>Se il gestore e' disponibile, i contatori presenti riflettono le dimensioni correnti delle collezioni. </dd>
+<dd>
+Se sono presenti modifiche non salvate, l'indicatore mostra il relativo messaggio e stile CSS. </dd>
+<dd>
+In assenza di modifiche non salvate o del gestore, l'indicatore visualizza "Salvato", se presente.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>I componenti grafici non disponibili vengono ignorati. </dd>
+<dd>
+In assenza del gestore, i contatori non vengono aggiornati. </dd>
+<dd>
+Il metodo non modifica i dati dell'archivio. </dd></dl>
 
 </div>
 </div>
@@ -171,14 +194,21 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inizializza la barra superiore avviando l'orologio live e aggiornando lo stato dell'archivio. </p>
+<p>Inizializza il controller dopo il caricamento della vista FXML. </p>
+<p>Avvia l'orologio della barra superiore e richiede l'aggiornamento iniziale dei contatori e dello stato dell'archivio.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">url</td><td>percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice </td></tr>
-    <tr><td class="paramname">rb</td><td>risorse utilizzate per localizzare l'oggetto radice </td></tr>
+    <tr><td class="paramname">url</td><td>percorso utilizzato per risolvere i riferimenti relativi della radice FXML, eventualmente nullo </td></tr>
+    <tr><td class="paramname">rb</td><td>risorse utilizzate per la localizzazione della vista, eventualmente nulle</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Se lblOrologioLive non e' nulla, viene avviato l'aggiornamento periodico dell'orologio. </dd>
+<dd>
+Viene invocato il metodo <a class="el" href="#a808c6e6be5ac8aca5ea5ccb33efdae0a" title="Aggiorna i contatori sintetici e l&#39;indicatore visivo dello stato di salvataggio.">aggiornaStatoArchivio()</a>.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il metodo viene invocato automaticamente dal FXMLLoader. </dd>
+<dd>
+Il servizio applicativo potrebbe non essere ancora associato al controller principale. </dd></dl>
 
 </div>
 </div>
@@ -198,12 +228,19 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Collega questo sotto-controller al controller principale. </p>
+<p>Memorizza il riferimento ricevuto e richiede l'aggiornamento dello stato dell'archivio.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">mainController</td><td>istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a> </td></tr>
+    <tr><td class="paramname">mainController</td><td>istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a> che coordina l'applicazione, eventualmente nulla</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd>this.mainController == mainController </dd>
+<dd>
+Viene invocato il metodo <a class="el" href="#a808c6e6be5ac8aca5ea5ccb33efdae0a" title="Aggiorna i contatori sintetici e l&#39;indicatore visivo dello stato di salvataggio.">aggiornaStatoArchivio()</a>. </dd>
+<dd>
+Se il gestore e' disponibile, vengono aggiornati i contatori presenti nella vista.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le operazioni di salvataggio e caricamento richiedono un controller principale e un gestore disponibili. </dd></dl>
 
 </div>
 </div>

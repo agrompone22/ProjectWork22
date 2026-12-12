@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
  * @invariant email != null && !email.isBlank()
  * @invariant nome != null && !nome.isBlank()
  * @invariant cognome != null && !cognome.isBlank()
- * @invariant L'e-mail ha formato valido con dominio @unisa.it.
+ * @invariant L'e-mail ha formato valido con dominio unisa.it.
  */
 public class Docente implements Serializable {
 
@@ -50,7 +50,7 @@ public class Docente implements Serializable {
      * @brief Verifica e normalizza l'indirizzo e-mail istituzionale del docente.
      * @param email indirizzo e-mail da validare
      * @return e-mail ripulita dagli spazi esterni
-     * @throws IllegalArgumentException se l'indirizzo è nullo, vuoto o non conforme al formato @unisa.it
+     * @throws IllegalArgumentException se l'indirizzo è nullo, vuoto o non conforme al formato unisa.it
      */
     private static String validaEmailUnisa(String email) {
         if (email == null || email.trim().isEmpty()) {
@@ -81,7 +81,7 @@ public class Docente implements Serializable {
     }
 
     /**
-     * @brief Aggiorna l'e-mail istituzionale del docente previa validazione del dominio @unisa.it.
+     * @brief Aggiorna l'e-mail istituzionale del docente previa validazione del dominio unisa.it.
      *
      * @pre email non nulla e con formato istituzionale valido dopo trim().
      * @post getEmail().equals(email.trim())

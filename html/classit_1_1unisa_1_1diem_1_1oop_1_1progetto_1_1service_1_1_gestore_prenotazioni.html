@@ -122,45 +122,78 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:aec46ef51fd3083802c7d476946c62882" id="r_aec46ef51fd3083802c7d476946c62882"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aec46ef51fd3083802c7d476946c62882">isModificato</a> ()</td></tr>
 <tr class="memdesc:aec46ef51fd3083802c7d476946c62882"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se sono presenti modifiche non ancora salvate su file.  <br /></td></tr>
 <tr class="memitem:accb92c8c32ba9b7d5f6f11fc1c04b898" id="r_accb92c8c32ba9b7d5f6f11fc1c04b898"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#accb92c8c32ba9b7d5f6f11fc1c04b898">salvaArchivio</a> ()  throws IOException </td></tr>
-<tr class="memdesc:accb92c8c32ba9b7d5f6f11fc1c04b898"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva lo stato corrente dell'archivio sul supporto persistente.  <br /></td></tr>
+<tr class="memdesc:accb92c8c32ba9b7d5f6f11fc1c04b898"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva lo stato corrente dell'archivio sul supporto persistente predefinito.  <br /></td></tr>
 <tr class="memitem:ab72bcc0b859d3a761985d623cf87b4b6" id="r_ab72bcc0b859d3a761985d623cf87b4b6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab72bcc0b859d3a761985d623cf87b4b6">caricaArchivio</a> ()  throws IOException, ClassNotFoundException </td></tr>
-<tr class="memdesc:ab72bcc0b859d3a761985d623cf87b4b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica lo stato dell'archivio dal supporto persistente nelle collezioni in memoria.  <br /></td></tr>
+<tr class="memdesc:ab72bcc0b859d3a761985d623cf87b4b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica lo stato dell'archivio dal supporto persistente predefinito nelle collezioni in memoria.  <br /></td></tr>
+<tr class="memitem:a63bb1cfb3bb4486fac972b72e71ac4a7" id="r_a63bb1cfb3bb4486fac972b72e71ac4a7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a63bb1cfb3bb4486fac972b72e71ac4a7">caricaArchivioDaFile</a> (File file)  throws IOException, ClassNotFoundException </td></tr>
+<tr class="memdesc:a63bb1cfb3bb4486fac972b72e71ac4a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica lo stato dell'archivio da un file esterno nelle collezioni in memoria.  <br /></td></tr>
+<tr class="memitem:a1046f4e0e265171658db578450a5a4d5" id="r_a1046f4e0e265171658db578450a5a4d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1046f4e0e265171658db578450a5a4d5">caricaArchivioDaFile</a> (File file, boolean segnaModificato)  throws IOException, ClassNotFoundException </td></tr>
+<tr class="memdesc:a1046f4e0e265171658db578450a5a4d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica lo stato dell'archivio da un file specificando se contrassegnarlo come modificato.  <br /></td></tr>
+<tr class="memitem:aca768cdf9f99f8458b747ba66b5607b1" id="r_aca768cdf9f99f8458b747ba66b5607b1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aca768cdf9f99f8458b747ba66b5607b1">sostituisciArchivio</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html">DatiArchivio</a> dati, boolean segnaModificato)</td></tr>
+<tr class="memdesc:aca768cdf9f99f8458b747ba66b5607b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sostituisce l'archivio della sessione corrente con i dati forniti.  <br /></td></tr>
 <tr class="memitem:ad16d594a8e40f5694cd9f6efe6ed6d3c" id="r_ad16d594a8e40f5694cd9f6efe6ed6d3c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad16d594a8e40f5694cd9f6efe6ed6d3c">aggiungiAula</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> aula)</td></tr>
-<tr class="memdesc:ad16d594a8e40f5694cd9f6efe6ed6d3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una nuova aula nel sistema.  <br /></td></tr>
+<tr class="memdesc:ad16d594a8e40f5694cd9f6efe6ed6d3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una nuova aula nel sistema verificando l'univocita' del codice.  <br /></td></tr>
 <tr class="memitem:a3ab386c57c77ceb82fee4dbe73593222" id="r_a3ab386c57c77ceb82fee4dbe73593222"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3ab386c57c77ceb82fee4dbe73593222">modificaAula</a> (String codice, String nome, String edificio, int piano, int capienza)</td></tr>
-<tr class="memdesc:a3ab386c57c77ceb82fee4dbe73593222"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'aula esistente identificata dal codice.  <br /></td></tr>
+<tr class="memdesc:a3ab386c57c77ceb82fee4dbe73593222"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati di un'aula esistente mantenendo invariato il codice identificativo.  <br /></td></tr>
+<tr class="memitem:aeceb6da878f2869f67ecd36a000bbb39" id="r_aeceb6da878f2869f67ecd36a000bbb39"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aeceb6da878f2869f67ecd36a000bbb39">modificaAula</a> (String codiceOriginale, String nuovoCodice, String nome, String edificio, int piano, int capienza)</td></tr>
+<tr class="memdesc:aeceb6da878f2869f67ecd36a000bbb39"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati, incluso eventualmente il codice, di un'aula esistente.  <br /></td></tr>
 <tr class="memitem:adf1958c58c685bc01ef90d901691b028" id="r_adf1958c58c685bc01ef90d901691b028"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adf1958c58c685bc01ef90d901691b028">rimuoviAula</a> (String codice)</td></tr>
-<tr class="memdesc:adf1958c58c685bc01ef90d901691b028"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un'aula dal sistema dato il suo codice identificativo.  <br /></td></tr>
+<tr class="memdesc:adf1958c58c685bc01ef90d901691b028"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un'aula dal sistema dato il suo codice identificativo, se priva di prenotazioni.  <br /></td></tr>
 <tr class="memitem:a21b2687ae15b973ac604bd31ba81b164" id="r_a21b2687ae15b973ac604bd31ba81b164"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a21b2687ae15b973ac604bd31ba81b164">getElencoAule</a> ()</td></tr>
-<tr class="memdesc:a21b2687ae15b973ac604bd31ba81b164"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo delle aule registrate.  <br /></td></tr>
-<tr class="memitem:a3fb754b60d1216af8174c8006e355969" id="r_a3fb754b60d1216af8174c8006e355969"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3fb754b60d1216af8174c8006e355969">cercaAule</a> (String codice, String nome, int capienzaMin)</td></tr>
-<tr class="memdesc:a3fb754b60d1216af8174c8006e355969"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule che soddisfano i criteri di filtro specificati.  <br /></td></tr>
+<tr class="memdesc:a21b2687ae15b973ac604bd31ba81b164"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo delle aule registrate ordinate per codice.  <br /></td></tr>
+<tr class="memitem:a5555918bc6f49a9a1650b64410534bf3" id="r_a5555918bc6f49a9a1650b64410534bf3"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5555918bc6f49a9a1650b64410534bf3">getElencoAuleOrdinate</a> (Comparator&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt; comparatore)</td></tr>
+<tr class="memdesc:a5555918bc6f49a9a1650b64410534bf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco delle aule ordinato secondo il comparatore specificato.  <br /></td></tr>
+<tr class="memitem:ab5a65c826e5d37ce3f7e53c3dc87aae6" id="r_ab5a65c826e5d37ce3f7e53c3dc87aae6"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab5a65c826e5d37ce3f7e53c3dc87aae6">cercaAule</a> (String nome, String codice, int capienzaMin)</td></tr>
+<tr class="memdesc:ab5a65c826e5d37ce3f7e53c3dc87aae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule per nome, codice e capienza minima.  <br /></td></tr>
+<tr class="memitem:a3398209e197477cf9805879da0e5a4dd" id="r_a3398209e197477cf9805879da0e5a4dd"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3398209e197477cf9805879da0e5a4dd">cercaAule</a> (String nome, String codice, String edificio, int capienzaMin)</td></tr>
+<tr class="memdesc:a3398209e197477cf9805879da0e5a4dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule che soddisfano i criteri di filtro specificati (RF1.6, UC05).  <br /></td></tr>
 <tr class="memitem:adaafc03599677dfddbeb6f13a2e191e4" id="r_adaafc03599677dfddbeb6f13a2e191e4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adaafc03599677dfddbeb6f13a2e191e4">aggiungiDocente</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
-<tr class="memdesc:adaafc03599677dfddbeb6f13a2e191e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra un nuovo docente nel sistema.  <br /></td></tr>
+<tr class="memdesc:adaafc03599677dfddbeb6f13a2e191e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra un nuovo docente nel sistema verificando l'univocita' dell'e-mail istituzionale.  <br /></td></tr>
 <tr class="memitem:a7c074b53ab5075917fea12ba75bd1096" id="r_a7c074b53ab5075917fea12ba75bd1096"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7c074b53ab5075917fea12ba75bd1096">modificaDocente</a> (String email, String nome, String cognome)</td></tr>
-<tr class="memdesc:a7c074b53ab5075917fea12ba75bd1096"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati anagrafici di un docente esistente.  <br /></td></tr>
+<tr class="memdesc:a7c074b53ab5075917fea12ba75bd1096"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna nome e cognome di un docente esistente mantenendo invariata l'e-mail identificativa.  <br /></td></tr>
+<tr class="memitem:a4651b1bf7b5517bc25e5976ca542f9c2" id="r_a4651b1bf7b5517bc25e5976ca542f9c2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4651b1bf7b5517bc25e5976ca542f9c2">modificaDocente</a> (String emailOriginale, String nuovaEmail, String nome, String cognome)</td></tr>
+<tr class="memdesc:a4651b1bf7b5517bc25e5976ca542f9c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i dati anagrafici e/o l'e-mail istituzionale di un docente esistente.  <br /></td></tr>
+<tr class="memitem:a069c4f75c0052bbe75abe772237bb137" id="r_a069c4f75c0052bbe75abe772237bb137"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a069c4f75c0052bbe75abe772237bb137">contaPrenotazioniDocente</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
+<tr class="memdesc:a069c4f75c0052bbe75abe772237bb137"><td class="mdescLeft">&#160;</td><td class="mdescRight">Conta quante prenotazioni sono attualmente associate a un dato docente.  <br /></td></tr>
 <tr class="memitem:a6aaaf277d71f506f612ef148b7f26b59" id="r_a6aaaf277d71f506f612ef148b7f26b59"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6aaaf277d71f506f612ef148b7f26b59">rimuoviDocente</a> (String email)</td></tr>
-<tr class="memdesc:a6aaaf277d71f506f612ef148b7f26b59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un docente dal sistema e cancella a cascata le sue prenotazioni.  <br /></td></tr>
+<tr class="memdesc:a6aaaf277d71f506f612ef148b7f26b59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un docente dal sistema eliminando a cascata tutte le sue prenotazioni (RF2.3, RF2.4).  <br /></td></tr>
 <tr class="memitem:ab79153bb7bb76bd1ee13f64f1206552c" id="r_ab79153bb7bb76bd1ee13f64f1206552c"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab79153bb7bb76bd1ee13f64f1206552c">getElencoDocenti</a> ()</td></tr>
-<tr class="memdesc:ab79153bb7bb76bd1ee13f64f1206552c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo dei docenti registrati.  <br /></td></tr>
+<tr class="memdesc:ab79153bb7bb76bd1ee13f64f1206552c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo dei docenti registrati ordinato per cognome e nome.  <br /></td></tr>
+<tr class="memitem:aa236ce2ca31fb6d4599cee851ed649ce" id="r_aa236ce2ca31fb6d4599cee851ed649ce"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa236ce2ca31fb6d4599cee851ed649ce">getElencoDocentiOrdinati</a> (Comparator&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt; comparatore)</td></tr>
+<tr class="memdesc:aa236ce2ca31fb6d4599cee851ed649ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco dei docenti ordinato secondo il comparatore specificato.  <br /></td></tr>
 <tr class="memitem:a0996c3ce7c55add92e0d810c2e820450" id="r_a0996c3ce7c55add92e0d810c2e820450"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0996c3ce7c55add92e0d810c2e820450">cercaDocenti</a> (String cognome, String email)</td></tr>
-<tr class="memdesc:a0996c3ce7c55add92e0d810c2e820450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca i docenti che soddisfano i criteri di filtro specificati.  <br /></td></tr>
+<tr class="memdesc:a0996c3ce7c55add92e0d810c2e820450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca i docenti che soddisfano i filtri per cognome e/o e-mail istituzionale.  <br /></td></tr>
+<tr class="memitem:ac80c0cc559cee5eb45b9da40cda67d7e" id="r_ac80c0cc559cee5eb45b9da40cda67d7e"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac80c0cc559cee5eb45b9da40cda67d7e">cercaDocenti</a> (String nome, String cognome, String email)</td></tr>
+<tr class="memdesc:ac80c0cc559cee5eb45b9da40cda67d7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca i docenti che soddisfano i filtri per nome, cognome e/o e-mail istituzionale (RF2.6, UC10).  <br /></td></tr>
 <tr class="memitem:a6c92e11d99b9bbacb00c6fe488732030" id="r_a6c92e11d99b9bbacb00c6fe488732030"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6c92e11d99b9bbacb00c6fe488732030">cercaAuleDisponibili</a> (LocalDate data, LocalTime inizio, LocalTime fine)</td></tr>
-<tr class="memdesc:a6c92e11d99b9bbacb00c6fe488732030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Individua tutte le aule libere in una specifica data e fascia oraria.  <br /></td></tr>
+<tr class="memdesc:a6c92e11d99b9bbacb00c6fe488732030"><td class="mdescLeft">&#160;</td><td class="mdescRight">Individua tutte le aule libere in una specifica data e fascia oraria (RF3.0).  <br /></td></tr>
 <tr class="memitem:aa7dbaa2f06f940d3ec2f36517611b7eb" id="r_aa7dbaa2f06f940d3ec2f36517611b7eb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa7dbaa2f06f940d3ec2f36517611b7eb">aggiungiPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione)</td></tr>
-<tr class="memdesc:aa7dbaa2f06f940d3ec2f36517611b7eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una nuova prenotazione (singola o serie ricorrente) previa verifica di disponibilita.  <br /></td></tr>
+<tr class="memdesc:aa7dbaa2f06f940d3ec2f36517611b7eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una nuova prenotazione singola o ricorrente previa validazione temporale e verifica dei conflitti.  <br /></td></tr>
+<tr class="memitem:ae0aaf4ba61d4a4719a3b4b8c94ea51ad" id="r_ae0aaf4ba61d4a4719a3b4b8c94ea51ad"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae0aaf4ba61d4a4719a3b4b8c94ea51ad">aggiungiPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione, LocalDateTime istanteRiferimento)</td></tr>
+<tr class="memdesc:ae0aaf4ba61d4a4719a3b4b8c94ea51ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra una nuova prenotazione confrontando la prima occorrenza con l'istante di riferimento fornito.  <br /></td></tr>
 <tr class="memitem:a1a4a5969d8c16a7c70f0244d3a92ca0f" id="r_a1a4a5969d8c16a7c70f0244d3a92ca0f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1a4a5969d8c16a7c70f0244d3a92ca0f">rimuoviPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione)</td></tr>
-<tr class="memdesc:a1a4a5969d8c16a7c70f0244d3a92ca0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una singola prenotazione dal sistema.  <br /></td></tr>
-<tr class="memitem:afbc1e4837ada154e0edda588f3dba3fd" id="r_afbc1e4837ada154e0edda588f3dba3fd"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#afbc1e4837ada154e0edda588f3dba3fd">rimuoviSerieRicorrente</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> riferimento, LocalDate daData)</td></tr>
-<tr class="memdesc:afbc1e4837ada154e0edda588f3dba3fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove tutte le occorrenze future della serie ricorrente a partire da una data.  <br /></td></tr>
+<tr class="memdesc:a1a4a5969d8c16a7c70f0244d3a92ca0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una singola prenotazione, autonoma o singola occorrenza di una serie, dal sistema (RF3.8).  <br /></td></tr>
+<tr class="memitem:acc5bea1713e3d3b6c554b0feaa2f5225" id="r_acc5bea1713e3d3b6c554b0feaa2f5225"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acc5bea1713e3d3b6c554b0feaa2f5225">individuaOccorrenzeFutureSerie</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> riferimento, LocalDate daData)</td></tr>
+<tr class="memdesc:acc5bea1713e3d3b6c554b0feaa2f5225"><td class="mdescLeft">&#160;</td><td class="mdescRight">Individua tutte le occorrenze future di una serie ricorrente a partire da una data selezionata (RF3.9, UC16).  <br /></td></tr>
+<tr class="memitem:adb7b896ea96c20f0270df098cee90ddd" id="r_adb7b896ea96c20f0270df098cee90ddd"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adb7b896ea96c20f0270df098cee90ddd">individuaOccorrenzeFutureSerie</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> riferimento, LocalDate daData, LocalDateTime istanteConferma)</td></tr>
+<tr class="memdesc:adb7b896ea96c20f0270df098cee90ddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Individua le occorrenze future di una serie ricorrente rispetto all'istante di conferma fornito.  <br /></td></tr>
+<tr class="memitem:a6b00818d308c34bc4c97f2c6b89178c5" id="r_a6b00818d308c34bc4c97f2c6b89178c5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a6b00818d308c34bc4c97f2c6b89178c5">rimuoviSerieRicorrenteDaData</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> riferimento, LocalDate daData)</td></tr>
+<tr class="memdesc:a6b00818d308c34bc4c97f2c6b89178c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove in un'unica operazione le occorrenze future di una serie ricorrente a partire da una data (RF3.9).  <br /></td></tr>
+<tr class="memitem:a9646cc3dcbfd32d692e4c0f7194e90f5" id="r_a9646cc3dcbfd32d692e4c0f7194e90f5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9646cc3dcbfd32d692e4c0f7194e90f5">rimuoviSerieRicorrenteDaData</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> riferimento, LocalDate daData, LocalDateTime istanteConferma)</td></tr>
+<tr class="memdesc:a9646cc3dcbfd32d692e4c0f7194e90f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove le occorrenze future di una serie ricorrente rispetto all'istante di conferma specificato.  <br /></td></tr>
+<tr class="memitem:a36bfd62bc74bbac2dfdec1e469ef5241" id="r_a36bfd62bc74bbac2dfdec1e469ef5241"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a36bfd62bc74bbac2dfdec1e469ef5241">rimuoviSerieRicorrente</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> prenotazione)</td></tr>
+<tr class="memdesc:a36bfd62bc74bbac2dfdec1e469ef5241"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove le occorrenze future della serie ricorrente a partire dalla data della prenotazione o da oggi.  <br /></td></tr>
 <tr class="memitem:a4c3bfe1e0cd4abe9ad5e15d0a1a6fcb4" id="r_a4c3bfe1e0cd4abe9ad5e15d0a1a6fcb4"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4c3bfe1e0cd4abe9ad5e15d0a1a6fcb4">getElencoPrenotazioni</a> ()</td></tr>
-<tr class="memdesc:a4c3bfe1e0cd4abe9ad5e15d0a1a6fcb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo delle prenotazioni registrate.  <br /></td></tr>
+<tr class="memdesc:a4c3bfe1e0cd4abe9ad5e15d0a1a6fcb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo delle prenotazioni registrate in ordine cronologico (RF3.6).  <br /></td></tr>
 <tr class="memitem:a34029a4bf1313af3d86adc514cf76a0f" id="r_a34029a4bf1313af3d86adc514cf76a0f"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a34029a4bf1313af3d86adc514cf76a0f">filtraPrenotazioni</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
-<tr class="memdesc:a34029a4bf1313af3d86adc514cf76a0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le prenotazioni per aula e/o per docente.  <br /></td></tr>
+<tr class="memdesc:a34029a4bf1313af3d86adc514cf76a0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filtra le prenotazioni per aula e/o per docente mantenendo l'ordine cronologico (RF3.7).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Gestore centrale della logica applicativa per le prenotazioni delle aule. </p>
-<p>Coordina le collezioni di aule, docenti e prenotazioni, applicando i vincoli di integrita, unicita e non sovrapposizione temporale. </p>
+<p>Coordina le collezioni di aule, docenti e prenotazioni, applicando i vincoli di integrita', unicita' e non sovrapposizione temporale durante le operazioni di gestione.</p>
+<p>Si occupa inoltre della ricerca, dell'ordinamento e del filtraggio dei dati, della gestione delle prenotazioni ricorrenti e della comunicazione con lo strato di persistenza.</p>
+<dl class="section invariant"><dt>Invariant</dt><dd>aule != null &amp;&amp; docenti != null &amp;&amp; prenotazioni != null &amp;&amp; archivio != null</dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aab859e3fd42cf55738a04ae43a88d01a" name="aab859e3fd42cf55738a04ae43a88d01a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab859e3fd42cf55738a04ae43a88d01a">&#9670;&#160;</a></span>GestorePrenotazioni()</h2>
@@ -184,6 +217,14 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>archivio != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni sono vuote e <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == false. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'interfaccia di persistenza e' nulla </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -203,10 +244,18 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Registra una nuova aula nel sistema. </p>
+<p>Registra una nuova aula nel sistema verificando l'univocita' del codice. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>l'aula da aggiungere </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>aula != null &amp;&amp; !aule.containsKey(aula.getCodice().toLowerCase()) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>L'aula e' registrata in archivio e <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'aula e' nulla o il codice e' gia' in uso </td></tr>
   </table>
   </dd>
 </dl>
@@ -228,10 +277,18 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Registra un nuovo docente nel sistema. </p>
+<p>Registra un nuovo docente nel sistema verificando l'univocita' dell'e-mail istituzionale. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente</td><td>il docente da aggiungere </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>docente != null &amp;&amp; !docenti.containsKey(docente.getEmail().toLowerCase()) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il docente e' registrato in archivio e <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il docente e' nullo o l'e-mail e' gia' registrata </td></tr>
   </table>
   </dd>
 </dl>
@@ -239,7 +296,7 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a id="aa7dbaa2f06f940d3ec2f36517611b7eb" name="aa7dbaa2f06f940d3ec2f36517611b7eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7dbaa2f06f940d3ec2f36517611b7eb">&#9670;&#160;</a></span>aggiungiPrenotazione()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7dbaa2f06f940d3ec2f36517611b7eb">&#9670;&#160;</a></span>aggiungiPrenotazione() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -253,13 +310,80 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Registra una nuova prenotazione (singola o serie ricorrente) previa verifica di disponibilita. </p>
+<p>Registra una nuova prenotazione singola o ricorrente previa validazione temporale e verifica dei conflitti. </p>
+<p>Verifica che la prima occorrenza non sia nel passato rispetto alla data e all'ora correnti, troncate al minuto (RF3.5), e che non vi siano sovrapposizioni per aula o docente (RF3.3, RF3.4).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione</td><td>la prenotazione da inserire </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>prenotazione != null </dd>
+<dd>
+L'aula e il docente devono essere registrati nel sistema. </dd>
+<dd>
+La prima occorrenza non deve precedere l'istante corrente troncato al minuto. </dd>
+<dd>
+Assenza di conflitti temporali per aula e docente. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Tutte le occorrenze generate sono aggiunte in archivio. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la prenotazione, i riferimenti o l'istante di inizio non sono validi </td></tr>
+    <tr><td class="paramname">IllegalStateException</td><td>in caso di conflitto di prenotazione per aula o docente </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae0aaf4ba61d4a4719a3b4b8c94ea51ad" name="ae0aaf4ba61d4a4719a3b4b8c94ea51ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0aaf4ba61d4a4719a3b4b8c94ea51ad">&#9670;&#160;</a></span>aggiungiPrenotazione() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.service.GestorePrenotazioni.aggiungiPrenotazione </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>istanteRiferimento</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registra una nuova prenotazione confrontando la prima occorrenza con l'istante di riferimento fornito. </p>
+<p>Associa la prenotazione alle istanze di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> e <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a> registrate nel sistema, genera le eventuali occorrenze ricorrenti e verifica l'assenza di conflitti prima dell'inserimento.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prenotazione</td><td>la prenotazione da inserire </td></tr>
+    <tr><td class="paramname">istanteRiferimento</td><td>data e ora di riferimento per la verifica RF3.5, oppure null per omettere il controllo temporale rispetto a tale istante </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>prenotazione != null </dd>
+<dd>
+L'aula e il docente devono essere registrati nel sistema. </dd>
+<dd>
+Se istanteRiferimento non e' nullo, la prima occorrenza non deve precederlo. </dd>
+<dd>
+Assenza di conflitti temporali per aula e docente. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Tutte le occorrenze generate sono aggiunte all'archivio. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la prenotazione, i riferimenti o la data di inizio non sono validi </td></tr>
+    <tr><td class="paramname">IllegalStateException</td><td>in presenza di conflitti temporali </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>I riferimenti dell'oggetto prenotazione possono essere aggiornati prima della verifica dei conflitti. </dd></dl>
 
 </div>
 </div>
@@ -278,19 +402,101 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Carica lo stato dell'archivio dal supporto persistente nelle collezioni in memoria. </p>
+<p>Carica lo stato dell'archivio dal supporto persistente predefinito nelle collezioni in memoria. </p>
+<p>Sostituisce i dati della sessione corrente con quelli restituiti dallo strato di persistenza.</p>
+<dl class="section post"><dt>Postcondition</dt><dd>In caso di successo, le collezioni contengono i dati caricati. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == false. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td>in caso di errore durante la lettura da file </td></tr>
-    <tr><td class="paramname">ClassNotFoundException</td><td>se i dati serializzati non sono compatibili </td></tr>
+    <tr><td class="paramname">ClassNotFoundException</td><td>se una classe necessaria alla deserializzazione non viene trovata </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a3fb754b60d1216af8174c8006e355969" name="a3fb754b60d1216af8174c8006e355969"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3fb754b60d1216af8174c8006e355969">&#9670;&#160;</a></span>cercaAule()</h2>
+<a id="a63bb1cfb3bb4486fac972b72e71ac4a7" name="a63bb1cfb3bb4486fac972b72e71ac4a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63bb1cfb3bb4486fac972b72e71ac4a7">&#9670;&#160;</a></span>caricaArchivioDaFile() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.service.GestorePrenotazioni.caricaArchivioDaFile </td>
+          <td>(</td>
+          <td class="paramtype">File</td>          <td class="paramname"><span class="paramname"><em>file</em></span></td><td>)</td>
+          <td> throws IOException, ClassNotFoundException</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carica lo stato dell'archivio da un file esterno nelle collezioni in memoria. </p>
+<p>Delega la lettura allo strato di persistenza e riallinea, quando disponibili, i riferimenti canonici di aule e docenti sulle prenotazioni caricate, contrassegnando l'archivio come modificato.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>file esistente da cui leggere l'archivio </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Il file deve rappresentare un archivio leggibile e compatibile. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>In caso di successo, i dati precedenti sono sostituiti. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IOException</td><td>in caso di errore durante la lettura da file </td></tr>
+    <tr><td class="paramname">ClassNotFoundException</td><td>se una classe necessaria alla deserializzazione non viene trovata </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1046f4e0e265171658db578450a5a4d5" name="a1046f4e0e265171658db578450a5a4d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1046f4e0e265171658db578450a5a4d5">&#9670;&#160;</a></span>caricaArchivioDaFile() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.service.GestorePrenotazioni.caricaArchivioDaFile </td>
+          <td>(</td>
+          <td class="paramtype">File</td>          <td class="paramname"><span class="paramname"><em>file</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>segnaModificato</em></span>&#160;) throws IOException, ClassNotFoundException</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carica lo stato dell'archivio da un file specificando se contrassegnarlo come modificato. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file</td><td>file esistente da cui leggere l'archivio </td></tr>
+    <tr><td class="paramname">segnaModificato</td><td>valore da assegnare al flag delle modifiche </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Il file deve rappresentare un archivio leggibile e compatibile. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>In caso di successo, i dati precedenti sono sostituiti. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == segnaModificato. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IOException</td><td>in caso di errore durante la lettura da file </td></tr>
+    <tr><td class="paramname">ClassNotFoundException</td><td>se una classe necessaria alla deserializzazione non viene trovata </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab5a65c826e5d37ce3f7e53c3dc87aae6" name="ab5a65c826e5d37ce3f7e53c3dc87aae6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5a65c826e5d37ce3f7e53c3dc87aae6">&#9670;&#160;</a></span>cercaAule() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -298,12 +504,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.oop.progetto.service.GestorePrenotazioni.cercaAule </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span>, </td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -313,16 +519,76 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cerca le aule che soddisfano i criteri di filtro specificati. </p>
+<p>Cerca le aule per nome, codice e capienza minima. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">codice</td><td>filtro sul codice dell'aula (null o vuoto se non applicato) </td></tr>
-    <tr><td class="paramname">nome</td><td>filtro sul nome dell'aula (null o vuoto se non applicato) </td></tr>
-    <tr><td class="paramname">capienzaMin</td><td>capienza minima richiesta (&lt;= 0 se non applicato) </td></tr>
+    <tr><td class="paramname">nome</td><td>filtro sul nome dell'aula, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">codice</td><td>filtro sul codice dell'aula, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">capienzaMin</td><td>capienza minima richiesta, 0 se non applicata </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>capienzaMin &gt;= 0 </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>lista delle aule corrispondenti ai criteri </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se capienzaMin e' negativa </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3398209e197477cf9805879da0e5a4dd" name="a3398209e197477cf9805879da0e5a4dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3398209e197477cf9805879da0e5a4dd">&#9670;&#160;</a></span>cercaAule() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.oop.progetto.service.GestorePrenotazioni.cercaAule </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienzaMin</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cerca le aule che soddisfano i criteri di filtro specificati (RF1.6, UC05). </p>
+<p>I filtri testuali utilizzano corrispondenze parziali senza distinzione tra maiuscole e minuscole. I criteri attivi vengono combinati mediante una congiunzione logica.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nome</td><td>filtro sul nome dell'aula, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">codice</td><td>filtro sul codice dell'aula, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">edificio</td><td>filtro sull'edificio dell'aula, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">capienzaMin</td><td>capienza minima richiesta, 0 se non applicata </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>capienzaMin &gt;= 0 </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>lista delle aule corrispondenti ai criteri, ordinata per codice </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se capienzaMin e' negativa </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -350,7 +616,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Individua tutte le aule libere in una specifica data e fascia oraria. </p>
+<p>Individua tutte le aule libere in una specifica data e fascia oraria (RF3.0). </p>
+<p>Verifica per ogni aula l'assenza di prenotazioni sovrapposte all'intervallo temporale richiesto.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">data</td><td>data richiesta </td></tr>
@@ -359,12 +626,22 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>data != null &amp;&amp; inizio != null &amp;&amp; fine != null </dd>
+<dd>
+fine.isAfter(inizio) </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>lista delle aule disponibili nell'intervallo indicato </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se i parametri sono nulli o l'intervallo orario non e' valido </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a id="a0996c3ce7c55add92e0d810c2e820450" name="a0996c3ce7c55add92e0d810c2e820450"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0996c3ce7c55add92e0d810c2e820450">&#9670;&#160;</a></span>cercaDocenti()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0996c3ce7c55add92e0d810c2e820450">&#9670;&#160;</a></span>cercaDocenti() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,15 +659,83 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Cerca i docenti che soddisfano i criteri di filtro specificati. </p>
+<p>Cerca i docenti che soddisfano i filtri per cognome e/o e-mail istituzionale. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">cognome</td><td>filtro sul cognome del docente (null o vuoto se non applicato) </td></tr>
-    <tr><td class="paramname">email</td><td>filtro sull'e-mail del docente (null o vuoto se non applicato) </td></tr>
+    <tr><td class="paramname">cognome</td><td>filtro sul cognome del docente, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">email</td><td>filtro sull'e-mail del docente, null o vuoto se non applicato </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>lista dei docenti corrispondenti ai criteri </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+
+</div>
+</div>
+<a id="ac80c0cc559cee5eb45b9da40cda67d7e" name="ac80c0cc559cee5eb45b9da40cda67d7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac80c0cc559cee5eb45b9da40cda67d7e">&#9670;&#160;</a></span>cercaDocenti() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt; it.unisa.diem.oop.progetto.service.GestorePrenotazioni.cercaDocenti </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>cognome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cerca i docenti che soddisfano i filtri per nome, cognome e/o e-mail istituzionale (RF2.6, UC10). </p>
+<p>La ricerca utilizza corrispondenze testuali parziali senza distinzione tra maiuscole e minuscole. Tutti i criteri attivi devono essere contemporaneamente soddisfatti.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nome</td><td>filtro sul nome del docente, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">cognome</td><td>filtro sul cognome del docente, null o vuoto se non applicato </td></tr>
+    <tr><td class="paramname">email</td><td>filtro sull'e-mail del docente, null o vuoto se non applicato </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>lista dei docenti corrispondenti ai criteri, ordinata per cognome e nome </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+
+</div>
+</div>
+<a id="a069c4f75c0052bbe75abe772237bb137" name="a069c4f75c0052bbe75abe772237bb137"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a069c4f75c0052bbe75abe772237bb137">&#9670;&#160;</a></span>contaPrenotazioniDocente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.diem.oop.progetto.service.GestorePrenotazioni.contaPrenotazioniDocente </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Conta quante prenotazioni sono attualmente associate a un dato docente. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">docente</td><td>docente da verificare, eventualmente nullo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>numero di prenotazioni associate, oppure 0 se il docente e' nullo </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Ogni occorrenza di una serie ricorrente viene conteggiata singolarmente. </dd></dl>
 
 </div>
 </div>
@@ -413,15 +758,17 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Filtra le prenotazioni per aula e/o per docente. </p>
+<p>Filtra le prenotazioni per aula e/o per docente mantenendo l'ordine cronologico (RF3.7). </p>
+<p>Se entrambi i filtri sono attivi, vengono restituite solamente le prenotazioni che soddisfano entrambi i criteri. Se entrambi i parametri sono nulli, viene restituito l'elenco completo.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">aula</td><td>aula su cui filtrare (null per tutte le aule) </td></tr>
-    <tr><td class="paramname">docente</td><td>docente su cui filtrare (null per tutti i docenti) </td></tr>
+    <tr><td class="paramname">aula</td><td>aula su cui filtrare, null per tutte le aule </td></tr>
+    <tr><td class="paramname">docente</td><td>docente su cui filtrare, null per tutti i docenti </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>lista delle prenotazioni corrispondenti ai filtri </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
 
 </div>
 </div>
@@ -440,8 +787,40 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'elenco completo delle aule registrate. </p>
-<dl class="section return"><dt>Returns</dt><dd>lista delle aule presenti nel sistema ordinata per codice </dd></dl>
+<p>Restituisce l'elenco completo delle aule registrate ordinate per codice. </p>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista delle aule presenti nel sistema, ordinata per codice </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>L'ordinamento non distingue tra maiuscole e minuscole. </dd>
+<dd>
+Gli elementi della lista sono riferimenti alle istanze registrate. </dd></dl>
+
+</div>
+</div>
+<a id="a5555918bc6f49a9a1650b64410534bf3" name="a5555918bc6f49a9a1650b64410534bf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5555918bc6f49a9a1650b64410534bf3">&#9670;&#160;</a></span>getElencoAuleOrdinate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt; it.unisa.diem.oop.progetto.service.GestorePrenotazioni.getElencoAuleOrdinate </td>
+          <td>(</td>
+          <td class="paramtype">Comparator&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>comparatore</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce l'elenco delle aule ordinato secondo il comparatore specificato. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">comparatore</td><td>criterio di ordinamento, se nullo usa l'ordine per codice </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista ordinata delle aule </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La struttura delle collezioni interne rimane invariata. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La lista restituita non costituisce una copia profonda delle aule. </dd></dl>
 
 </div>
 </div>
@@ -460,8 +839,40 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'elenco completo dei docenti registrati. </p>
-<dl class="section return"><dt>Returns</dt><dd>lista dei docenti presenti nel sistema ordinata per cognome e nome </dd></dl>
+<p>Restituisce l'elenco completo dei docenti registrati ordinato per cognome e nome. </p>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista dei docenti presenti nel sistema </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>L'ordinamento non distingue tra maiuscole e minuscole. </dd>
+<dd>
+Gli elementi della lista sono riferimenti alle istanze registrate. </dd></dl>
+
+</div>
+</div>
+<a id="aa236ce2ca31fb6d4599cee851ed649ce" name="aa236ce2ca31fb6d4599cee851ed649ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa236ce2ca31fb6d4599cee851ed649ce">&#9670;&#160;</a></span>getElencoDocentiOrdinati()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt; it.unisa.diem.oop.progetto.service.GestorePrenotazioni.getElencoDocentiOrdinati </td>
+          <td>(</td>
+          <td class="paramtype">Comparator&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>comparatore</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce l'elenco dei docenti ordinato secondo il comparatore specificato. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">comparatore</td><td>criterio di ordinamento, se nullo usa cognome e nome </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista ordinata dei docenti </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La struttura delle collezioni interne rimane invariata. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La lista restituita non costituisce una copia profonda dei docenti. </dd></dl>
 
 </div>
 </div>
@@ -480,8 +891,102 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'elenco completo delle prenotazioni registrate. </p>
-<dl class="section return"><dt>Returns</dt><dd>lista delle prenotazioni presenti nel sistema ordinata cronologicamente </dd></dl>
+<p>Restituisce l'elenco completo delle prenotazioni registrate in ordine cronologico (RF3.6). </p>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista delle prenotazioni ordinate per data e ora di inizio </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>L'ordine della collezione interna rimane invariato. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La lista restituita non costituisce una copia profonda degli oggetti <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html" title="Modella una prenotazione singola o appartenente a una serie ricorrente settimanale di un&#39;aula univers...">Prenotazione</a>. </dd></dl>
+
+</div>
+</div>
+<a id="acc5bea1713e3d3b6c554b0feaa2f5225" name="acc5bea1713e3d3b6c554b0feaa2f5225"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc5bea1713e3d3b6c554b0feaa2f5225">&#9670;&#160;</a></span>individuaOccorrenzeFutureSerie() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.oop.progetto.service.GestorePrenotazioni.individuaOccorrenzeFutureSerie </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>riferimento</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>daData</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Individua tutte le occorrenze future di una serie ricorrente a partire da una data selezionata (RF3.9, UC16). </p>
+<p>La data selezionata deve essere uguale o successiva alla data odierna. Vengono selezionate solo le occorrenze con data uguale o successiva a quella indicata e inizio strettamente futuro.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">riferimento</td><td>prenotazione appartenente alla serie ricorrente </td></tr>
+    <tr><td class="paramname">daData</td><td>data selezionata a partire dalla quale individuare le occorrenze </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>riferimento != null &amp;&amp; riferimento.isRicorrente() </dd>
+<dd>
+daData != null &amp;&amp; !daData.isBefore(LocalDate.now()) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>lista ordinata delle occorrenze future da eliminare </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se riferimento e' nullo o non ricorrente, oppure se daData e' nulla o precede la data corrente </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adb7b896ea96c20f0270df098cee90ddd" name="adb7b896ea96c20f0270df098cee90ddd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb7b896ea96c20f0270df098cee90ddd">&#9670;&#160;</a></span>individuaOccorrenzeFutureSerie() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; it.unisa.diem.oop.progetto.service.GestorePrenotazioni.individuaOccorrenzeFutureSerie </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>riferimento</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>daData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>istanteConferma</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Individua le occorrenze future di una serie ricorrente rispetto all'istante di conferma fornito. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">riferimento</td><td>prenotazione appartenente alla serie </td></tr>
+    <tr><td class="paramname">daData</td><td>data selezionata dall'operatore </td></tr>
+    <tr><td class="paramname">istanteConferma</td><td>data e ora del momento della conferma, oppure null per omettere il confronto con l'istante di inizio </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>riferimento != null &amp;&amp; riferimento.isRicorrente() </dd>
+<dd>
+daData != null </dd>
+<dd>
+daData non deve precedere la data dell'istante di conferma, oppure la data odierna se istanteConferma e' nullo. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>lista delle occorrenze individuate, ordinate per data e ora di inizio </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni interne rimangono invariate. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il riferimento non e' valido oppure se la data selezionata e' nulla o precedente alla data consentita </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Se istanteConferma e' nullo, non viene verificato che l'ora di inizio delle occorrenze sia strettamente futura. </dd></dl>
 
 </div>
 </div>
@@ -501,12 +1006,13 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Indica se sono presenti modifiche non ancora salvate su file. </p>
-<dl class="section return"><dt>Returns</dt><dd>true se l'archivio ha modifiche pendenti, false altrimenti </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se ci sono modifiche non salvate, false altrimenti </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato del gestore rimane invariato. </dd></dl>
 
 </div>
 </div>
 <a id="a3ab386c57c77ceb82fee4dbe73593222" name="a3ab386c57c77ceb82fee4dbe73593222"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ab386c57c77ceb82fee4dbe73593222">&#9670;&#160;</a></span>modificaAula()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ab386c57c77ceb82fee4dbe73593222">&#9670;&#160;</a></span>modificaAula() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -539,7 +1045,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna i dati di un'aula esistente identificata dal codice. </p>
+<p>Aggiorna i dati di un'aula esistente mantenendo invariato il codice identificativo. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>codice univoco dell'aula da modificare </td></tr>
@@ -550,11 +1056,98 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>L'aula identificata dal codice deve esistere. </dd>
+<dd>
+I nuovi dati devono rispettare le invarianti della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>I dati dell'aula sono aggiornati. </dd>
+<dd>
+Le prenotazioni associate mantengono il riferimento all'aula. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'aula non esiste o i dati non sono validi </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aeceb6da878f2869f67ecd36a000bbb39" name="aeceb6da878f2869f67ecd36a000bbb39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeceb6da878f2869f67ecd36a000bbb39">&#9670;&#160;</a></span>modificaAula() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.service.GestorePrenotazioni.modificaAula </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codiceOriginale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoCodice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>edificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>piano</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>capienza</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aggiorna i dati, incluso eventualmente il codice, di un'aula esistente. </p>
+<p>Tutte le prenotazioni gia' associate all'aula continuano a riferirsi alla stessa istanza e riportano automaticamente il codice aggiornato (RF1.2).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">codiceOriginale</td><td>codice attuale dell'aula selezionata </td></tr>
+    <tr><td class="paramname">nuovoCodice</td><td>nuovo codice identificativo, o uguale al precedente </td></tr>
+    <tr><td class="paramname">nome</td><td>nuovo nome dell'aula </td></tr>
+    <tr><td class="paramname">edificio</td><td>nuovo edificio </td></tr>
+    <tr><td class="paramname">piano</td><td>nuovo piano </td></tr>
+    <tr><td class="paramname">capienza</td><td>nuova capienza massima </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>L'aula identificata da codiceOriginale deve esistere. </dd>
+<dd>
+I nuovi dati devono rispettare le invarianti della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a>. </dd>
+<dd>
+Il nuovo codice non deve appartenere a un'altra aula. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>I dati dell'aula sono aggiornati. </dd>
+<dd>
+Le prenotazioni associate mantengono il riferimento all'aula. </dd>
+<dd>
+La mappa delle aule utilizza il codice aggiornato. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'aula non esiste, i dati non sono validi o il nuovo codice e' duplicato </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a id="a7c074b53ab5075917fea12ba75bd1096" name="a7c074b53ab5075917fea12ba75bd1096"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c074b53ab5075917fea12ba75bd1096">&#9670;&#160;</a></span>modificaDocente()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c074b53ab5075917fea12ba75bd1096">&#9670;&#160;</a></span>modificaDocente() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -577,12 +1170,87 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna i dati anagrafici di un docente esistente. </p>
+<p>Aggiorna nome e cognome di un docente esistente mantenendo invariata l'e-mail identificativa. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>e-mail istituzionale univoca del docente da modificare </td></tr>
     <tr><td class="paramname">nome</td><td>nuovo nome del docente </td></tr>
     <tr><td class="paramname">cognome</td><td>nuovo cognome del docente </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Il docente identificato dall'e-mail deve esistere. </dd>
+<dd>
+I nuovi dati devono rispettare le invarianti della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a>. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>I dati anagrafici del docente sono aggiornati. </dd>
+<dd>
+Le prenotazioni associate mantengono il riferimento al docente. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il docente non esiste o i dati non sono validi </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4651b1bf7b5517bc25e5976ca542f9c2" name="a4651b1bf7b5517bc25e5976ca542f9c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4651b1bf7b5517bc25e5976ca542f9c2">&#9670;&#160;</a></span>modificaDocente() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.service.GestorePrenotazioni.modificaDocente </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>emailOriginale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovaEmail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>cognome</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aggiorna i dati anagrafici e/o l'e-mail istituzionale di un docente esistente. </p>
+<p>Tutte le prenotazioni gia' associate al docente continuano a riferirsi alla stessa istanza e riportano automaticamente l'e-mail aggiornata (RF2.2).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">emailOriginale</td><td>e-mail attuale del docente selezionato </td></tr>
+    <tr><td class="paramname">nuovaEmail</td><td>nuova e-mail istituzionale con dominio unisa.it </td></tr>
+    <tr><td class="paramname">nome</td><td>nuovo nome del docente </td></tr>
+    <tr><td class="paramname">cognome</td><td>nuovo cognome del docente </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>Il docente identificato da emailOriginale deve esistere. </dd>
+<dd>
+I nuovi dati devono rispettare le invarianti della classe <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a>. </dd>
+<dd>
+La nuova e-mail non deve appartenere a un altro docente. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>I dati anagrafici e l'e-mail del docente sono aggiornati. </dd>
+<dd>
+Le prenotazioni associate mantengono il riferimento al docente. </dd>
+<dd>
+La mappa dei docenti utilizza l'e-mail aggiornata. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il docente non esiste, i dati non sono validi o la nuova e-mail e' duplicata </td></tr>
   </table>
   </dd>
 </dl>
@@ -604,10 +1272,21 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove un'aula dal sistema dato il suo codice identificativo. </p>
+<p>Rimuove un'aula dal sistema dato il suo codice identificativo, se priva di prenotazioni. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>codice univoco dell'aula da rimuovere </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>codice != null &amp;&amp; !codice.trim().isEmpty() </dd>
+<dd>
+L'aula deve esistere e non avere prenotazioni associate. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>L'aula e' rimossa dall'archivio e <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il codice e' vuoto o l'aula non esiste </td></tr>
+    <tr><td class="paramname">IllegalStateException</td><td>se esistono prenotazioni associate all'aula </td></tr>
   </table>
   </dd>
 </dl>
@@ -629,10 +1308,22 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove un docente dal sistema e cancella a cascata le sue prenotazioni. </p>
+<p>Rimuove un docente dal sistema eliminando a cascata tutte le sue prenotazioni (RF2.3, RF2.4). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>e-mail univoca del docente da rimuovere </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>email != null &amp;&amp; !email.trim().isEmpty() </dd>
+<dd>
+Il docente identificato dall'e-mail deve esistere. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il docente e tutte le sue prenotazioni sono rimossi dall'archivio. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'e-mail e' vuota o il docente non esiste </td></tr>
   </table>
   </dd>
 </dl>
@@ -654,24 +1345,71 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove una singola prenotazione dal sistema. </p>
+<p>Rimuove una singola prenotazione, autonoma o singola occorrenza di una serie, dal sistema (RF3.8). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione</td><td>la prenotazione da rimuovere </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>prenotazione != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La prenotazione e' rimossa dall'archivio se presente. </dd>
+<dd>
+Se viene rimossa una prenotazione, <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Se la prenotazione non e' presente, l'archivio rimane invariato. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la prenotazione e' nulla </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="afbc1e4837ada154e0edda588f3dba3fd" name="afbc1e4837ada154e0edda588f3dba3fd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afbc1e4837ada154e0edda588f3dba3fd">&#9670;&#160;</a></span>rimuoviSerieRicorrente()</h2>
+<a id="a36bfd62bc74bbac2dfdec1e469ef5241" name="a36bfd62bc74bbac2dfdec1e469ef5241"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36bfd62bc74bbac2dfdec1e469ef5241">&#9670;&#160;</a></span>rimuoviSerieRicorrente()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int it.unisa.diem.oop.progetto.service.GestorePrenotazioni.rimuoviSerieRicorrente </td>
+          <td class="memname">void it.unisa.diem.oop.progetto.service.GestorePrenotazioni.rimuoviSerieRicorrente </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rimuove le occorrenze future della serie ricorrente a partire dalla data della prenotazione o da oggi. </p>
+<p>Se la data della prenotazione precede la data odierna, viene utilizzata la data corrente come punto di partenza. Altrimenti viene utilizzata la data della prenotazione.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prenotazione</td><td>una prenotazione appartenente alla serie da eliminare </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>prenotazione != null &amp;&amp; prenotazione.isRicorrente() </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le occorrenze future individuate sono rimosse dall'archivio. </dd>
+<dd>
+Se viene rimossa almeno un'occorrenza, <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la prenotazione e' nulla o non appartiene a una serie ricorrente </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a6b00818d308c34bc4c97f2c6b89178c5" name="a6b00818d308c34bc4c97f2c6b89178c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b00818d308c34bc4c97f2c6b89178c5">&#9670;&#160;</a></span>rimuoviSerieRicorrenteDaData() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.diem.oop.progetto.service.GestorePrenotazioni.rimuoviSerieRicorrenteDaData </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>riferimento</em></span>, </td>
         </tr>
@@ -683,15 +1421,79 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove tutte le occorrenze future della serie ricorrente a partire da una data. </p>
+<p>Rimuove in un'unica operazione le occorrenze future di una serie ricorrente a partire da una data (RF3.9). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">riferimento</td><td>prenotazione appartenente alla serie ricorrente </td></tr>
-    <tr><td class="paramname">daData</td><td>data a partire dalla quale (inclusa) eliminare le occorrenze </td></tr>
+    <tr><td class="paramname">daData</td><td>data selezionata, uguale o successiva alla data corrente </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>numero di prenotazioni rimosse </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>riferimento != null &amp;&amp; riferimento.isRicorrente() </dd>
+<dd>
+daData != null &amp;&amp; !daData.isBefore(LocalDate.now()) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>numero di occorrenze effettivamente rimosse </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le occorrenze individuate sono rimosse dall'archivio. </dd>
+<dd>
+Se viene rimossa almeno un'occorrenza, <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il riferimento o la data selezionata non sono validi </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9646cc3dcbfd32d692e4c0f7194e90f5" name="a9646cc3dcbfd32d692e4c0f7194e90f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9646cc3dcbfd32d692e4c0f7194e90f5">&#9670;&#160;</a></span>rimuoviSerieRicorrenteDaData() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.diem.oop.progetto.service.GestorePrenotazioni.rimuoviSerieRicorrenteDaData </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>riferimento</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>daData</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>istanteConferma</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rimuove le occorrenze future di una serie ricorrente rispetto all'istante di conferma specificato. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">riferimento</td><td>prenotazione appartenente alla serie </td></tr>
+    <tr><td class="paramname">daData</td><td>data selezionata </td></tr>
+    <tr><td class="paramname">istanteConferma</td><td>istante della conferma, eventualmente nullo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>riferimento != null &amp;&amp; riferimento.isRicorrente() </dd>
+<dd>
+daData != null </dd>
+<dd>
+daData non deve precedere la data dell'istante di conferma, oppure la data odierna se istanteConferma e' nullo. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>numero di occorrenze rimosse </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le occorrenze individuate sono rimosse dall'archivio. </dd>
+<dd>
+Se viene rimossa almeno un'occorrenza, <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == true. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il riferimento o la data selezionata non sono validi </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#acc5bea1713e3d3b6c554b0feaa2f5225" title="Individua tutte le occorrenze future di una serie ricorrente a partire da una data selezionata (RF3....">individuaOccorrenzeFutureSerie</a> </dd></dl>
 
 </div>
 </div>
@@ -710,13 +1512,58 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Salva lo stato corrente dell'archivio sul supporto persistente. </p>
+<p>Salva lo stato corrente dell'archivio sul supporto persistente predefinito. </p>
+<p>Racchiude le collezioni correnti in un oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html" title="Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.">DatiArchivio</a> e delega il salvataggio allo strato di persistenza.</p>
+<dl class="section post"><dt>Postcondition</dt><dd>In caso di successo, i dati sono salvati e <a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == false. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td>in caso di errore durante la scrittura su file </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="aca768cdf9f99f8458b747ba66b5607b1" name="aca768cdf9f99f8458b747ba66b5607b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca768cdf9f99f8458b747ba66b5607b1">&#9670;&#160;</a></span>sostituisciArchivio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.service.GestorePrenotazioni.sostituisciArchivio </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html">DatiArchivio</a></td>          <td class="paramname"><span class="paramname"><em>dati</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>segnaModificato</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sostituisce l'archivio della sessione corrente con i dati forniti. </p>
+<p>Ricollega le prenotazioni alle istanze canoniche di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> e <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a> presenti nelle mappe, quando viene trovato un identificativo corrispondente, affinche' successive modifiche si riflettano sui riferimenti.</p>
+<p>Gli elementi nulli delle collezioni vengono ignorati.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dati</td><td>contenitore dei dati caricati </td></tr>
+    <tr><td class="paramname">segnaModificato</td><td>valore da assegnare al flag delle modifiche </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>dati != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Le collezioni precedenti sono sostituite con i dati forniti. </dd>
+<dd>
+<a class="el" href="#aec46ef51fd3083802c7d476946c62882" title="Indica se sono presenti modifiche non ancora salvate su file.">isModificato()</a> == segnaModificato. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se dati e' nullo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Il metodo non esegue una nuova verifica completa dei conflitti temporali delle prenotazioni importate. </dd></dl>
 
 </div>
 </div>

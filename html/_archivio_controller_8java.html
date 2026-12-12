@@ -112,26 +112,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_archivio_cont
 </div><!--header-->
 <div class="contents">
 
-<p>Controller JavaFX dedicato alla barra superiore, contatori sintetici e persistenza dell'archivio.  
+<p>Controller JavaFX dedicato alla barra superiore, ai contatori sintetici e alla persistenza dell'archivio.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import java.net.URL;</code><br />
+<div class="textblock"><code>import it.unisa.diem.oop.progetto.App;</code><br />
+<code>import it.unisa.diem.oop.progetto.service.GestorePrenotazioni;</code><br />
+<code>import java.io.File;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.net.URL;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
 <code>import java.time.format.DateTimeFormatter;</code><br />
 <code>import java.util.ResourceBundle;</code><br />
+<code>import javafx.animation.Animation;</code><br />
+<code>import javafx.animation.KeyFrame;</code><br />
+<code>import javafx.animation.Timeline;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
 <code>import javafx.fxml.Initializable;</code><br />
 <code>import javafx.scene.control.Label;</code><br />
+<code>import javafx.stage.FileChooser;</code><br />
+<code>import javafx.util.Duration;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui_2EArchivioController" id="r_it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui_2EArchivioController"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_archivio_controller.html">it.unisa.diem.oop.progetto.gui.ArchivioController</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce la barra superiore con riepilogo archivio, stato modifiche e comandi Salva / Carica.  <a href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_archivio_controller.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gestisce il riepilogo dell'archivio, lo stato delle modifiche e i comandi di salvataggio e caricamento (RF3.10, NF8).  <a href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_archivio_controller.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Packages</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui" id="r_it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2Egui"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui.html">it.unisa.diem.oop.progetto.gui</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Controller JavaFX dedicato alla barra superiore, contatori sintetici e persistenza dell'archivio. </p>
+<div class="textblock"><p>Controller JavaFX dedicato alla barra superiore, ai contatori sintetici e alla persistenza dell'archivio. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
