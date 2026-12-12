@@ -138,10 +138,11 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a5dd7607f09c076e5fc9ca971488a6bc6" id="r_a5dd7607f09c076e5fc9ca971488a6bc6"><td class="memItemLeft">static <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html">DatiArchivio</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5dd7607f09c076e5fc9ca971488a6bc6">leggiDaFileEsistente</a> (File file)  throws IOException, ClassNotFoundException </td></tr>
-<tr class="memdesc:a5dd7607f09c076e5fc9ca971488a6bc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legge e valida un archivio da un file locale che deve gia' esistere sul disco.  <br /></td></tr>
+<tr class="memdesc:a5dd7607f09c076e5fc9ca971488a6bc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legge e valida un archivio da un file locale che deve già esistere sul disco.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Gestisce la lettura e la scrittura di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html" title="Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.">DatiArchivio</a> su un file locale. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>percorsoFile != null &amp;&amp; !percorsoFile.trim().isEmpty() </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ae8778d2a33b2d7cc60968004011dbe8a" name="ae8778d2a33b2d7cc60968004011dbe8a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae8778d2a33b2d7cc60968004011dbe8a">&#9670;&#160;</a></span>ArchivioFile()</h2>
@@ -159,16 +160,17 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce un gestore di persistenza associato al file indicato. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>percorsoFile != null e non composto da soli spazi. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">percorsoFile</td><td>percorso o nome del file binario (es. "archivio.obj") </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>percorsoFile != null &amp;&amp; !percorsoFile.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#ae9a8857d578a18924d4acdbfb7ba41a4" title="Restituisce il percorso del file associato a questo archivio.">getPercorsoFile()</a>.equals(percorsoFile.trim()) </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se il percorso e' nullo o vuoto </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il percorso è nullo o vuoto </td></tr>
   </table>
   </dd>
 </dl>
@@ -248,8 +250,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Legge e valida un archivio da un file locale che deve gia' esistere sul disco. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>file != null &amp;&amp; file.exists() &amp;&amp; file.isFile() </dd></dl>
+<p>Legge e valida un archivio da un file locale che deve già esistere sul disco. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">file</td><td>file locale da caricare </td></tr>
@@ -257,10 +258,12 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html" title="Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.">DatiArchivio</a> deserializzato </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>file != null &amp;&amp; file.exists() &amp;&amp; file.isFile() </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Restituisce un'istanza valida di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html" title="Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.">DatiArchivio</a> letta dal file. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IOException</td><td>se il file non esiste, non e' leggibile o non contiene un archivio valido </td></tr>
-    <tr><td class="paramname">ClassNotFoundException</td><td>se la classe deserializzata non e' compatibile </td></tr>
+    <tr><td class="paramname">IOException</td><td>se il file non esiste, non è leggibile o non contiene un archivio valido </td></tr>
+    <tr><td class="paramname">ClassNotFoundException</td><td>se la classe deserializzata non è compatibile </td></tr>
   </table>
   </dd>
 </dl>
@@ -283,17 +286,18 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Serializza l'oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html" title="Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.">DatiArchivio</a> sul file configurato. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>dati != null </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dati</td><td>contenitore dei dati da salvare </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>dati != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il file in percorsoFile contiene la serializzazione binaria di dati. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td>in caso di errore di I/O su file </td></tr>
-    <tr><td class="paramname">IllegalArgumentException</td><td>se dati e' nullo </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se dati è nullo </td></tr>
   </table>
   </dd>
 </dl>

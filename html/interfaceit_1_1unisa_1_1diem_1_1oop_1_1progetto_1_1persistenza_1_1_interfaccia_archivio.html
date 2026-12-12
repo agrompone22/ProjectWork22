@@ -151,10 +151,11 @@ Public Member Functions</h2></td></tr>
 
 <p>Carica l'intero stato dell'archivio dal supporto persistente. </p>
 <dl class="section return"><dt>Returns</dt><dd>oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html" title="Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.">DatiArchivio</a> contenente i dati caricati (o vuoto al primo avvio) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Restituisce un oggetto <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_dati_archivio.html" title="Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile.">DatiArchivio</a> non nullo. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td>se si verifica un errore durante la lettura </td></tr>
-    <tr><td class="paramname">ClassNotFoundException</td><td>se la classe serializzata non e' compatibile </td></tr>
+    <tr><td class="paramname">ClassNotFoundException</td><td>se la classe serializzata non è compatibile </td></tr>
   </table>
   </dd>
 </dl>
@@ -179,17 +180,17 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Salva l'intero stato dell'archivio sul supporto persistente. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>dati != null </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dati</td><td>contenitore con le collezioni di aule, docenti e prenotazioni </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>dati != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'archivio è persistito sul supporto configurato. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td>se si verifica un errore durante la scrittura </td></tr>
-    <tr><td class="paramname">IllegalArgumentException</td><td>se dati e' null </td></tr>
   </table>
   </dd>
 </dl>

@@ -136,7 +136,15 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Incapsula le collezioni di aule, docenti e prenotazioni in un unico oggetto serializzabile. </p>
-<dl class="section invariant"><dt>Invariant</dt><dd>aule != null &amp;&amp; docenti != null &amp;&amp; prenotazioni != null </dd></dl>
+<p>Rappresenta un contenitore utilizzato per trasferire i dati tra il servizio applicativo e lo strato di persistenza.</p>
+<p>Le liste ricevute dai costruttori e quelle restituite dai getter vengono copiate per evitare modifiche dirette alla struttura delle collezioni interne.</p>
+<dl class="section invariant"><dt>Invariant</dt><dd>aule != null </dd>
+<dd>
+docenti != null </dd>
+<dd>
+prenotazioni != null</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le copie delle liste sono superficiali: gli oggetti contenuti nelle collezioni non vengono duplicati.</dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aecf0e643901bab5a491f2be031282736" name="aecf0e643901bab5a491f2be031282736"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aecf0e643901bab5a491f2be031282736">&#9670;&#160;</a></span>DatiArchivio() <span class="overload">[1/2]</span></h2>
@@ -154,7 +162,14 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce un contenitore archivio vuoto. </p>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a29965f8459d6a227dfb67644788fd20a" title="Restituisce una copia della lista delle aule salvate.">getAule()</a>.isEmpty() &amp;&amp; <a class="el" href="#a7c32a8c4de1c8c0b5f14aea324afb7cc" title="Restituisce una copia della lista dei docenti salvati.">getDocenti()</a>.isEmpty() &amp;&amp; <a class="el" href="#a01726848eb508cf1dfecdeee54059680" title="Restituisce una copia della lista delle prenotazioni salvate.">getPrenotazioni()</a>.isEmpty() </dd></dl>
+<p>Inizializza le tre collezioni interne mediante nuove istanze di ArrayList.</p>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a29965f8459d6a227dfb67644788fd20a" title="Restituisce una copia della lista delle aule salvate.">getAule()</a>.isEmpty() </dd>
+<dd>
+<a class="el" href="#a7c32a8c4de1c8c0b5f14aea324afb7cc" title="Restituisce una copia della lista dei docenti salvati.">getDocenti()</a>.isEmpty() </dd>
+<dd>
+<a class="el" href="#a01726848eb508cf1dfecdeee54059680" title="Restituisce una copia della lista delle prenotazioni salvate.">getPrenotazioni()</a>.isEmpty() </dd>
+<dd>
+Tutte le invarianti della classe sono soddisfatte. </dd></dl>
 
 </div>
 </div>
@@ -183,14 +198,26 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce un contenitore archivio popolato con le liste fornite. </p>
+<p>Crea una copia superficiale di ciascuna lista ricevuta come parametro.</p>
+<p>Se una lista ricevuta e' nulla, viene sostituita con una nuova lista vuota.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">aule</td><td>lista delle aule da salvare </td></tr>
-    <tr><td class="paramname">docenti</td><td>lista dei docenti da salvare </td></tr>
-    <tr><td class="paramname">prenotazioni</td><td>lista delle prenotazioni da salvare </td></tr>
+    <tr><td class="paramname">aule</td><td>lista delle aule da salvare, eventualmente nulla </td></tr>
+    <tr><td class="paramname">docenti</td><td>lista dei docenti da salvare, eventualmente nulla </td></tr>
+    <tr><td class="paramname">prenotazioni</td><td>lista delle prenotazioni da salvare, eventualmente nulla</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Tutte le collezioni interne sono non nulle. </dd>
+<dd>
+Le liste interne contengono gli elementi delle rispettive liste ricevute, nello stesso ordine. </dd>
+<dd>
+Per ogni parametro nullo, la corrispondente lista interna e' vuota. </dd>
+<dd>
+Le liste ricevute come parametri rimangono invariate.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le modifiche strutturali alle liste originali non si riflettono sulle collezioni interne. </dd>
+<dd>
+Gli elementi delle liste non vengono clonati. </dd></dl>
 
 </div>
 </div>
@@ -211,7 +238,11 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce una copia della lista delle aule salvate. </p>
-<dl class="section return"><dt>Returns</dt><dd>lista di oggetti <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista contenente le aule dell'archivio, eventualmente vuota ma mai nulla </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La collezione interna delle aule rimane invariata. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le modifiche strutturali alla lista restituita non alterano la lista interna. </dd>
+<dd>
+Gli oggetti <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> contenuti nella lista sono riferimenti alle istanze originali. </dd></dl>
 
 </div>
 </div>
@@ -231,7 +262,11 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce una copia della lista dei docenti salvati. </p>
-<dl class="section return"><dt>Returns</dt><dd>lista di oggetti <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista contenente i docenti dell'archivio, eventualmente vuota ma mai nulla </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La collezione interna dei docenti rimane invariata. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le modifiche strutturali alla lista restituita non alterano la lista interna. </dd>
+<dd>
+Gli oggetti <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a> contenuti nella lista sono riferimenti alle istanze originali. </dd></dl>
 
 </div>
 </div>
@@ -251,7 +286,11 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce una copia della lista delle prenotazioni salvate. </p>
-<dl class="section return"><dt>Returns</dt><dd>lista di oggetti <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html" title="Modella una prenotazione (singola o parte di una serie ricorrente settimanale) di un&#39;aula.">Prenotazione</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>nuova lista contenente le prenotazioni dell'archivio, eventualmente vuota ma mai nulla </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La collezione interna delle prenotazioni rimane invariata. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le modifiche strutturali alla lista restituita non alterano la lista interna. </dd>
+<dd>
+Gli oggetti <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html" title="Modella una prenotazione singola o appartenente a una serie ricorrente settimanale di un&#39;aula univers...">Prenotazione</a> contenuti nella lista sono riferimenti alle istanze originali. </dd></dl>
 
 </div>
 </div>

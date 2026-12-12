@@ -114,12 +114,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_main_view_con
 
 <p>Controller JavaFX principale che coordina i sotto-controller della vista.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import it.unisa.diem.oop.progetto.model.Docente;</code><br />
+<div class="textblock"><code>import it.unisa.diem.oop.progetto.model.Aula;</code><br />
+<code>import it.unisa.diem.oop.progetto.model.Docente;</code><br />
 <code>import it.unisa.diem.oop.progetto.service.GestorePrenotazioni;</code><br />
+<code>import java.io.IOException;</code><br />
 <code>import java.net.URL;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Optional;</code><br />
 <code>import java.util.ResourceBundle;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
 <code>import javafx.fxml.Initializable;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.ButtonBar;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.control.DialogPane;</code><br />
 <code>import javafx.scene.control.Tab;</code><br />
 <code>import javafx.scene.control.TabPane;</code><br />
 <code>import javafx.stage.Stage;</code><br />

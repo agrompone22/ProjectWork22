@@ -112,25 +112,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_app_8java.htm
 </div><!--header-->
 <div class="contents">
 
-<p>Classe principale (entry point) dell'applicazione JavaFX.  
+<p>Classe principale (entry point) dell'applicazione JavaFX di gestione delle prenotazioni.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import javafx.application.Application;</code><br />
+<div class="textblock"><code>import it.unisa.diem.oop.progetto.gui.MainViewController;</code><br />
+<code>import it.unisa.diem.oop.progetto.persistenza.ArchivioFile;</code><br />
+<code>import it.unisa.diem.oop.progetto.persistenza.InterfacciaArchivio;</code><br />
+<code>import it.unisa.diem.oop.progetto.service.GestorePrenotazioni;</code><br />
+<code>import java.io.IOException;</code><br />
+<code>import java.net.URL;</code><br />
+<code>import javafx.application.Application;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
+<code>import javafx.geometry.Rectangle2D;</code><br />
+<code>import javafx.scene.Parent;</code><br />
 <code>import javafx.scene.Scene;</code><br />
-<code>import javafx.scene.control.Label;</code><br />
-<code>import javafx.scene.layout.StackPane;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
+<code>import javafx.scene.image.Image;</code><br />
+<code>import javafx.stage.Screen;</code><br />
 <code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2EApp" id="r_it_2Eunisa_2Ediem_2Eoop_2Eprogetto_2EApp"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1_app.html">it.unisa.diem.oop.progetto.App</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Punto di avvio dell'applicazione JavaFX per la gestione delle prenotazioni aule.  <a href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1_app.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe responsabile dell'avvio dell'applicazione per la gestione delle prenotazioni delle aule universitarie.  <a href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1_app.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Packages</h2></td></tr>
 <tr class="memitem:it_2Eunisa_2Ediem_2Eoop_2Eprogetto" id="r_it_2Eunisa_2Ediem_2Eoop_2Eprogetto"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespaceit_1_1unisa_1_1diem_1_1oop_1_1progetto.html">it.unisa.diem.oop.progetto</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Classe principale (entry point) dell'applicazione JavaFX. </p>
+<div class="textblock"><p>Classe principale (entry point) dell'applicazione JavaFX di gestione delle prenotazioni. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

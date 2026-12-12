@@ -117,10 +117,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestore_preno
 <div class="textblock"><code>import it.unisa.diem.oop.progetto.model.Aula;</code><br />
 <code>import it.unisa.diem.oop.progetto.model.Docente;</code><br />
 <code>import it.unisa.diem.oop.progetto.model.Prenotazione;</code><br />
+<code>import it.unisa.diem.oop.progetto.persistenza.ArchivioFile;</code><br />
+<code>import it.unisa.diem.oop.progetto.persistenza.DatiArchivio;</code><br />
 <code>import it.unisa.diem.oop.progetto.persistenza.InterfacciaArchivio;</code><br />
+<code>import java.io.File;</code><br />
 <code>import java.io.IOException;</code><br />
 <code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
 <code>import java.time.LocalTime;</code><br />
+<code>import java.time.temporal.ChronoUnit;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import java.util.Comparator;</code><br />
+<code>import java.util.HashMap;</code><br />
+<code>import java.util.Iterator;</code><br />
 <code>import java.util.List;</code><br />
 <code>import java.util.Map;</code><br />
 </div><table class="memberdecls">

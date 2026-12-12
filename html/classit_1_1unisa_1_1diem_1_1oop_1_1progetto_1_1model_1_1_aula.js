@@ -9,6 +9,7 @@ var classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula =
     [ "getPiano", "classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#ac73504e11b9b9969b5041d2e070dfe74", null ],
     [ "hashCode", "classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a89bcb43b4461a63e2e6f58024f9f44ab", null ],
     [ "setCapienza", "classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a0c0f99d273afbb0a4213057fef28f40e", null ],
+    [ "setCodice", "classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a0149b8c66e5a856ebe8fb54c46c96fe7", null ],
     [ "setEdificio", "classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a458997d3a6f512a04085710c8cc9eac8", null ],
     [ "setNome", "classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a35986687b74769101dcabb36d7774084", null ],
     [ "setPiano", "classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html#a93286741b16b1e7f71bfc2507b859912", null ],

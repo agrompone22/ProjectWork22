@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Punto di avvio dell'applicazione JavaFX per la gestione delle prenotazioni aule.  
+<p>Classe responsabile dell'avvio dell'applicazione per la gestione delle prenotazioni delle aule universitarie.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for it.unisa.diem.oop.progetto.App:</div>
@@ -123,16 +123,28 @@ Inheritance diagram for it.unisa.diem.oop.progetto.App:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a0acc50821939108aff22b92c8eaf69b7" id="r_a0acc50821939108aff22b92c8eaf69b7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0acc50821939108aff22b92c8eaf69b7">start</a> (Stage stage)</td></tr>
-<tr class="memdesc:a0acc50821939108aff22b92c8eaf69b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza e visualizza la finestra principale dell'applicazione.  <br /></td></tr>
+<tr class="memitem:a0acc50821939108aff22b92c8eaf69b7" id="r_a0acc50821939108aff22b92c8eaf69b7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0acc50821939108aff22b92c8eaf69b7">start</a> (Stage stage)  throws IOException </td></tr>
+<tr class="memdesc:a0acc50821939108aff22b92c8eaf69b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza e avvia l'interfaccia grafica dell'applicazione.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a49b6b9baa5ebf08ce3e0a41c88448813" id="r_a49b6b9baa5ebf08ce3e0a41c88448813"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a49b6b9baa5ebf08ce3e0a41c88448813">main</a> (String[] args)</td></tr>
 <tr class="memdesc:a49b6b9baa5ebf08ce3e0a41c88448813"><td class="mdescLeft">&#160;</td><td class="mdescRight">Punto di ingresso standard dell'applicazione Java.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a72e7d272938562c7a169d435102adb69" id="r_a72e7d272938562c7a169d435102adb69"><td class="memItemLeft">static final String&#160;</td><td class="memItemRight"><a class="el" href="#a72e7d272938562c7a169d435102adb69">PERCORSO_ARCHIVIO</a> = &quot;archivio.obj&quot;</td></tr>
+<tr class="memdesc:a72e7d272938562c7a169d435102adb69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Percorso del file utilizzato per la persistenza dell'archivio.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Punto di avvio dell'applicazione JavaFX per la gestione delle prenotazioni aule. </p>
+<div class="textblock"><p>Classe responsabile dell'avvio dell'applicazione per la gestione delle prenotazioni delle aule universitarie. </p>
+<p>Inizializza lo strato di persistenza, il servizio applicativo e l'interfaccia grafica JavaFX.</p>
+<p>Si occupa del caricamento dell'archivio iniziale, della configurazione della finestra principale e dell'associazione tra il servizio applicativo e il controller principale.</p>
+<p>Gestisce inoltre la richiesta di conferma alla chiusura dell'applicazione in presenza di modifiche non salvate.</p>
+<dl class="section note"><dt>Note</dt><dd>Estende la classe Application di JavaFX. </dd>
+<dd>
+La logica applicativa e' delegata al <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html" title="Gestore centrale della logica applicativa per le prenotazioni delle aule.">GestorePrenotazioni</a>, mentre la persistenza e' affidata ad <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1persistenza_1_1_archivio_file.html" title="Gestisce la lettura e la scrittura di DatiArchivio su un file locale.">ArchivioFile</a>.</dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a49b6b9baa5ebf08ce3e0a41c88448813" name="a49b6b9baa5ebf08ce3e0a41c88448813"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a49b6b9baa5ebf08ce3e0a41c88448813">&#9670;&#160;</a></span>main()</h2>
@@ -158,12 +170,15 @@ Static Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Punto di ingresso standard dell'applicazione Java. </p>
+<p>Delega al runtime JavaFX l'avvio dell'applicazione e la gestione del relativo ciclo di vita.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">args</td><td>argomenti passati da riga di comando </td></tr>
+    <tr><td class="paramname">args</td><td>argomenti ricevuti dalla riga di comando</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>Il metodo launch() avvia il runtime JavaFX, che provvede successivamente a invocare <a class="el" href="#a0acc50821939108aff22b92c8eaf69b7" title="Inizializza e avvia l&#39;interfaccia grafica dell&#39;applicazione.">start()</a>. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a0acc50821939108aff22b92c8eaf69b7" title="Inizializza e avvia l&#39;interfaccia grafica dell&#39;applicazione.">start(Stage)</a> </dd></dl>
 
 </div>
 </div>
@@ -177,18 +192,73 @@ Static Public Member Functions</h2></td></tr>
           <td class="memname">void it.unisa.diem.oop.progetto.App.start </td>
           <td>(</td>
           <td class="paramtype">Stage</td>          <td class="paramname"><span class="paramname"><em>stage</em></span></td><td>)</td>
-          <td></td>
+          <td> throws IOException</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inizializza e visualizza la finestra principale dell'applicazione. </p>
+<p>Inizializza e avvia l'interfaccia grafica dell'applicazione. </p>
+<p>Esegue le seguenti operazioni:</p>
+<ul>
+<li>Inizializza lo strato di persistenza su file.</li>
+<li>Crea il servizio applicativo <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html" title="Gestore centrale della logica applicativa per le prenotazioni delle aule.">GestorePrenotazioni</a>.</li>
+<li>Tenta il caricamento dell'archivio esistente.</li>
+<li>Carica la vista principale mediante FXMLLoader.</li>
+<li>Collega il controller principale al servizio applicativo.</li>
+<li>Configura le dimensioni, lo stile e l'icona della finestra.</li>
+<li>Registra il gestore dell'evento di chiusura.</li>
+<li>Visualizza la finestra principale.</li>
+</ul>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">stage</td><td>finestra principale fornita dal runtime JavaFX </td></tr>
+    <tr><td class="paramname">stage</td><td>finestra principale fornita dal runtime JavaFX</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>stage != null </dd>
+<dd>
+Il runtime JavaFX deve essere inizializzato.</dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>In caso di successo, il servizio applicativo e' inizializzato e la finestra principale viene visualizzata. </dd>
+<dd>
+Se il controller principale e' disponibile, gli vengono associati lo Stage e il <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html" title="Gestore centrale della logica applicativa per le prenotazioni delle aule.">GestorePrenotazioni</a>. </dd>
+<dd>
+Viene configurata la richiesta di conferma alla chiusura in presenza di modifiche non salvate.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IOException</td><td>se la risorsa FXML non viene trovata oppure il suo caricamento fallisce</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Gli errori durante il caricamento dell'archivio vengono comunicati all'operatore mediante un dialogo di avviso, senza interrompere direttamente l'avvio. </dd>
+<dd>
+Il foglio di stile e il logo vengono applicati soltanto se le rispettive risorse sono disponibili. </dd>
+<dd>
+La chiusura dell'applicazione non comporta il salvataggio automatico delle modifiche. </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a72e7d272938562c7a169d435102adb69" name="a72e7d272938562c7a169d435102adb69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72e7d272938562c7a169d435102adb69">&#9670;&#160;</a></span>PERCORSO_ARCHIVIO</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final String it.unisa.diem.oop.progetto.App.PERCORSO_ARCHIVIO = &quot;archivio.obj&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Percorso del file utilizzato per la persistenza dell'archivio. </p>
 
 </div>
 </div>

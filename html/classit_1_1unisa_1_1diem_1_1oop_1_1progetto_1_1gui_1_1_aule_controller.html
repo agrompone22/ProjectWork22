@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Gestisce inserimento, modifica (incluso codice), eliminazione, ricerca e ordinamento delle aule.  
+<p>Gestisce inserimento, modifica (incluso codice), eliminazione, ricerca e ordinamento delle aule (RF1.0-RF1.7).  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for it.unisa.diem.oop.progetto.gui.AuleController:</div>
@@ -124,14 +124,18 @@ Inheritance diagram for it.unisa.diem.oop.progetto.gui.AuleController:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa391b859771443e81bee7162c9127526" id="r_aa391b859771443e81bee7162c9127526"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa391b859771443e81bee7162c9127526">initialize</a> (URL url, ResourceBundle rb)</td></tr>
-<tr class="memdesc:aa391b859771443e81bee7162c9127526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la tabella delle aule e i criteri di ordinamento.  <br /></td></tr>
+<tr class="memdesc:aa391b859771443e81bee7162c9127526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza i componenti grafici della sezione Gestione aule.  <br /></td></tr>
 <tr class="memitem:ab2a8d36eed667da96a8547dd2adc46c0" id="r_ab2a8d36eed667da96a8547dd2adc46c0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab2a8d36eed667da96a8547dd2adc46c0">setMainController</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html">MainViewController</a> mainController)</td></tr>
 <tr class="memdesc:ab2a8d36eed667da96a8547dd2adc46c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collega questo sotto-controller al controller principale.  <br /></td></tr>
 <tr class="memitem:a169bdf3abe614d55a29e244186a896b9" id="r_a169bdf3abe614d55a29e244186a896b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a169bdf3abe614d55a29e244186a896b9">aggiornaTabellaAule</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt; aule)</td></tr>
-<tr class="memdesc:a169bdf3abe614d55a29e244186a896b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tabella delle aule applicando il criterio di ordinamento corrente e preservando la selezione.  <br /></td></tr>
+<tr class="memdesc:a169bdf3abe614d55a29e244186a896b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tabella delle aule applicando il criterio di ordinamento corrente.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Gestisce inserimento, modifica (incluso codice), eliminazione, ricerca e ordinamento delle aule. </p>
+<div class="textblock"><p>Gestisce inserimento, modifica (incluso codice), eliminazione, ricerca e ordinamento delle aule (RF1.0-RF1.7). </p>
+<p>Coordina i controlli grafici della gestione aule e delega le operazioni sull'archivio al gestore accessibile tramite <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a>. Non gestisce direttamente la persistenza dei dati.</p>
+<dl class="section invariant"><dt>Invariant</dt><dd>Dopo il caricamento FXML, i controlli necessari alle operazioni della vista sono disponibili. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le operazioni sulla GUI devono essere eseguite nel JavaFX Application Thread. </dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a169bdf3abe614d55a29e244186a896b9" name="a169bdf3abe614d55a29e244186a896b9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a169bdf3abe614d55a29e244186a896b9">&#9670;&#160;</a></span>aggiornaTabellaAule()</h2>
@@ -148,13 +152,20 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna la tabella delle aule applicando il criterio di ordinamento corrente e preservando la selezione. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Aggiorna la tabella delle aule applicando il criterio di ordinamento corrente. </p>
+<p>Crea una copia dell'elenco ricevuto, la ordina e aggiorna la tabella. Tenta di ripristinare la selezione precedente confrontando il codice senza distinguere maiuscole e minuscole. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">aule</td><td>elenco aggiornato delle aule </td></tr>
+    <tr><td class="paramname">aule</td><td>elenco aggiornato delle aule da visualizzare </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>aule != null; gli elementi e gli attributi utilizzati nel confronto non sono nulli. </dd>
+<dd>
+La tabella e i campi di input necessari sono stati iniettati. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La tabella contiene gli elementi di aule ordinati secondo il criterio corrente. </dd>
+<dd>
+Se il codice precedentemente selezionato è ancora presente, la relativa aula viene selezionata e i suoi dati visualizzati nei campi. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>L'ordine dell'elenco ricevuto come parametro non viene modificato. </dd></dl>
 
 </div>
 </div>
@@ -177,14 +188,16 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inizializza la tabella delle aule e i criteri di ordinamento. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Inizializza i componenti grafici della sezione Gestione aule. </p>
+<p>Configura le colonne della tabella, il listener di selezione, i criteri di ordinamento e il ridimensionamento delle colonne. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">url</td><td>percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice </td></tr>
-    <tr><td class="paramname">rb</td><td>risorse utilizzate per localizzare l'oggetto radice </td></tr>
+    <tr><td class="paramname">url</td><td>posizione della risorsa FXML, eventualmente null </td></tr>
+    <tr><td class="paramname">rb</td><td>risorse di localizzazione, eventualmente null </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>I controlli FXML necessari alla tabella sono stati iniettati. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La tabella è configurata e, se presente, la combo di ordinamento è impostata su Codice. </dd></dl>
 
 </div>
 </div>
@@ -206,10 +219,12 @@ Public Member Functions</h2></td></tr>
 <p>Collega questo sotto-controller al controller principale. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">mainController</td><td>istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a> </td></tr>
+    <tr><td class="paramname">mainController</td><td>istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a> da utilizzare; può essere null </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd>this.mainController == mainController </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Gli handler che richiedono il gestore non procedono se il controller principale è assente. </dd></dl>
 
 </div>
 </div>

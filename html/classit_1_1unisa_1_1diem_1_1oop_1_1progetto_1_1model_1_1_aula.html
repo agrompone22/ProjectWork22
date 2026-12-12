@@ -124,9 +124,11 @@ Inheritance diagram for it.unisa.diem.oop.progetto.model.Aula:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a21aeb311e9baaf8c038177b332074aa2" id="r_a21aeb311e9baaf8c038177b332074aa2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a21aeb311e9baaf8c038177b332074aa2">Aula</a> (String codice, String nome, String edificio, int piano, int capienza)</td></tr>
-<tr class="memdesc:a21aeb311e9baaf8c038177b332074aa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a>.  <br /></td></tr>
+<tr class="memdesc:a21aeb311e9baaf8c038177b332074aa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> validando tutti i campi obbligatori.  <br /></td></tr>
 <tr class="memitem:a2ead344c45ce06e5ac3a858e9f9dc471" id="r_a2ead344c45ce06e5ac3a858e9f9dc471"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a2ead344c45ce06e5ac3a858e9f9dc471">getCodice</a> ()</td></tr>
 <tr class="memdesc:a2ead344c45ce06e5ac3a858e9f9dc471"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice univoco dell'aula.  <br /></td></tr>
+<tr class="memitem:a0149b8c66e5a856ebe8fb54c46c96fe7" id="r_a0149b8c66e5a856ebe8fb54c46c96fe7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0149b8c66e5a856ebe8fb54c46c96fe7">setCodice</a> (String codice)</td></tr>
+<tr class="memdesc:a0149b8c66e5a856ebe8fb54c46c96fe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il codice identificativo univoco dell'aula.  <br /></td></tr>
 <tr class="memitem:aa2aa61941ae0b27a9311b33cd7c996d3" id="r_aa2aa61941ae0b27a9311b33cd7c996d3"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#aa2aa61941ae0b27a9311b33cd7c996d3">getNome</a> ()</td></tr>
 <tr class="memdesc:aa2aa61941ae0b27a9311b33cd7c996d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il nome descrittivo dell'aula.  <br /></td></tr>
 <tr class="memitem:a35986687b74769101dcabb36d7774084" id="r_a35986687b74769101dcabb36d7774084"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a35986687b74769101dcabb36d7774084">setNome</a> (String nome)</td></tr>
@@ -152,6 +154,7 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Modella un'aula fisica prenotabile, identificata univocamente dal proprio codice. </p>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>codice != null &amp;&amp; !codice.isBlank() </dd>
 <dd>
 nome != null &amp;&amp; !nome.isBlank() </dd>
@@ -194,22 +197,22 @@ capienza &gt; 0 </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a>. </p>
+<p>Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> validando tutti i campi obbligatori. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>codice, nome ed edificio non devono essere null o vuoti; capienza &gt; 0. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a2ead344c45ce06e5ac3a858e9f9dc471" title="Restituisce il codice univoco dell&#39;aula.">getCodice()</a>.equals(codice) &amp;&amp; <a class="el" href="#aa2aa61941ae0b27a9311b33cd7c996d3" title="Restituisce il nome descrittivo dell&#39;aula.">getNome()</a>.equals(nome) &amp;&amp; <a class="el" href="#a3e3364ec703ec5e18d12fa9ef776862a" title="Restituisce l&#39;edificio in cui si trova l&#39;aula.">getEdificio()</a>.equals(edificio) &amp;&amp; <a class="el" href="#ac73504e11b9b9969b5041d2e070dfe74" title="Restituisce il numero del piano dell&#39;aula.">getPiano()</a> == piano &amp;&amp; <a class="el" href="#a82f8f8d42fa302399a1338ccec41a4da" title="Restituisce la capienza massima dell&#39;aula.">getCapienza()</a> == capienza </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a2ead344c45ce06e5ac3a858e9f9dc471" title="Restituisce il codice univoco dell&#39;aula.">getCodice()</a>.equals(codice.trim()) &amp;&amp; <a class="el" href="#aa2aa61941ae0b27a9311b33cd7c996d3" title="Restituisce il nome descrittivo dell&#39;aula.">getNome()</a>.equals(nome.trim()) &amp;&amp; <a class="el" href="#a3e3364ec703ec5e18d12fa9ef776862a" title="Restituisce l&#39;edificio in cui si trova l&#39;aula.">getEdificio()</a>.equals(edificio.trim()) &amp;&amp; <a class="el" href="#ac73504e11b9b9969b5041d2e070dfe74" title="Restituisce il numero del piano dell&#39;aula.">getPiano()</a> == piano &amp;&amp; <a class="el" href="#a82f8f8d42fa302399a1338ccec41a4da" title="Restituisce la capienza massima dell&#39;aula.">getCapienza()</a> == capienza </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">codice</td><td>codice identificativo univoco dell'aula </td></tr>
     <tr><td class="paramname">nome</td><td>nome descrittivo dell'aula </td></tr>
     <tr><td class="paramname">edificio</td><td>edificio in cui si trova l'aula </td></tr>
     <tr><td class="paramname">piano</td><td>numero del piano (-1 seminterrato, 0 terra, 1 primo, ecc.) </td></tr>
-    <tr><td class="paramname">capienza</td><td>numero massimo di posti disponibili (strettamente positivo) </td></tr>
+    <tr><td class="paramname">capienza</td><td>numero massimo di posti disponibili (strettamente maggiore di 0) </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se uno dei campi testuali e' nullo/vuoto o se capienza &lt;= 0 </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se uno dei campi obbligatori non è valido </td></tr>
   </table>
   </dd>
 </dl>
@@ -239,7 +242,7 @@ capienza &gt; 0 </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se o e' un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> con lo stesso codice, false altrimenti </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se o è un'istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html" title="Modella un&#39;aula fisica prenotabile, identificata univocamente dal proprio codice.">Aula</a> con lo stesso codice, false altrimenti </dd></dl>
 
 </div>
 </div>
@@ -383,13 +386,46 @@ capienza &gt; 0 </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a82f8f8d42fa302399a1338ccec41a4da" title="Restituisce la capienza massima dell&#39;aula.">getCapienza()</a> == capienza </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">capienza</td><td>nuova capienza (strettamente positiva) </td></tr>
+    <tr><td class="paramname">capienza</td><td>nuova capienza (strettamente maggiore di 0) </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se capienza &lt;= 0 </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la capienza è minore o uguale a zero </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0149b8c66e5a856ebe8fb54c46c96fe7" name="a0149b8c66e5a856ebe8fb54c46c96fe7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0149b8c66e5a856ebe8fb54c46c96fe7">&#9670;&#160;</a></span>setCodice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.model.Aula.setCodice </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aggiorna il codice identificativo univoco dell'aula. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>codice != null e non composto da soli spazi. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a2ead344c45ce06e5ac3a858e9f9dc471" title="Restituisce il codice univoco dell&#39;aula.">getCodice()</a>.equals(codice.trim()) </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">codice</td><td>nuovo codice identificativo </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il codice è nullo o vuoto </td></tr>
   </table>
   </dd>
 </dl>
@@ -413,7 +449,7 @@ capienza &gt; 0 </dd></dl>
 
 <p>Aggiorna l'edificio dell'aula. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>edificio != null e non composto da soli spazi. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a3e3364ec703ec5e18d12fa9ef776862a" title="Restituisce l&#39;edificio in cui si trova l&#39;aula.">getEdificio()</a>.equals(edificio) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a3e3364ec703ec5e18d12fa9ef776862a" title="Restituisce l&#39;edificio in cui si trova l&#39;aula.">getEdificio()</a>.equals(edificio.trim()) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">edificio</td><td>nuovo edificio </td></tr>
@@ -422,7 +458,7 @@ capienza &gt; 0 </dd></dl>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se edificio e' nullo o vuoto </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'edificio è nullo o vuoto </td></tr>
   </table>
   </dd>
 </dl>
@@ -446,7 +482,7 @@ capienza &gt; 0 </dd></dl>
 
 <p>Aggiorna il nome dell'aula. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>nome != null e non composto da soli spazi. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#aa2aa61941ae0b27a9311b33cd7c996d3" title="Restituisce il nome descrittivo dell&#39;aula.">getNome()</a>.equals(nome) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#aa2aa61941ae0b27a9311b33cd7c996d3" title="Restituisce il nome descrittivo dell&#39;aula.">getNome()</a>.equals(nome.trim()) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nome</td><td>nuovo nome dell'aula </td></tr>
@@ -455,7 +491,7 @@ capienza &gt; 0 </dd></dl>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se nome e' nullo o vuoto </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il nome è nullo o vuoto </td></tr>
   </table>
   </dd>
 </dl>

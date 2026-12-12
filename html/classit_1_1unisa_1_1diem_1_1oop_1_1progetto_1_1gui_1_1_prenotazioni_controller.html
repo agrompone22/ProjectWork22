@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Gestisce inserimento singolo/periodico, ricerca aule libere, filtro ed eliminazione delle prenotazioni.  
+<p>Gestisce l'interfaccia grafica relativa alle prenotazioni (RF3.0-RF3.9).  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for it.unisa.diem.oop.progetto.gui.PrenotazioniController:</div>
@@ -124,16 +124,22 @@ Inheritance diagram for it.unisa.diem.oop.progetto.gui.PrenotazioniController:</
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a7db83dcc5b8678165a3ea2a45bd54bff" id="r_a7db83dcc5b8678165a3ea2a45bd54bff"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7db83dcc5b8678165a3ea2a45bd54bff">initialize</a> (URL url, ResourceBundle rb)</td></tr>
-<tr class="memdesc:a7db83dcc5b8678165a3ea2a45bd54bff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la vista prenotazioni configurando formato date, tabella, ricorrenza e ComboBox.  <br /></td></tr>
+<tr class="memdesc:a7db83dcc5b8678165a3ea2a45bd54bff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la vista relativa alle prenotazioni.  <br /></td></tr>
 <tr class="memitem:aa230a7a4f06f0fd5fe23b6cd10508f33" id="r_aa230a7a4f06f0fd5fe23b6cd10508f33"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa230a7a4f06f0fd5fe23b6cd10508f33">setMainController</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html">MainViewController</a> mainController)</td></tr>
 <tr class="memdesc:aa230a7a4f06f0fd5fe23b6cd10508f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collega questo sotto-controller al controller principale.  <br /></td></tr>
 <tr class="memitem:abbe245ec25b54e709137c717cb04b06c" id="r_abbe245ec25b54e709137c717cb04b06c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abbe245ec25b54e709137c717cb04b06c">aggiornaPrenotazioni</a> (List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> &gt; aule, List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> &gt; docenti, List&lt; <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; prenotazioni)</td></tr>
-<tr class="memdesc:abbe245ec25b54e709137c717cb04b06c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna tabella prenotazioni e selettori preservando le selezioni correnti nei ComboBox.  <br /></td></tr>
+<tr class="memdesc:abbe245ec25b54e709137c717cb04b06c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tabella delle prenotazioni e i selettori.  <br /></td></tr>
 <tr class="memitem:a67a9f6f18706d1d8fdcbfbb0c49aba10" id="r_a67a9f6f18706d1d8fdcbfbb0c49aba10"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67a9f6f18706d1d8fdcbfbb0c49aba10">applicaFiltroDocente</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
-<tr class="memdesc:a67a9f6f18706d1d8fdcbfbb0c49aba10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta ed esegue direttamente il filtro della tabella prenotazioni per uno specifico docente.  <br /></td></tr>
+<tr class="memdesc:a67a9f6f18706d1d8fdcbfbb0c49aba10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applica direttamente il filtro delle prenotazioni per docente.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Gestisce inserimento singolo/periodico, ricerca aule libere, filtro ed eliminazione delle prenotazioni. </p>
+<div class="textblock"><p>Gestisce l'interfaccia grafica relativa alle prenotazioni (RF3.0-RF3.9). </p>
+<p>Consente all'operatore di inserire prenotazioni singole o ricorrenti, ricercare le aule disponibili, visualizzare e filtrare le prenotazioni registrate ed eliminare singole occorrenze o serie future.</p>
+<p>Il controller delega la logica applicativa al servizio <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html" title="Gestore centrale della logica applicativa per le prenotazioni delle aule.">GestorePrenotazioni</a> attraverso il <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a>, mantenendo separata la gestione dell'interfaccia grafica dalla logica di dominio.</p>
+<dl class="section note"><dt>Note</dt><dd>I componenti grafici sono associati alla vista PrenotazioniView.fxml. </dd>
+<dd>
+Le operazioni applicative richiedono un gestore disponibile.</dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="abbe245ec25b54e709137c717cb04b06c" name="abbe245ec25b54e709137c717cb04b06c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abbe245ec25b54e709137c717cb04b06c">&#9670;&#160;</a></span>aggiornaPrenotazioni()</h2>
@@ -159,7 +165,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna tabella prenotazioni e selettori preservando le selezioni correnti nei ComboBox. </p>
+<p>Aggiorna la tabella delle prenotazioni e i selettori. </p>
+<p>Sostituisce i contenuti della tabella e dei ComboBox con gli elenchi aggiornati, tentando di preservare le selezioni precedentemente effettuate dall'operatore.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aule</td><td>elenco aggiornato delle aule </td></tr>
@@ -168,6 +175,19 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>aule != null </dd>
+<dd>
+docenti != null </dd>
+<dd>
+prenotazioni != null </dd>
+<dd>
+I componenti grafici devono essere inizializzati. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La tabella visualizza le prenotazioni ricevute. </dd>
+<dd>
+I ComboBox contengono gli elenchi aggiornati. </dd>
+<dd>
+Le selezioni precedenti sono mantenute se ancora presenti nei rispettivi elenchi, altrimenti vengono annullate. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Le liste ricevute non vengono modificate dal metodo. </dd></dl>
 
 </div>
 </div>
@@ -186,13 +206,21 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Imposta ed esegue direttamente il filtro della tabella prenotazioni per uno specifico docente. </p>
+<p>Applica direttamente il filtro delle prenotazioni per docente. </p>
+<p>Azzera il filtro relativo all'aula e imposta il docente ricevuto come criterio di ricerca.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">docente</td><td>docente su cui filtrare le prenotazioni </td></tr>
+    <tr><td class="paramname">docente</td><td>docente su cui filtrare, oppure null per tutti i docenti </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>I selettori devono essere stati inizializzati. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il filtro dell'aula viene azzerato. </dd>
+<dd>
+Il filtro del docente assume il valore ricevuto. </dd>
+<dd>
+Se il gestore e' disponibile, la tabella visualizza le prenotazioni corrispondenti al filtro. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il metodo non modifica le prenotazioni registrate. </dd></dl>
 
 </div>
 </div>
@@ -215,7 +243,8 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inizializza la vista prenotazioni configurando formato date, tabella, ricorrenza e ComboBox. </p>
+<p>Inizializza la vista relativa alle prenotazioni. </p>
+<p>Configura il formato delle date, le colonne della tabella, i controlli della ricorrenza e i selettori delle entita'.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">url</td><td>percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice </td></tr>
@@ -223,6 +252,9 @@ Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>I componenti FXML necessari devono essere stati inizializzati. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La vista e' configurata per la gestione delle prenotazioni. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il metodo viene invocato automaticamente dal FXMLLoader. </dd></dl>
 
 </div>
 </div>
@@ -244,10 +276,12 @@ Public Member Functions</h2></td></tr>
 <p>Collega questo sotto-controller al controller principale. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">mainController</td><td>istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a> </td></tr>
+    <tr><td class="paramname">mainController</td><td>istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1gui_1_1_main_view_controller.html" title="Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.">MainViewController</a> da associare </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Il riferimento al controller principale viene aggiornato. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il riferimento deve essere disponibile per eseguire le operazioni applicative. </dd></dl>
 
 </div>
 </div>

@@ -127,6 +127,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a4c6a1d090600e984c923ed1bfb726441"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a>.  <br /></td></tr>
 <tr class="memitem:a16a8fb7e2185083c25c359d19b322aae" id="r_a16a8fb7e2185083c25c359d19b322aae"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a16a8fb7e2185083c25c359d19b322aae">getEmail</a> ()</td></tr>
 <tr class="memdesc:a16a8fb7e2185083c25c359d19b322aae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'e-mail istituzionale univoca del docente.  <br /></td></tr>
+<tr class="memitem:a124a8adc378063a696188114ace70224" id="r_a124a8adc378063a696188114ace70224"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a124a8adc378063a696188114ace70224">setEmail</a> (String email)</td></tr>
+<tr class="memdesc:a124a8adc378063a696188114ace70224"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna l'e-mail istituzionale del docente previa validazione del dominio unisa.it.  <br /></td></tr>
 <tr class="memitem:a2798ac4505307e290142360105117494" id="r_a2798ac4505307e290142360105117494"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a2798ac4505307e290142360105117494">getNome</a> ()</td></tr>
 <tr class="memdesc:a2798ac4505307e290142360105117494"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il nome del docente.  <br /></td></tr>
 <tr class="memitem:a2856f15aa9ecc1387fb3d9ee1bcbbd7d" id="r_a2856f15aa9ecc1387fb3d9ee1bcbbd7d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2856f15aa9ecc1387fb3d9ee1bcbbd7d">setNome</a> (String nome)</td></tr>
@@ -144,11 +146,14 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale. </p>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 <dl class="section invariant"><dt>Invariant</dt><dd>email != null &amp;&amp; !email.isBlank() </dd>
 <dd>
 nome != null &amp;&amp; !nome.isBlank() </dd>
 <dd>
-cognome != null &amp;&amp; !cognome.isBlank() </dd></dl>
+cognome != null &amp;&amp; !cognome.isBlank() </dd>
+<dd>
+L'e-mail ha formato valido con dominio unisa.it. </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4c6a1d090600e984c923ed1bfb726441" name="a4c6a1d090600e984c923ed1bfb726441"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c6a1d090600e984c923ed1bfb726441">&#9670;&#160;</a></span>Docente()</h2>
@@ -175,8 +180,8 @@ cognome != null &amp;&amp; !cognome.isBlank() </dd></dl>
 </div><div class="memdoc">
 
 <p>Costruisce una nuova istanza di <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html" title="Modella un docente del dipartimento, identificato univocamente dalla propria e-mail istituzionale.">Docente</a>. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>email, nome e cognome non devono essere null o vuoti. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a16a8fb7e2185083c25c359d19b322aae" title="Restituisce l&#39;e-mail istituzionale univoca del docente.">getEmail()</a>.equals(email) &amp;&amp; <a class="el" href="#a2798ac4505307e290142360105117494" title="Restituisce il nome del docente.">getNome()</a>.equals(nome) &amp;&amp; <a class="el" href="#a8f181f233e24c7bfc679f7f169f87fe0" title="Restituisce il cognome del docente.">getCognome()</a>.equals(cognome) </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>email, nome e cognome non devono essere null o vuoti; l'e-mail deve avere formato istituzionale valido dopo trim(). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a16a8fb7e2185083c25c359d19b322aae" title="Restituisce l&#39;e-mail istituzionale univoca del docente.">getEmail()</a>.equals(email.trim()) &amp;&amp; <a class="el" href="#a2798ac4505307e290142360105117494" title="Restituisce il nome del docente.">getNome()</a>.equals(nome.trim()) &amp;&amp; <a class="el" href="#a8f181f233e24c7bfc679f7f169f87fe0" title="Restituisce il cognome del docente.">getCognome()</a>.equals(cognome.trim()) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">email</td><td>e-mail istituzionale univoca del docente </td></tr>
@@ -187,7 +192,7 @@ cognome != null &amp;&amp; !cognome.isBlank() </dd></dl>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se email, nome o cognome sono nulli o vuoti </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se email, nome o cognome sono nulli o vuoti oppure l'e-mail non è valida </td></tr>
   </table>
   </dd>
 </dl>
@@ -318,7 +323,7 @@ cognome != null &amp;&amp; !cognome.isBlank() </dd></dl>
 
 <p>Aggiorna il cognome del docente. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>cognome != null e non composto da soli spazi. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a8f181f233e24c7bfc679f7f169f87fe0" title="Restituisce il cognome del docente.">getCognome()</a>.equals(cognome) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a8f181f233e24c7bfc679f7f169f87fe0" title="Restituisce il cognome del docente.">getCognome()</a>.equals(cognome.trim()) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cognome</td><td>nuovo cognome del docente </td></tr>
@@ -328,6 +333,39 @@ cognome != null &amp;&amp; !cognome.isBlank() </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IllegalArgumentException</td><td>se cognome e' nullo o vuoto </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a124a8adc378063a696188114ace70224" name="a124a8adc378063a696188114ace70224"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a124a8adc378063a696188114ace70224">&#9670;&#160;</a></span>setEmail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.diem.oop.progetto.model.Docente.setEmail </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aggiorna l'e-mail istituzionale del docente previa validazione del dominio unisa.it. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>email non nulla e con formato istituzionale valido dopo trim(). </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a16a8fb7e2185083c25c359d19b322aae" title="Restituisce l&#39;e-mail istituzionale univoca del docente.">getEmail()</a>.equals(email.trim()) </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">email</td><td>nuovo indirizzo e-mail istituzionale </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'indirizzo è nullo, vuoto o non valido </td></tr>
   </table>
   </dd>
 </dl>
@@ -351,7 +389,7 @@ cognome != null &amp;&amp; !cognome.isBlank() </dd></dl>
 
 <p>Aggiorna il nome del docente. </p>
 <dl class="section pre"><dt>Precondition</dt><dd>nome != null e non composto da soli spazi. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a2798ac4505307e290142360105117494" title="Restituisce il nome del docente.">getNome()</a>.equals(nome) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a2798ac4505307e290142360105117494" title="Restituisce il nome del docente.">getNome()</a>.equals(nome.trim()) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nome</td><td>nuovo nome del docente </td></tr>

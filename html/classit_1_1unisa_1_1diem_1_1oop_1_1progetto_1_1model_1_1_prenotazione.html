@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 </div><!--header-->
 <div class="contents">
 
-<p>Modella una prenotazione (singola o parte di una serie ricorrente settimanale) di un'aula.  
+<p>Modella una prenotazione singola o appartenente a una serie ricorrente settimanale di un'aula universitaria.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for it.unisa.diem.oop.progetto.model.Prenotazione:</div>
@@ -124,31 +124,31 @@ Inheritance diagram for it.unisa.diem.oop.progetto.model.Prenotazione:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac8af925d7d467f4b05ea0d1e7568bf1a" id="r_ac8af925d7d467f4b05ea0d1e7568bf1a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac8af925d7d467f4b05ea0d1e7568bf1a">Prenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine)</td></tr>
-<tr class="memdesc:ac8af925d7d467f4b05ea0d1e7568bf1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova prenotazione singola (non ricorrente).  <br /></td></tr>
+<tr class="memdesc:ac8af925d7d467f4b05ea0d1e7568bf1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova prenotazione singola.  <br /></td></tr>
 <tr class="memitem:aa053cf38ce42dafb373973d254f984bd" id="r_aa053cf38ce42dafb373973d254f984bd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa053cf38ce42dafb373973d254f984bd">Prenotazione</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> aula, <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> docente, <a class="el" href="enumit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita, String denominazione, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDate dataFineRicorrenza)</td></tr>
 <tr class="memdesc:aa053cf38ce42dafb373973d254f984bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova prenotazione con eventuale ricorrenza settimanale.  <br /></td></tr>
 <tr class="memitem:a23639ab82dff39079e386496647a32d8" id="r_a23639ab82dff39079e386496647a32d8"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a23639ab82dff39079e386496647a32d8">isRicorrente</a> ()</td></tr>
 <tr class="memdesc:a23639ab82dff39079e386496647a32d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica se la prenotazione appartiene a una serie ricorrente.  <br /></td></tr>
 <tr class="memitem:a682eb5cd0328abad0acba47544d5b624" id="r_a682eb5cd0328abad0acba47544d5b624"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a682eb5cd0328abad0acba47544d5b624">siSovrapponeA</a> (LocalDate altraData, LocalTime altroInizio, LocalTime altraFine)</td></tr>
-<tr class="memdesc:a682eb5cd0328abad0acba47544d5b624"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la fascia oraria di questa prenotazione si sovrappone a un intervallo dato.  <br /></td></tr>
+<tr class="memdesc:a682eb5cd0328abad0acba47544d5b624"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se la fascia oraria della prenotazione si sovrappone a un intervallo temporale specificato.  <br /></td></tr>
 <tr class="memitem:abd3a2bfe82b920bab6260fbdeae17468" id="r_abd3a2bfe82b920bab6260fbdeae17468"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#abd3a2bfe82b920bab6260fbdeae17468">stessaSerieDi</a> (<a class="el" href="#ac8af925d7d467f4b05ea0d1e7568bf1a">Prenotazione</a> altra)</td></tr>
 <tr class="memdesc:abd3a2bfe82b920bab6260fbdeae17468"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se questa prenotazione appartiene alla stessa serie ricorrente di un'altra.  <br /></td></tr>
 <tr class="memitem:a54fc9f62673346af2e33c9135b624d69" id="r_a54fc9f62673346af2e33c9135b624d69"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a54fc9f62673346af2e33c9135b624d69">getAula</a> ()</td></tr>
 <tr class="memdesc:a54fc9f62673346af2e33c9135b624d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'aula prenotata.  <br /></td></tr>
 <tr class="memitem:a10042a8705adf556fe3f65d5a9833315" id="r_a10042a8705adf556fe3f65d5a9833315"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a10042a8705adf556fe3f65d5a9833315">setAula</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_aula.html">Aula</a> aula)</td></tr>
-<tr class="memdesc:a10042a8705adf556fe3f65d5a9833315"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna l'aula prenotata.  <br /></td></tr>
+<tr class="memdesc:a10042a8705adf556fe3f65d5a9833315"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna l'aula associata alla prenotazione.  <br /></td></tr>
 <tr class="memitem:a1bd17fa370af5b3fd8e0c946f6087a91" id="r_a1bd17fa370af5b3fd8e0c946f6087a91"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1bd17fa370af5b3fd8e0c946f6087a91">getDocente</a> ()</td></tr>
 <tr class="memdesc:a1bd17fa370af5b3fd8e0c946f6087a91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il docente responsabile della prenotazione.  <br /></td></tr>
 <tr class="memitem:a10cb120b10a3c553a66be5311c341649" id="r_a10cb120b10a3c553a66be5311c341649"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a10cb120b10a3c553a66be5311c341649">setDocente</a> (<a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_docente.html">Docente</a> docente)</td></tr>
 <tr class="memdesc:a10cb120b10a3c553a66be5311c341649"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna il docente responsabile della prenotazione.  <br /></td></tr>
 <tr class="memitem:af7d4b5a61945ca7d67b1d50875b165a4" id="r_af7d4b5a61945ca7d67b1d50875b165a4"><td class="memItemLeft"><a class="el" href="enumit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_tipo_attivita.html">TipoAttivita</a>&#160;</td><td class="memItemRight"><a class="el" href="#af7d4b5a61945ca7d67b1d50875b165a4">getTipoAttivita</a> ()</td></tr>
-<tr class="memdesc:af7d4b5a61945ca7d67b1d50875b165a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la tipologia di attivita.  <br /></td></tr>
+<tr class="memdesc:af7d4b5a61945ca7d67b1d50875b165a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la tipologia dell'attivita' prenotata.  <br /></td></tr>
 <tr class="memitem:a07455d9c59863480a8e058ad53a153ee" id="r_a07455d9c59863480a8e058ad53a153ee"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a07455d9c59863480a8e058ad53a153ee">setTipoAttivita</a> (<a class="el" href="enumit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1model_1_1_tipo_attivita.html">TipoAttivita</a> tipoAttivita)</td></tr>
-<tr class="memdesc:a07455d9c59863480a8e058ad53a153ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tipologia di attivita.  <br /></td></tr>
+<tr class="memdesc:a07455d9c59863480a8e058ad53a153ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la tipologia dell'attivita' prenotata.  <br /></td></tr>
 <tr class="memitem:ae923f2c6abff5b5b201d67687326884e" id="r_ae923f2c6abff5b5b201d67687326884e"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ae923f2c6abff5b5b201d67687326884e">getDenominazione</a> ()</td></tr>
-<tr class="memdesc:ae923f2c6abff5b5b201d67687326884e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la denominazione dell'attivita.  <br /></td></tr>
+<tr class="memdesc:ae923f2c6abff5b5b201d67687326884e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la denominazione dell'attivita'.  <br /></td></tr>
 <tr class="memitem:af5de9e7f236979914611bbd6f8c3fdcb" id="r_af5de9e7f236979914611bbd6f8c3fdcb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af5de9e7f236979914611bbd6f8c3fdcb">setDenominazione</a> (String denominazione)</td></tr>
-<tr class="memdesc:af5de9e7f236979914611bbd6f8c3fdcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la denominazione dell'attivita.  <br /></td></tr>
+<tr class="memdesc:af5de9e7f236979914611bbd6f8c3fdcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna la denominazione dell'attivita'.  <br /></td></tr>
 <tr class="memitem:a6d2077c8844bca0ee70aa947bb2dee20" id="r_a6d2077c8844bca0ee70aa947bb2dee20"><td class="memItemLeft">LocalDate&#160;</td><td class="memItemRight"><a class="el" href="#a6d2077c8844bca0ee70aa947bb2dee20">getData</a> ()</td></tr>
 <tr class="memdesc:a6d2077c8844bca0ee70aa947bb2dee20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data della prenotazione.  <br /></td></tr>
 <tr class="memitem:a26df21ed33f338e2bcc73c6c20498a34" id="r_a26df21ed33f338e2bcc73c6c20498a34"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a26df21ed33f338e2bcc73c6c20498a34">setData</a> (LocalDate data)</td></tr>
@@ -168,19 +168,31 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac28fc9a22807c42b0be2a492d75ebd5c" id="r_ac28fc9a22807c42b0be2a492d75ebd5c"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ac28fc9a22807c42b0be2a492d75ebd5c">equals</a> (Object o)</td></tr>
 <tr class="memdesc:ac28fc9a22807c42b0be2a492d75ebd5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta due prenotazioni in base ad aula, data e ora di inizio.  <br /></td></tr>
 <tr class="memitem:a77dfecd1475b926708c4adf2c7deeb52" id="r_a77dfecd1475b926708c4adf2c7deeb52"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a77dfecd1475b926708c4adf2c7deeb52">hashCode</a> ()</td></tr>
-<tr class="memdesc:a77dfecd1475b926708c4adf2c7deeb52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'hash code calcolato su aula, data e ora di inizio.  <br /></td></tr>
+<tr class="memdesc:a77dfecd1475b926708c4adf2c7deeb52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'hash code della prenotazione.  <br /></td></tr>
 <tr class="memitem:ad771d78f0a087649cd26a77145718b87" id="r_ad771d78f0a087649cd26a77145718b87"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ad771d78f0a087649cd26a77145718b87">toString</a> ()</td></tr>
 <tr class="memdesc:ad771d78f0a087649cd26a77145718b87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce una descrizione testuale sintetica della prenotazione.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a951548a53c5ff22e7d44cfb17751256f" id="r_a951548a53c5ff22e7d44cfb17751256f"><td class="memItemLeft">static final DateTimeFormatter&#160;</td><td class="memItemRight"><a class="el" href="#a951548a53c5ff22e7d44cfb17751256f">FORMATO_DATA_IT</a> = DateTimeFormatter.ofPattern(&quot;dd/MM/yyyy&quot;)</td></tr>
+<tr class="memdesc:a951548a53c5ff22e7d44cfb17751256f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formato italiano giorno/mese/anno per la visualizzazione delle date.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Modella una prenotazione (singola o parte di una serie ricorrente settimanale) di un'aula. </p>
+<div class="textblock"><p>Modella una prenotazione singola o appartenente a una serie ricorrente settimanale di un'aula universitaria. </p>
+<p>Una prenotazione associa un'aula e un docente responsabile a una determinata attivita', data e fascia oraria.</p>
+<p>La presenza di una data di fine ricorrenza identifica una prenotazione appartenente a una serie ricorrente.</p>
+<p>La classe garantisce la validita' dei propri attributi e dei vincoli temporali. La verifica dei conflitti con altre prenotazioni e' delegata al servizio applicativo <a class="el" href="classit_1_1unisa_1_1diem_1_1oop_1_1progetto_1_1service_1_1_gestore_prenotazioni.html" title="Gestore centrale della logica applicativa per le prenotazioni delle aule.">GestorePrenotazioni</a>.</p>
 <dl class="section invariant"><dt>Invariant</dt><dd>aula != null &amp;&amp; docente != null &amp;&amp; tipoAttivita != null </dd>
 <dd>
-denominazione != null &amp;&amp; !denominazione.isBlank() </dd>
+denominazione != null &amp;&amp; !denominazione.trim().isEmpty() </dd>
 <dd>
-data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null &amp;&amp; oraInizio.isBefore(oraFine) </dd>
+data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null </dd>
 <dd>
-dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
+oraFine.isAfter(oraInizio) </dd>
+<dd>
+dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data)</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Implementa Serializable per consentire la persistenza su file.</dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Gruppo 22 </dd></dl>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac8af925d7d467f4b05ea0d1e7568bf1a" name="ac8af925d7d467f4b05ea0d1e7568bf1a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac8af925d7d467f4b05ea0d1e7568bf1a">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[1/2]</span></h2>
@@ -226,24 +238,37 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Costruisce una nuova prenotazione singola (non ricorrente). </p>
-<dl class="section pre"><dt>Precondition</dt><dd>aula, docente, tipoAttivita, data, oraInizio e oraFine non null; denominazione non nulla/vuota; oraFine successiva a oraInizio. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd>!isRicorrente() &amp;&amp; <a class="el" href="#a23fca25f1c7e6399f30485a20008d8d9" title="Restituisce la data di fine ricorrenza.">getDataFineRicorrenza()</a> == null </dd></dl>
+<p>Costruisce una nuova prenotazione singola. </p>
+<p>Delega l'inizializzazione al costruttore completo, impostando a null la data di fine ricorrenza.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>aula prenotata </td></tr>
     <tr><td class="paramname">docente</td><td>docente responsabile </td></tr>
-    <tr><td class="paramname">tipoAttivita</td><td>tipologia dell'attivita </td></tr>
-    <tr><td class="paramname">denominazione</td><td>nome o descrizione dell'attivita </td></tr>
+    <tr><td class="paramname">tipoAttivita</td><td>tipologia dell'attivita' </td></tr>
+    <tr><td class="paramname">denominazione</td><td>nome o descrizione dell'attivita' </td></tr>
     <tr><td class="paramname">data</td><td>data della prenotazione </td></tr>
     <tr><td class="paramname">oraInizio</td><td>ora di inizio </td></tr>
     <tr><td class="paramname">oraFine</td><td>ora di fine </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>aula != null &amp;&amp; docente != null &amp;&amp; tipoAttivita != null </dd>
+<dd>
+denominazione != null &amp;&amp; !denominazione.trim().isEmpty() </dd>
+<dd>
+data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null </dd>
+<dd>
+oraFine.isAfter(oraInizio) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La prenotazione e' inizializzata con i dati forniti. </dd>
+<dd>
+<a class="el" href="#ae923f2c6abff5b5b201d67687326884e" title="Restituisce la denominazione dell&#39;attivita&#39;.">getDenominazione()</a>.equals(denominazione.trim()) </dd>
+<dd>
+<a class="el" href="#a23fca25f1c7e6399f30485a20008d8d9" title="Restituisce la data di fine ricorrenza.">getDataFineRicorrenza()</a> == null </dd>
+<dd>
+<a class="el" href="#a23639ab82dff39079e386496647a32d8" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> == false </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se un parametro obbligatorio e' nullo/vuoto o se oraFine non e' successiva a oraInizio </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se uno dei parametri obbligatori non e' valido o l'intervallo temporale non e' valido </td></tr>
   </table>
   </dd>
 </dl>
@@ -300,27 +325,41 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Costruisce una nuova prenotazione con eventuale ricorrenza settimanale. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>aula, docente, tipoAttivita, data, oraInizio e oraFine non null; denominazione non nulla/vuota; oraFine successiva a oraInizio; se dataFineRicorrenza != null, non deve precedere data. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a23639ab82dff39079e386496647a32d8" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> == (dataFineRicorrenza != null) </dd></dl>
+<p>Verifica la validita' dei parametri obbligatori, dell'intervallo orario e della data di fine ricorrenza. Elimina inoltre gli spazi iniziali e finali dalla denominazione.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>aula prenotata </td></tr>
     <tr><td class="paramname">docente</td><td>docente responsabile </td></tr>
-    <tr><td class="paramname">tipoAttivita</td><td>tipologia dell'attivita </td></tr>
-    <tr><td class="paramname">denominazione</td><td>nome o descrizione dell'attivita </td></tr>
-    <tr><td class="paramname">data</td><td>data della prima occorrenza </td></tr>
+    <tr><td class="paramname">tipoAttivita</td><td>tipologia dell'attivita' </td></tr>
+    <tr><td class="paramname">denominazione</td><td>nome o descrizione dell'attivita' </td></tr>
+    <tr><td class="paramname">data</td><td>data della prenotazione o della prima occorrenza </td></tr>
     <tr><td class="paramname">oraInizio</td><td>ora di inizio </td></tr>
     <tr><td class="paramname">oraFine</td><td>ora di fine </td></tr>
-    <tr><td class="paramname">dataFineRicorrenza</td><td>data di termine della ricorrenza (null se singola) </td></tr>
+    <tr><td class="paramname">dataFineRicorrenza</td><td>data di termine della ricorrenza, oppure null per una prenotazione singola </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>aula != null &amp;&amp; docente != null &amp;&amp; tipoAttivita != null </dd>
+<dd>
+denominazione != null &amp;&amp; !denominazione.trim().isEmpty() </dd>
+<dd>
+data != null &amp;&amp; oraInizio != null &amp;&amp; oraFine != null </dd>
+<dd>
+oraFine.isAfter(oraInizio) </dd>
+<dd>
+dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>La prenotazione e' inizializzata con tutti i vincoli soddisfatti. </dd>
+<dd>
+<a class="el" href="#ae923f2c6abff5b5b201d67687326884e" title="Restituisce la denominazione dell&#39;attivita&#39;.">getDenominazione()</a>.equals(denominazione.trim()) </dd>
+<dd>
+<a class="el" href="#a23639ab82dff39079e386496647a32d8" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> == (dataFineRicorrenza != null) </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se i vincoli sui parametri o sull'intervallo temporale sono violati </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se uno dei parametri obbligatori non e' valido o i vincoli temporali non sono rispettati </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>Il costruttore non verifica la presenza di conflitti con altre prenotazioni registrate nel sistema. </dd></dl>
 
 </div>
 </div>
@@ -341,13 +380,19 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Confronta due prenotazioni in base ad aula, data e ora di inizio. </p>
+<p>Due prenotazioni della stessa classe sono considerate equivalenti quando coincidono l'aula, la data e l'ora di inizio.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">o</td><td>oggetto da confrontare </td></tr>
+    <tr><td class="paramname">o</td><td>oggetto da confrontare, eventualmente nullo </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true se rappresentano lo stesso slot prenotato nella stessa aula, false altrimenti </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato degli oggetti rimane invariato. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Gli altri attributi non partecipano al confronto. </dd>
+<dd>
+Il criterio di uguaglianza e' coerente con <a class="el" href="#a77dfecd1475b926708c4adf2c7deeb52" title="Restituisce l&#39;hash code della prenotazione.">hashCode()</a>. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a77dfecd1475b926708c4adf2c7deeb52" title="Restituisce l&#39;hash code della prenotazione.">hashCode()</a> </dd></dl>
 
 </div>
 </div>
@@ -367,7 +412,8 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce l'aula prenotata. </p>
-<dl class="section return"><dt>Returns</dt><dd>aula della prenotazione </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>riferimento all'aula associata alla prenotazione </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -388,6 +434,7 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 
 <p>Restituisce la data della prenotazione. </p>
 <dl class="section return"><dt>Returns</dt><dd>data della prenotazione </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -407,7 +454,8 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce la data di fine ricorrenza. </p>
-<dl class="section return"><dt>Returns</dt><dd>data di termine della ricorrenza, oppure null se singola </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>data di termine della ricorrenza, oppure null se la prenotazione e' singola </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -426,8 +474,9 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce la denominazione dell'attivita. </p>
-<dl class="section return"><dt>Returns</dt><dd>denominazione dell'attivita </dd></dl>
+<p>Restituisce la denominazione dell'attivita'. </p>
+<dl class="section return"><dt>Returns</dt><dd>denominazione dell'attivita' </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -447,7 +496,8 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce il docente responsabile della prenotazione. </p>
-<dl class="section return"><dt>Returns</dt><dd>docente responsabile </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>riferimento al docente responsabile </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -468,6 +518,7 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 
 <p>Restituisce l'ora di fine della prenotazione. </p>
 <dl class="section return"><dt>Returns</dt><dd>ora di fine </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -488,6 +539,7 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 
 <p>Restituisce l'ora di inizio della prenotazione. </p>
 <dl class="section return"><dt>Returns</dt><dd>ora di inizio </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -506,8 +558,9 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce la tipologia di attivita. </p>
-<dl class="section return"><dt>Returns</dt><dd>tipo di attivita </dd></dl>
+<p>Restituisce la tipologia dell'attivita' prenotata. </p>
+<dl class="section return"><dt>Returns</dt><dd>tipo di attivita' </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -526,8 +579,12 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce l'hash code calcolato su aula, data e ora di inizio. </p>
-<dl class="section return"><dt>Returns</dt><dd>valore hash coerente con equals </dd></dl>
+<p>Restituisce l'hash code della prenotazione. </p>
+<p>Il valore viene calcolato utilizzando gli stessi attributi considerati dal metodo equals: aula, data e ora di inizio.</p>
+<dl class="section return"><dt>Returns</dt><dd>valore hash coerente con <a class="el" href="#ac28fc9a22807c42b0be2a492d75ebd5c" title="Confronta due prenotazioni in base ad aula, data e ora di inizio.">equals()</a> </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il valore puo' variare in seguito alla modifica degli attributi utilizzati nel calcolo. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ac28fc9a22807c42b0be2a492d75ebd5c" title="Confronta due prenotazioni in base ad aula, data e ora di inizio.">equals(Object)</a> </dd></dl>
 
 </div>
 </div>
@@ -547,7 +604,8 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Indica se la prenotazione appartiene a una serie ricorrente. </p>
-<dl class="section return"><dt>Returns</dt><dd>true se dataFineRicorrenza != null, false se singola </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se la data di fine ricorrenza non e' nulla, false se la prenotazione e' singola </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
 
 </div>
 </div>
@@ -566,21 +624,22 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna l'aula prenotata. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>aula != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a54fc9f62673346af2e33c9135b624d69" title="Restituisce l&#39;aula prenotata.">getAula()</a>.equals(aula) </dd></dl>
+<p>Aggiorna l'aula associata alla prenotazione. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>nuova aula </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>aula != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a54fc9f62673346af2e33c9135b624d69" title="Restituisce l&#39;aula prenotata.">getAula()</a> == aula </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se aula e' null </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'aula e' nulla </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>La disponibilita' dell'aula non viene verificata dal setter. </dd></dl>
 
 </div>
 </div>
@@ -600,20 +659,26 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Aggiorna la data della prenotazione. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>data != null e, se dataFineRicorrenza != null, data non successiva a dataFineRicorrenza. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a6d2077c8844bca0ee70aa947bb2dee20" title="Restituisce la data della prenotazione.">getData()</a>.equals(data) </dd></dl>
+<p>Verifica che la nuova data non sia successiva all'eventuale data di fine ricorrenza.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">data</td><td>nuova data </td></tr>
+    <tr><td class="paramname">data</td><td>nuova data della prenotazione </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>data != null </dd>
+<dd>
+<a class="el" href="#a23fca25f1c7e6399f30485a20008d8d9" title="Restituisce la data di fine ricorrenza.">getDataFineRicorrenza()</a> == null || !getDataFineRicorrenza().isBefore(data) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a6d2077c8844bca0ee70aa947bb2dee20" title="Restituisce la data della prenotazione.">getData()</a>.equals(data) </dd>
+<dd>
+I vincoli relativi alla ricorrenza rimangono soddisfatti. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se data e' null o successiva a dataFineRicorrenza </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la data e' nulla o successiva alla data di fine ricorrenza </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>Il setter non verifica se la nuova data appartenga al passato ne' se produca conflitti con altre prenotazioni. </dd></dl>
 
 </div>
 </div>
@@ -633,20 +698,24 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Aggiorna la data di fine ricorrenza. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>se dataFineRicorrenza != null, non deve precedere data. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a23639ab82dff39079e386496647a32d8" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> == (dataFineRicorrenza != null) </dd></dl>
+<p>Una data non nulla identifica la prenotazione come ricorrente. Impostando il valore a null, la prenotazione viene considerata singola.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dataFineRicorrenza</td><td>nuova data di fine ricorrenza </td></tr>
+    <tr><td class="paramname">dataFineRicorrenza</td><td>nuova data di fine ricorrenza, oppure null per una prenotazione singola </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(getData()) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Objects.equals(getDataFineRicorrenza(), dataFineRicorrenza) </dd>
+<dd>
+<a class="el" href="#a23639ab82dff39079e386496647a32d8" title="Indica se la prenotazione appartiene a una serie ricorrente.">isRicorrente()</a> == (dataFineRicorrenza != null) </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se dataFineRicorrenza precede data </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la data di fine ricorrenza precede la data della prenotazione </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>Il metodo modifica soltanto lo stato dell'oggetto corrente. Non genera e non elimina automaticamente altre occorrenze. </dd></dl>
 
 </div>
 </div>
@@ -665,18 +734,21 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna la denominazione dell'attivita. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>denominazione != null e non composta da soli spazi. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#ae923f2c6abff5b5b201d67687326884e" title="Restituisce la denominazione dell&#39;attivita.">getDenominazione()</a>.equals(denominazione) </dd></dl>
+<p>Aggiorna la denominazione dell'attivita'. </p>
+<p>Rimuove gli eventuali spazi iniziali e finali prima di assegnare il nuovo valore.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">denominazione</td><td>nuova denominazione </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>denominazione != null </dd>
+<dd>
+!denominazione.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#ae923f2c6abff5b5b201d67687326884e" title="Restituisce la denominazione dell&#39;attivita&#39;.">getDenominazione()</a>.equals(denominazione.trim()) </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se denominazione e' nulla o vuota </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se la denominazione e' nulla o vuota dopo la rimozione degli spazi esterni </td></tr>
   </table>
   </dd>
 </dl>
@@ -699,20 +771,21 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Aggiorna il docente responsabile della prenotazione. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>docente != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a1bd17fa370af5b3fd8e0c946f6087a91" title="Restituisce il docente responsabile della prenotazione.">getDocente()</a>.equals(docente) </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente</td><td>nuovo docente </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>docente != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a1bd17fa370af5b3fd8e0c946f6087a91" title="Restituisce il docente responsabile della prenotazione.">getDocente()</a> == docente </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se docente e' null </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il docente e' nullo </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>La disponibilita' del docente non viene verificata dal setter. </dd></dl>
 
 </div>
 </div>
@@ -732,17 +805,22 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Aggiorna l'ora di fine della prenotazione. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>oraFine != null e successiva a oraInizio. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a135e86f74427ed38f2ef76fb6247f7b2" title="Restituisce l&#39;ora di fine della prenotazione.">getOraFine()</a>.equals(oraFine) </dd></dl>
+<p>La nuova ora di fine deve essere strettamente successiva all'ora di inizio gia' impostata.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">oraFine</td><td>nuova ora di fine </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>oraFine != null </dd>
+<dd>
+oraFine.isAfter(getOraInizio()) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a135e86f74427ed38f2ef76fb6247f7b2" title="Restituisce l&#39;ora di fine della prenotazione.">getOraFine()</a>.equals(oraFine) </dd>
+<dd>
+<a class="el" href="#a135e86f74427ed38f2ef76fb6247f7b2" title="Restituisce l&#39;ora di fine della prenotazione.">getOraFine()</a>.isAfter(getOraInizio()) </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se oraFine e' null o non e' successiva a oraInizio </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'ora e' nulla o non segue strettamente l'ora di inizio </td></tr>
   </table>
   </dd>
 </dl>
@@ -765,17 +843,22 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Aggiorna l'ora di inizio della prenotazione. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>oraInizio != null e precedente a oraFine. </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a6340d572c4689a10f0ddca758d93573f" title="Restituisce l&#39;ora di inizio della prenotazione.">getOraInizio()</a>.equals(oraInizio) </dd></dl>
+<p>La nuova ora di inizio deve precedere strettamente l'ora di fine gia' impostata.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">oraInizio</td><td>nuova ora di inizio </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>oraInizio != null </dd>
+<dd>
+<a class="el" href="#a135e86f74427ed38f2ef76fb6247f7b2" title="Restituisce l&#39;ora di fine della prenotazione.">getOraFine()</a>.isAfter(oraInizio) </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#a6340d572c4689a10f0ddca758d93573f" title="Restituisce l&#39;ora di inizio della prenotazione.">getOraInizio()</a>.equals(oraInizio) </dd>
+<dd>
+<a class="el" href="#a135e86f74427ed38f2ef76fb6247f7b2" title="Restituisce l&#39;ora di fine della prenotazione.">getOraFine()</a>.isAfter(getOraInizio()) </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se oraInizio e' null o non precede oraFine </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se l'ora e' nulla o non precede strettamente l'ora di fine </td></tr>
   </table>
   </dd>
 </dl>
@@ -797,18 +880,18 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Aggiorna la tipologia di attivita. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>tipoAttivita != null </dd></dl>
-<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#af7d4b5a61945ca7d67b1d50875b165a4" title="Restituisce la tipologia di attivita.">getTipoAttivita()</a> == tipoAttivita </dd></dl>
+<p>Aggiorna la tipologia dell'attivita' prenotata. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">tipoAttivita</td><td>nuovo tipo di attivita </td></tr>
+    <tr><td class="paramname">tipoAttivita</td><td>nuovo tipo di attivita' </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondition</dt><dd>tipoAttivita != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#af7d4b5a61945ca7d67b1d50875b165a4" title="Restituisce la tipologia dell&#39;attivita&#39; prenotata.">getTipoAttivita()</a> == tipoAttivita </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>se tipoAttivita e' null </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>se il tipo di attivita' e' nullo </td></tr>
   </table>
   </dd>
 </dl>
@@ -839,9 +922,9 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Verifica se la fascia oraria di questa prenotazione si sovrappone a un intervallo dato. </p>
-<p>Due fasce orarie adiacenti (es. 10:00-11:00 e 11:00-12:00) non sono considerate sovrapposte.</p>
-<dl class="section pre"><dt>Precondition</dt><dd>altraData != null, altroInizio != null, altraFine != null </dd></dl>
+<p>Verifica se la fascia oraria della prenotazione si sovrappone a un intervallo temporale specificato. </p>
+<p>La sovrapposizione puo' verificarsi soltanto se le due fasce appartengono alla stessa data.</p>
+<p>Due fasce adiacenti, ad esempio 08:30-10:30 e 10:30-12:30, sono compatibili e non producono conflitto.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">altraData</td><td>data da confrontare </td></tr>
@@ -850,7 +933,18 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se la data coincide e gli intervalli orari si intersecano, false altrimenti </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>altraData != null &amp;&amp; altroInizio != null &amp;&amp; altraFine != null </dd>
+<dd>
+altraFine.isAfter(altroInizio) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se vi e' sovrapposizione temporale, false altrimenti </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>se i parametri temporali sono nulli o l'intervallo non e' valido </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Il metodo verifica esclusivamente la sovrapposizione temporale, indipendentemente dall'aula e dal docente. </dd></dl>
 
 </div>
 </div>
@@ -870,13 +964,16 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Verifica se questa prenotazione appartiene alla stessa serie ricorrente di un'altra. </p>
+<p>Due prenotazioni sono considerate appartenenti alla stessa serie se entrambe sono ricorrenti e coincidono per aula, docente, tipologia, denominazione, fascia oraria, data di fine ricorrenza e giorno della settimana.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">altra</td><td>prenotazione da confrontare </td></tr>
+    <tr><td class="paramname">altra</td><td>prenotazione da confrontare, eventualmente nulla </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se entrambe sono ricorrenti e condividono aula, docente, attivita, fascia oraria, giorno della settimana e data di fine ricorrenza; false altrimenti </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se le prenotazioni soddisfano i criteri di appartenenza alla stessa serie, false altrimenti </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato delle prenotazioni rimane invariato. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Se il parametro e' nullo o almeno una delle prenotazioni non e' ricorrente, viene restituito false. </dd></dl>
 
 </div>
 </div>
@@ -896,7 +993,34 @@ dataFineRicorrenza == null || !dataFineRicorrenza.isBefore(data) </dd></dl>
 </div><div class="memdoc">
 
 <p>Restituisce una descrizione testuale sintetica della prenotazione. </p>
-<dl class="section return"><dt>Returns</dt><dd>stringa contenente data, fascia oraria, aula, attivita e docente </dd></dl>
+<p>La rappresentazione comprende la data in formato italiano, la fascia oraria, il codice dell'aula, la denominazione, il tipo di attivita' e il cognome del docente responsabile.</p>
+<dl class="section return"><dt>Returns</dt><dd>stringa rappresentativa della prenotazione </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Lo stato dell'oggetto rimane invariato. </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a951548a53c5ff22e7d44cfb17751256f" name="a951548a53c5ff22e7d44cfb17751256f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a951548a53c5ff22e7d44cfb17751256f">&#9670;&#160;</a></span>FORMATO_DATA_IT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final DateTimeFormatter it.unisa.diem.oop.progetto.model.Prenotazione.FORMATO_DATA_IT = DateTimeFormatter.ofPattern(&quot;dd/MM/yyyy&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Formato italiano giorno/mese/anno per la visualizzazione delle date. </p>
 
 </div>
 </div>

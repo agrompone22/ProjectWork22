@@ -114,8 +114,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_archivio_file
 
 <p>Implementazione della persistenza su file binario locale tramite serializzazione Java.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>import java.io.File;</code><br />
+<div class="textblock"><code>import java.io.BufferedInputStream;</code><br />
+<code>import java.io.BufferedOutputStream;</code><br />
+<code>import java.io.File;</code><br />
+<code>import java.io.FileInputStream;</code><br />
+<code>import java.io.FileOutputStream;</code><br />
 <code>import java.io.IOException;</code><br />
+<code>import java.io.ObjectInputStream;</code><br />
+<code>import java.io.ObjectOutputStream;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
