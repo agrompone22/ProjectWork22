@@ -99,9 +99,6 @@
         </FlowPane>
 
         <TableView fx:id="tabellaPrenotazioni" VBox.vgrow="ALWAYS">
-            <columnResizePolicy>
-                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
-            </columnResizePolicy>
             <columns>
                 <TableColumn fx:id="colDataPren" text="Data" minWidth="95.0" prefWidth="110.0"/>
                 <TableColumn fx:id="colOraPren" text="Orario" minWidth="105.0" prefWidth="120.0"/>

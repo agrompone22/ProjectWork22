@@ -14,7 +14,7 @@
 
     <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
         <image>
-            <Image url="@UNISALOGO.png" />
+            <Image url="@UNISALOGO.png" requestedWidth="120.0" requestedHeight="120.0" smooth="true" />
         </image>
     </ImageView>
 

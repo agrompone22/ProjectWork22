@@ -1,4 +1,3 @@
-
 /**
  * @file PrenotazioniController.java
  * @brief Controller JavaFX per la sezione Gestione prenotazioni.
@@ -269,11 +268,12 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Configura le colonne e la selezione della tabella prenotazioni.
+     * @brief Configura le colonne, il ridimensionamento e la selezione della tabella prenotazioni.
      *
-     * @details Associa le proprieta' delle prenotazioni alle colonne
-     * della tabella, configura le celle personalizzate e registra
-     * un listener per aggiornare il riepilogo della selezione.
+     * @details Imposta il ridimensionamento vincolato delle colonne,
+     * associa le proprieta' delle prenotazioni alle colonne della tabella,
+     * configura le celle personalizzate e registra un listener per
+     * aggiornare il riepilogo della selezione.
      *
      * @pre La tabella e le relative colonne devono essere inizializzate.
      * @post Le colonne visualizzano i dati delle prenotazioni.
@@ -283,6 +283,8 @@ public class PrenotazioniController implements Initializable {
      * di cancellazione non precedente alla data odierna.
      */
     private void configuraTabellaPrenotazioni() {
+        tabellaPrenotazioni.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         Label placeholder = new Label("Nessuna prenotazione presente nell'archivio.");
         placeholder.getStyleClass().add("placeholder-label");
         tabellaPrenotazioni.setPlaceholder(placeholder);

@@ -77,9 +77,6 @@
         </FlowPane>
 
         <TableView fx:id="tabellaDocenti" VBox.vgrow="ALWAYS">
-            <columnResizePolicy>
-                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
-            </columnResizePolicy>
             <columns>
                 <TableColumn fx:id="colCognomeDocente" text="Cognome" minWidth="115.0" prefWidth="170.0"/>
                 <TableColumn fx:id="colNomeDocente" text="Nome" minWidth="115.0" prefWidth="170.0"/>

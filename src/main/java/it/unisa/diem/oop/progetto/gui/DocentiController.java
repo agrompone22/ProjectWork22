@@ -146,12 +146,14 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Configura le colonne e la gestione della selezione della tabella dei docenti.
-     * @details Imposta il messaggio per la tabella vuota e le factory delle celle. La colonna delle prenotazioni usa un pulsante che apre il dettaglio del docente della riga corrente.
+     * @brief Configura le colonne, il ridimensionamento e la gestione della selezione della tabella dei docenti.
+     * @details Imposta il ridimensionamento vincolato delle colonne, il messaggio per la tabella vuota e le factory delle celle. La colonna delle prenotazioni usa un pulsante che apre il dettaglio del docente della riga corrente.
      * @pre La tabella e le quattro colonne sono state iniettate tramite FXML.
      * @post Le colonne mostrano cognome, nome, e-mail e conteggio; un cambiamento di selezione richiama popolaCampiDocente().
      */
     private void configuraTabellaDocenti() {
+        tabellaDocenti.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+
         Label placeholder = new Label("Nessun docente registrato nell'archivio.");
         placeholder.getStyleClass().add("placeholder-label");
         tabellaDocenti.setPlaceholder(placeholder);
