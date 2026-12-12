@@ -12,6 +12,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 /**
  * @class ArchivioFile
@@ -47,26 +50,60 @@ public class ArchivioFile implements InterfacciaArchivio {
         return percorsoFile;
     }
 
-    /**
-     * @brief Serializza l'oggetto DatiArchivio sul file configurato.
-     *
-     * @param dati contenitore dei dati da salvare
-     * @pre dati != null
-     * @post Il file in percorsoFile contiene la serializzazione binaria di dati.
-     * @throws IOException in caso di errore di I/O su file
-     * @throws IllegalArgumentException se dati è nullo
-     */
-    @Override
-    public void salva(DatiArchivio dati) throws IOException {
-        if (dati == null) {
-            throw new IllegalArgumentException("I dati dell'archivio non possono essere nulli.");
-        }
-        try (FileOutputStream fos = new FileOutputStream(percorsoFile);
-             BufferedOutputStream bos = new BufferedOutputStream(fos);
-             ObjectOutputStream oos = new ObjectOutputStream(bos)) {
+
+/**
+ * @brief Salva i dati dell'archivio mediante scrittura atomica.
+ *
+ * @param dati contenitore dei dati da salvare
+ * @pre dati != null
+ * @post In caso di successo, il file contiene i nuovi dati.
+ * @post In caso di errore durante la scrittura, l'archivio
+ * precedente rimane invariato.
+ * @throws IOException in caso di errore di I/O
+ * @throws IllegalArgumentException se dati è nullo
+ */
+@Override
+public void salva(DatiArchivio dati) throws IOException {
+    if (dati == null) {
+        throw new IllegalArgumentException(
+                "I dati dell'archivio non possono essere nulli.");
+    }
+
+    Path destinazione = new File(percorsoFile)
+            .toPath().toAbsolutePath();
+
+    if (destinazione.getParent() == null) {
+        throw new IOException("Percorso di archivio non valido.");
+    }
+
+    Path temporaneo = Files.createTempFile(
+            destinazione.getParent(), "archivio-", ".tmp");
+
+    try {
+        try (FileOutputStream fos =
+                     new FileOutputStream(temporaneo.toFile());
+             BufferedOutputStream bos =
+                     new BufferedOutputStream(fos);
+             ObjectOutputStream oos =
+                     new ObjectOutputStream(bos)) {
+
             oos.writeObject(dati);
         }
+
+        Files.move(temporaneo, destinazione,
+                StandardCopyOption.ATOMIC_MOVE,
+                StandardCopyOption.REPLACE_EXISTING);
+
+    } catch (IOException | RuntimeException | Error e) {
+        try {
+            Files.deleteIfExists(temporaneo);
+        } catch (IOException errorePulizia) {
+            e.addSuppressed(errorePulizia);
+        }
+        throw e;
     }
+}
+
 
     /**
      * @brief Deserializza l'oggetto DatiArchivio dal file configurato.
