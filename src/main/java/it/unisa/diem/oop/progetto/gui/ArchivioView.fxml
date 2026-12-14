@@ -1,43 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox spacing="14.0" alignment="CENTER_LEFT" styleClass="header-bar"
+<HBox spacing="9.0" alignment="CENTER_LEFT" styleClass="header-bar"
       xmlns="http://javafx.com/javafx/8"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="it.unisa.diem.oop.progetto.gui.ArchivioController">
 
-    <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
-        <image>
-            <Image url="@UNISALOGO.png" requestedWidth="120.0" requestedHeight="120.0" smooth="true" />
-        </image>
-    </ImageView>
-
-    <VBox spacing="1.0" alignment="CENTER_LEFT">
-        <Label text="Gestione Prenotazioni Aule" styleClass="header-title"/>
-        <HBox spacing="8.0" alignment="CENTER_LEFT">
-            <Label text="Università di Salerno • DIEM" styleClass="header-subtitle"/>
-            <Label fx:id="lblOrologioLive" text="--/--/---- --:--" styleClass="live-clock"/>
-        </HBox>
-    </VBox>
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <ImageView fitHeight="38.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@UNISALOGO.png" requestedWidth="120.0" requestedHeight="120.0" smooth="true"/>
+            </image>
+        </ImageView>
+        <VBox spacing="1.0" alignment="CENTER_LEFT">
+            <Label text="Gestione Prenotazioni Aule" minWidth="-Infinity" styleClass="header-title"/>
+            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                <Label text="Università di Salerno" minWidth="-Infinity" styleClass="header-subtitle"/>
+                <HBox spacing="5.0" alignment="CENTER_LEFT" minWidth="-Infinity" styleClass="live-clock-pill">
+                    <Region minWidth="11.0" prefWidth="11.0" maxWidth="11.0"
+                            minHeight="11.0" prefHeight="11.0" maxHeight="11.0"
+                            styleClass="svg-icon, clock-svg, icon-clock"/>
+                    <Label fx:id="lblOrologioLive" text="--/--/---- --:--" styleClass="live-clock"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </HBox>
 
     <Region HBox.hgrow="ALWAYS"/>
 
-    <HBox spacing="8.0" alignment="CENTER">
-        <Label fx:id="lblKpiAule" text="Aule: 0" styleClass="kpi-chip"/>
-        <Label fx:id="lblKpiDocenti" text="Docenti: 0" styleClass="kpi-chip"/>
-        <Label fx:id="lblKpiPrenotazioni" text="Prenotazioni: 0" styleClass="kpi-chip"/>
+    <HBox spacing="7.0" alignment="CENTER">
+        <HBox fx:id="chipKpiPrenotazioni" spacing="6.0" alignment="CENTER_LEFT" minWidth="-Infinity"
+              onMouseClicked="#handleApriTabPrenotazioni" styleClass="kpi-chip, kpi-chip-clickable, kpi-chip-active">
+            <Label text="Prenotazioni" styleClass="kpi-chip-label"/>
+            <Label fx:id="lblKpiPrenotazioni" text="0" styleClass="kpi-chip-num"/>
+        </HBox>
+        <HBox fx:id="chipKpiAule" spacing="6.0" alignment="CENTER_LEFT" minWidth="-Infinity"
+              onMouseClicked="#handleApriTabAule" styleClass="kpi-chip, kpi-chip-clickable">
+            <Label text="Aule" styleClass="kpi-chip-label"/>
+            <Label fx:id="lblKpiAule" text="0" styleClass="kpi-chip-num"/>
+        </HBox>
+        <HBox fx:id="chipKpiDocenti" spacing="6.0" alignment="CENTER_LEFT" minWidth="-Infinity"
+              onMouseClicked="#handleApriTabDocenti" styleClass="kpi-chip, kpi-chip-clickable">
+            <Label text="Docenti" styleClass="kpi-chip-label"/>
+            <Label fx:id="lblKpiDocenti" text="0" styleClass="kpi-chip-num"/>
+        </HBox>
     </HBox>
 
-    <Label fx:id="lblStatoArchivio" text="Salvato" styleClass="badge-salvato"/>
+    <Label fx:id="lblStatoArchivio" text="● Salvato" minWidth="-Infinity" styleClass="badge-salvato"/>
 
-    <HBox spacing="8.0" alignment="CENTER_RIGHT">
-        <Button text="Salva" onAction="#handleSalvaArchivio" styleClass="btn-primary"/>
-        <Button text="Carica archivio" onAction="#handleCaricaArchivio" styleClass="btn-header"/>
+    <HBox spacing="7.0" alignment="CENTER_RIGHT">
+        <Button text="Salva" onAction="#handleSalvaArchivio" minWidth="-Infinity"
+                graphicTextGap="6.0" styleClass="btn-primary">
+            <graphic>
+                <Region minWidth="12.0" prefWidth="12.0" maxWidth="12.0"
+                        minHeight="12.0" prefHeight="12.0" maxHeight="12.0"
+                        styleClass="svg-icon, icon-on-primary, icon-save"/>
+            </graphic>
+            <tooltip>
+                <Tooltip text="Salva archivio (Ctrl+S)"/>
+            </tooltip>
+        </Button>
+        <Button text="Carica archivio" onAction="#handleCaricaArchivio" minWidth="-Infinity"
+                graphicTextGap="6.0" styleClass="btn-header">
+            <graphic>
+                <Region minWidth="13.0" prefWidth="13.0" maxWidth="13.0"
+                        minHeight="11.0" prefHeight="11.0" maxHeight="11.0"
+                        styleClass="svg-icon, icon-on-secondary, icon-folder"/>
+            </graphic>
+        </Button>
+        <Button fx:id="btnCambiaTema" onAction="#handleCambiaTema" contentDisplay="GRAPHIC_ONLY"
+                minWidth="32.0" prefWidth="32.0" maxWidth="32.0"
+                minHeight="32.0" prefHeight="32.0" maxHeight="32.0"
+                styleClass="btn-theme-icon">
+            <graphic>
+                <Region fx:id="iconaTema" minWidth="14.0" prefWidth="14.0" maxWidth="14.0"
+                        minHeight="14.0" prefHeight="14.0" maxHeight="14.0"
+                        styleClass="svg-icon, theme-svg, icon-moon"/>
+            </graphic>
+            <tooltip>
+                <Tooltip text="Cambia tema Chiaro / Scuro"/>
+            </tooltip>
+        </Button>
     </HBox>
 </HBox>

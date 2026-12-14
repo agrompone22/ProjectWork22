@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -20,9 +21,13 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
@@ -37,133 +42,154 @@ import javafx.stage.Stage;
  * @class DocentiController
  * @brief Gestisce anagrafica docenti, ricerca per nome/cognome/e-mail e dettaglio interattivo delle prenotazioni effettuate (RF2.0-RF2.7).
  *
- * @details Coordina i controlli definiti nella vista FXML della gestione docenti.
- * Delega al gestore le operazioni sull'archivio e al controller principale
- * l'aggiornamento delle viste, le notifiche e la navigazione.
- * @note I controlli annotati con @c FXML vengono iniettati dal FXMLLoader;
- * il controller principale viene associato separatamente tramite setMainController().
- *
  * @author Gruppo 22
  */
 public class DocentiController implements Initializable {
 
-    /**
-     * @brief Criterio di ordinamento per cognome e, a parità, nome.
-     */
     private static final String ORDINE_COGNOME = "Cognome e Nome";
-    /**
-     * @brief Criterio di ordinamento per nome e, a parità, cognome.
-     */
     private static final String ORDINE_NOME = "Nome e Cognome";
-    /**
-     * @brief Criterio di ordinamento per e-mail istituzionale.
-     */
     private static final String ORDINE_EMAIL = "E-mail istituzionale";
-    /**
-     * @brief Criterio per numero decrescente di prenotazioni, con cognome come criterio secondario.
-     */
     private static final String ORDINE_PRENOTAZIONI = "Numero prenotazioni";
 
-    /**
-     * @brief Controller principale, utilizzato per accedere al gestore e coordinare le viste; può essere inizialmente nullo.
-     */
     private MainViewController mainController;
 
-    /**
-     * @brief Campo del filtro di ricerca per nome.
-     */
     @FXML private TextField txtFiltroNomeDocente;
-    /**
-     * @brief Campo del filtro di ricerca per cognome.
-     */
     @FXML private TextField txtFiltroCognomeDocente;
-    /**
-     * @brief Campo del filtro di ricerca per e-mail.
-     */
     @FXML private TextField txtFiltroEmailDocente;
-    /**
-     * @brief Selettore del criterio di ordinamento dei docenti.
-     */
     @FXML private ComboBox<String> cmbOrdineDocenti;
+    @FXML private Label lblConteggioDocenti;
 
-    /**
-     * @brief Campo di inserimento o modifica dell’e-mail istituzionale.
-     */
     @FXML private TextField txtEmailDocente;
-    /**
-     * @brief Campo di inserimento o modifica del nome.
-     */
     @FXML private TextField txtNomeDocente;
-    /**
-     * @brief Campo di inserimento o modifica del cognome.
-     */
     @FXML private TextField txtCognomeDocente;
 
-    /**
-     * @brief Tabella JavaFX dei docenti attualmente visualizzati.
-     */
     @FXML private TableView<Docente> tabellaDocenti;
-    /**
-     * @brief Colonna del cognome.
-     */
     @FXML private TableColumn<Docente, String> colCognomeDocente;
-    /**
-     * @brief Colonna del nome.
-     */
     @FXML private TableColumn<Docente, String> colNomeDocente;
-    /**
-     * @brief Colonna dell’e-mail istituzionale.
-     */
     @FXML private TableColumn<Docente, String> colEmailDocente;
-    /**
-     * @brief Colonna interattiva del numero di prenotazioni associate al docente.
-     */
     @FXML private TableColumn<Docente, String> colPrenotazioniDocente;
 
     /**
-     * @brief Inizializza la vista di gestione docenti dopo il caricamento FXML.
-     * @param url posizione della risorsa FXML, se disponibile
-     * @param rb risorse di localizzazione, se disponibili
-     * @pre La tabella e le colonne FXML necessarie sono state iniettate.
-     * @post La tabella è configurata; se presente, il selettore contiene i criteri di ordinamento e ha come valore iniziale Cognome e Nome.
-     * @note I parametri sono previsti da Initializable e non vengono utilizzati direttamente.
+     * @brief Inizializza la tabella dei docenti e i criteri di ordinamento.
+     *
+     * @param url percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice
+     * @param rb  risorse utilizzate per localizzare l'oggetto radice
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         configuraTabellaDocenti();
         configuraOrdinamentoDocenti();
+        configuraRicercaLiveDocenti();
     }
 
     /**
      * @brief Collega questo sotto-controller al controller principale.
      *
-     * @param mainController riferimento al controller principale; può essere nullo
-     * @post Il riferimento interno al controller principale coincide con quello ricevuto.
-     * @note L'associazione non aggiorna automaticamente la tabella.
+     * @param mainController istanza di MainViewController
      */
     public void setMainController(MainViewController mainController) {
         this.mainController = mainController;
     }
 
     /**
-     * @brief Configura le colonne, il ridimensionamento e la gestione della selezione della tabella dei docenti.
-     * @details Imposta il ridimensionamento vincolato delle colonne, il messaggio per la tabella vuota e le factory delle celle. La colonna delle prenotazioni usa un pulsante che apre il dettaglio del docente della riga corrente.
-     * @pre La tabella e le quattro colonne sono state iniettate tramite FXML.
-     * @post Le colonne mostrano cognome, nome, e-mail e conteggio; un cambiamento di selezione richiama popolaCampiDocente().
+     * @brief Configura colonne, badge interattivo prenotazioni e listener di selezione della tabella docenti.
      */
     private void configuraTabellaDocenti() {
-        tabellaDocenti.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tabellaDocenti.setPlaceholder(UiIcons.creaEmptyState(
+                "icon-users",
+                "Nessun docente trovato",
+                "Compila i campi a sinistra per registrare un docente o ripristina i filtri."
+        ));
 
-        Label placeholder = new Label("Nessun docente registrato nell'archivio.");
-        placeholder.getStyleClass().add("placeholder-label");
-        tabellaDocenti.setPlaceholder(placeholder);
+        tabellaDocenti.setRowFactory(tv -> {
+            TableRow<Docente> row = new TableRow<>();
+            ContextMenu menu = new ContextMenu();
+
+            MenuItem itemDettaglio = new MenuItem("Mostra dettaglio prenotazioni");
+            itemDettaglio.setOnAction(e -> {
+                if (!row.isEmpty()) {
+                    mostraFinestraPrenotazioniDocente(row.getItem());
+                }
+            });
+
+            MenuItem itemFiltra = new MenuItem("Filtra in Gestione prenotazioni");
+            itemFiltra.setOnAction(e -> {
+                if (!row.isEmpty() && mainController != null) {
+                    mainController.apriPrenotazioniFiltratePerDocente(row.getItem());
+                }
+            });
+
+            MenuItem itemPrenota = new MenuItem("Prenota per questo docente");
+            itemPrenota.setOnAction(e -> {
+                if (!row.isEmpty() && mainController != null) {
+                    mainController.preparaNuovaPrenotazionePerDocente(row.getItem());
+                }
+            });
+
+            MenuItem itemElimina = new MenuItem("Elimina docente selezionato");
+            itemElimina.setOnAction(e -> {
+                if (!row.isEmpty()) {
+                    tabellaDocenti.getSelectionModel().select(row.getItem());
+                    handleEliminaDocente();
+                }
+            });
+
+            menu.getItems().addAll(
+                    itemDettaglio,
+                    itemFiltra,
+                    itemPrenota,
+                    new SeparatorMenuItem(),
+                    itemElimina
+            );
+            row.contextMenuProperty().bind(
+                    Bindings.when(row.emptyProperty()).then((ContextMenu) null).otherwise(menu)
+            );
+            return row;
+        });
 
         colCognomeDocente.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue() != null && c.getValue().getCognome() != null ? c.getValue().getCognome() : ""));
+        colCognomeDocente.setCellFactory(col -> new TableCell<Docente, String>() {
+            @Override
+            protected void updateItem(String cognome, boolean empty) {
+                super.updateItem(cognome, empty);
+                if (empty || getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                Docente doc = getTableView().getItems().get(getIndex());
+                setAlignment(Pos.CENTER_LEFT);
+                setGraphic(UiIcons.creaCellaDocenteConAvatar(doc, cognome));
+                setText(null);
+            }
+        });
+
         colNomeDocente.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue() != null && c.getValue().getNome() != null ? c.getValue().getNome() : ""));
         colEmailDocente.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue() != null && c.getValue().getEmail() != null ? c.getValue().getEmail() : ""));
+        colEmailDocente.setCellFactory(col -> new TableCell<Docente, String>() {
+            private final Label lblEmail = new Label();
+
+            {
+                lblEmail.getStyleClass().add("cell-muted-text");
+            }
+
+            @Override
+            protected void updateItem(String email, boolean empty) {
+                super.updateItem(email, empty);
+                if (empty || email == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                lblEmail.setText(email);
+                setAlignment(Pos.CENTER_LEFT);
+                setGraphic(lblEmail);
+                setText(null);
+            }
+        });
 
         colPrenotazioniDocente.setCellValueFactory(c -> {
             int n = contaPrenotazioni(c.getValue());
@@ -171,9 +197,6 @@ public class DocentiController implements Initializable {
         });
 
         colPrenotazioniDocente.setCellFactory(colonna -> new TableCell<Docente, String>() {
-            /**
-             * @brief Pulsante riutilizzato dalla cella per visualizzare il conteggio e aprire il dettaglio.
-             */
             private final Button btnContatore = new Button();
 
             {
@@ -185,13 +208,6 @@ public class DocentiController implements Initializable {
                 });
             }
 
-            /**
-             * @brief Aggiorna il contenuto grafico della cella delle prenotazioni.
-             * @param valore valore testuale associato alla cella da JavaFX
-             * @param empty true se la cella non rappresenta una riga di dati
-             * @post Se la cella è vuota o l’indice non è valido, testo e grafica vengono rimossi; altrimenti viene mostrato il pulsante con il conteggio corrente e lo stile corrispondente.
-             * @note Il conteggio viene ricalcolato usando il docente della riga corrente, non il parametro valore.
-             */
             @Override
             protected void updateItem(String valore, boolean empty) {
                 super.updateItem(valore, empty);
@@ -208,7 +224,7 @@ public class DocentiController implements Initializable {
                 btnContatore.setText(etichetta);
                 btnContatore.getStyleClass().removeAll("btn-badge-count", "btn-badge-zero");
                 btnContatore.getStyleClass().add(conteggio > 0 ? "btn-badge-count" : "btn-badge-zero");
-                setAlignment(Pos.CENTER);
+                setAlignment(Pos.CENTER_LEFT);
                 setGraphic(btnContatore);
                 setText(null);
             }
@@ -218,10 +234,10 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Calcola il numero di prenotazioni associate a un docente.
-     * @param docente docente da cercare; può essere nullo
-     * @return numero restituito dal gestore, oppure zero se il docente, il controller principale o il gestore non sono disponibili
-     * @note Il valore zero può indicare sia l’assenza di prenotazioni sia l’indisponibilità dei riferimenti necessari.
+     * @brief Restituisce il numero di prenotazioni associate al docente indicato.
+     *
+     * @param docente docente da verificare
+     * @return numero di prenotazioni registrate per il docente
      */
     private int contaPrenotazioni(Docente docente) {
         if (docente == null || mainController == null || mainController.getGestore() == null) {
@@ -233,11 +249,7 @@ public class DocentiController implements Initializable {
     /**
      * @brief Apre una finestra con l'elenco dettagliato delle prenotazioni del docente selezionato.
      *
-     * @param docente docente di cui mostrare le prenotazioni; può essere nullo
-     * @details La finestra modale mostra data, orario, aula, tipo, denominazione e fine ricorrenza. Consente anche di aprire la scheda prenotazioni filtrata per docente, se l'elenco non è vuoto.
-     * @pre Per aprire la finestra, il metodo deve essere eseguito sul thread JavaFX.
-     * @post Se i riferimenti e il gestore sono disponibili, viene mostrata la finestra modale fino alla sua chiusura.
-     * @note Se il docente o il controller sono nulli, oppure il gestore non è disponibile, il metodo termina senza aprire la finestra. Il foglio di stile viene applicato solo se reperibile.
+     * @param docente docente di cui mostrare le prenotazioni
      */
     private void mostraFinestraPrenotazioniDocente(Docente docente) {
         if (docente == null || mainController == null || !mainController.verificaGestoreDisponibile()) {
@@ -336,6 +348,9 @@ public class DocentiController implements Initializable {
         centro.getStyleClass().add("section-pane");
 
         BorderPane root = new BorderPane();
+        if (mainController.isTemaScuro()) {
+            root.getStyleClass().add("theme-dark");
+        }
         root.setTop(header);
         root.setCenter(centro);
 
@@ -349,9 +364,7 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Inizializza il selettore dei criteri di ordinamento.
-     * @post Se il selettore è disponibile, contiene i quattro criteri previsti e il valore iniziale è Cognome e Nome.
-     * @note Se il selettore è nullo, non viene eseguita alcuna operazione.
+     * @brief Inizializza il selettore dei criteri di ordinamento dei docenti.
      */
     private void configuraOrdinamentoDocenti() {
         if (cmbOrdineDocenti != null) {
@@ -366,10 +379,9 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Costruisce il comparatore corrispondente al criterio di ordinamento selezionato.
-     * @return comparatore per cognome e nome, nome e cognome, e-mail o numero decrescente di prenotazioni con cognome come criterio secondario
-     * @note Se il criterio non è disponibile o non è riconosciuto, viene usato l’ordinamento per cognome e nome. I confronti testuali ignorano le differenze tra maiuscole e minuscole.
-     * @pre Per applicare il comparatore, i docenti e i campi confrontati devono essere non nulli.
+     * @brief Restituisce il comparatore di ordinamento corrispondente al criterio selezionato.
+     *
+     * @return comparatore per oggetti Docente
      */
     private Comparator<Docente> getComparatoreCorrente() {
         String criterio = (cmbOrdineDocenti != null && cmbOrdineDocenti.getValue() != null)
@@ -392,10 +404,9 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Riporta nei campi di input i dati del docente selezionato.
-     * @param sel docente selezionato; può essere nullo
-     * @pre Se sel non è nullo, i tre campi di input sono disponibili.
-     * @post Se sel non è nullo, i campi mostrano i relativi dati (stringa vuota per valori nulli); altrimenti rimangono invariati.
+     * @brief Popola i campi del modulo con i dati del docente selezionato in tabella.
+     *
+     * @param sel docente selezionato
      */
     private void popolaCampiDocente(Docente sel) {
         if (sel != null) {
@@ -406,10 +417,7 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Svuota i campi di inserimento e modifica del docente.
-     * @pre I tre campi di input sono stati iniettati tramite FXML.
-     * @post I campi e-mail, nome e cognome sono vuoti.
-     * @note Non modifica i filtri di ricerca, la selezione o l’archivio.
+     * @brief Svuota tutti i campi di input del modulo docente.
      */
     private void pulisciCampiInput() {
         txtEmailDocente.clear();
@@ -421,9 +429,6 @@ public class DocentiController implements Initializable {
      * @brief Aggiorna la tabella dei docenti e i relativi contatori di prenotazioni preservando la selezione.
      *
      * @param docenti elenco aggiornato dei docenti
-     * @pre docenti != null; la tabella è inizializzata e gli elementi sono compatibili con il comparatore corrente.
-     * @post La tabella contiene una copia ordinata degli elementi ricevuti; la selezione precedente viene ripristinata se esiste un docente con la stessa e-mail, ignorando maiuscole e minuscole.
-     * @note L'elenco ricevuto non viene riordinato direttamente. Il conteggio viene aggiornato tramite le factory delle celle.
      */
     public void aggiornaTabellaDocenti(List<Docente> docenti) {
         Docente docenteSelezionatoTabella = tabellaDocenti.getSelectionModel().getSelectedItem();
@@ -434,6 +439,7 @@ public class DocentiController implements Initializable {
 
         tabellaDocenti.setItems(FXCollections.observableArrayList(ordinati));
         tabellaDocenti.refresh();
+        aggiornaConteggioDocenti(ordinati.size());
 
         if (emailSelezionata != null) {
             for (Docente d : ordinati) {
@@ -447,9 +453,7 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Gestisce la variazione del criterio di ordinamento.
-     * @post Se la tabella e i suoi elementi sono disponibili, le righe correnti sono riordinate e la tabella viene aggiornata.
-     * @note Non esegue una nuova ricerca nell’archivio; se la tabella o gli elementi non sono disponibili, termina senza operare.
+     * @brief Riordina i docenti visualizzati in tabella al cambio del criterio di ordinamento.
      */
     @FXML
     private void handleCambiaOrdineDocenti() {
@@ -463,10 +467,7 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Gestisce l’inserimento di un nuovo docente.
-     * @pre Per effettuare l’operazione, i campi FXML devono essere disponibili e il gestore deve risultare accessibile.
-     * @post In caso di successo il gestore registra il docente, i campi vengono svuotati, le viste aggiornate e viene mostrata una conferma.
-     * @note Se il controller o il gestore non sono disponibili, l’operazione non viene eseguita. Le RuntimeException intercettate sono comunicate tramite un messaggio di errore.
+     * @brief Gestisce l'inserimento di un nuovo docente nell'archivio.
      */
     @FXML
     private void handleAggiungiDocente() {
@@ -489,10 +490,7 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Gestisce la modifica dei dati del docente selezionato, inclusa l’e-mail.
-     * @pre Per procedere, il gestore deve essere disponibile e deve essere selezionato un docente nella tabella.
-     * @post In caso di successo il gestore aggiorna i dati, le viste vengono aggiornate e il controller tenta di selezionare il docente tramite la nuova e-mail; viene mostrata una conferma.
-     * @note L’identificazione iniziale usa la vecchia e-mail. La validazione e l’aggiornamento dell’archivio sono delegati al gestore; le RuntimeException intercettate sono mostrate all’utente. Se manca la selezione viene mostrato un errore.
+     * @brief Gestisce la modifica dei dati anagrafici ed e-mail del docente selezionato.
      */
     @FXML
     private void handleModificaDocente() {
@@ -526,11 +524,7 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Gestisce la richiesta di eliminazione del docente selezionato.
-     * @details Richiede conferma esplicita, informando l’utente dell’eliminazione prevista delle prenotazioni associate e indicandone il numero quando positivo.
-     * @pre Per procedere, il gestore deve essere disponibile, un docente deve essere selezionato e l’utente deve confermare.
-     * @post In caso di successo della rimozione delegata al gestore, la selezione e i campi vengono svuotati, le viste aggiornate e viene mostrata una conferma.
-     * @note La rimozione a cascata è responsabilità del gestore. Se l’utente annulla non viene richiesta alcuna rimozione. Le RuntimeException intercettate durante la rimozione e l’aggiornamento sono mostrate all’utente.
+     * @brief Gestisce l'eliminazione del docente selezionato e delle relative prenotazioni previa conferma.
      */
     @FXML
     private void handleEliminaDocente() {
@@ -571,14 +565,27 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Esegue la ricerca dei docenti secondo i filtri inseriti.
-     * @pre Per procedere, il gestore deve essere disponibile e i tre campi filtro devono essere inizializzati.
-     * @post In caso di completamento, la tabella mostra i docenti restituiti dal gestore, ordinati secondo il criterio corrente; se non ci sono risultati viene mostrato un messaggio informativo.
-     * @note I filtri sono passati al gestore nell’ordine nome, cognome, e-mail. Il metodo non intercetta localmente eventuali eccezioni della ricerca.
+     * @brief Collega il filtro istantaneo durante la digitazione nei campi di ricerca dei docenti.
      */
-    @FXML
-    private void handleCercaDocenti() {
-        if (mainController == null || !mainController.verificaGestoreDisponibile()) {
+    private void configuraRicercaLiveDocenti() {
+        if (txtFiltroNomeDocente != null) {
+            txtFiltroNomeDocente.textProperty().addListener((obs, oldVal, newVal) -> eseguiRicercaDocenti(false));
+        }
+        if (txtFiltroCognomeDocente != null) {
+            txtFiltroCognomeDocente.textProperty().addListener((obs, oldVal, newVal) -> eseguiRicercaDocenti(false));
+        }
+        if (txtFiltroEmailDocente != null) {
+            txtFiltroEmailDocente.textProperty().addListener((obs, oldVal, newVal) -> eseguiRicercaDocenti(false));
+        }
+    }
+
+    /**
+     * @brief Applica i filtri correnti ai docenti in archivio, mostrando facoltativamente un avviso se vuoto.
+     *
+     * @param mostraAvvisoSeVuoto {@code true} per mostrare un dialogo informativo quando nessun docente corrisponde
+     */
+    private void eseguiRicercaDocenti(boolean mostraAvvisoSeVuoto) {
+        if (mainController == null || mainController.getGestore() == null) {
             return;
         }
         List<Docente> filtrati = mainController.getGestore().cercaDocenti(
@@ -589,16 +596,36 @@ public class DocentiController implements Initializable {
         filtrati.sort(getComparatoreCorrente());
         tabellaDocenti.setItems(FXCollections.observableArrayList(filtrati));
         tabellaDocenti.refresh();
-        if (filtrati.isEmpty()) {
+        aggiornaConteggioDocenti(filtrati.size());
+        if (mostraAvvisoSeVuoto && filtrati.isEmpty()) {
             mainController.mostraInfo("Ricerca docenti", "Non sono stati trovati docenti corrispondenti ai criteri specificati.");
         }
     }
 
     /**
-     * @brief Azzera i filtri di ricerca dei docenti.
-     * @pre I tre campi filtro sono inizializzati.
-     * @post I campi nome, cognome ed e-mail dei filtri sono vuoti; se il controller principale è disponibile, viene richiesto l’aggiornamento delle viste.
-     * @note Non reimposta esplicitamente il criterio di ordinamento.
+     * @brief Aggiorna il contatore dei docenti visualizzati nella toolbar.
+     *
+     * @param totale numero di docenti attualmente mostrati in tabella
+     */
+    private void aggiornaConteggioDocenti(int totale) {
+        if (lblConteggioDocenti != null) {
+            lblConteggioDocenti.setText(totale == 1 ? "1 docente" : totale + " docenti");
+        }
+    }
+
+    /**
+     * @brief Esegue la ricerca filtrata dei docenti per nome, cognome ed e-mail.
+     */
+    @FXML
+    private void handleCercaDocenti() {
+        if (mainController == null || !mainController.verificaGestoreDisponibile()) {
+            return;
+        }
+        eseguiRicercaDocenti(true);
+    }
+
+    /**
+     * @brief Ripristina i filtri di ricerca dei docenti mostrando l'elenco completo.
      */
     @FXML
     private void handleResetFiltroDocenti() {
@@ -611,10 +638,7 @@ public class DocentiController implements Initializable {
     }
 
     /**
-     * @brief Deseleziona il docente corrente e svuota i campi di input.
-     * @pre La tabella e i tre campi di input sono inizializzati.
-     * @post La tabella non ha una selezione e i campi di inserimento/modifica sono vuoti.
-     * @note Non elimina docenti, non modifica i filtri di ricerca e non altera l’archivio.
+     * @brief Deseleziona la riga corrente e svuota i campi del modulo docente.
      */
     @FXML
     private void handlePulisciCampiDocente() {

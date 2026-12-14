@@ -1,12 +1,12 @@
-
 /**
  * @file ArchivioController.java
- * @brief Controller JavaFX dedicato alla barra superiore,
- * ai contatori sintetici e alla persistenza dell'archivio.
+ * @brief Controller JavaFX dedicato alla barra superiore, contatori sintetici interattivi, tema e persistenza dell'archivio.
  */
 package it.unisa.diem.oop.progetto.gui;
 
 import it.unisa.diem.oop.progetto.App;
+import it.unisa.diem.oop.progetto.persistenza.ArchivioFile;
+import it.unisa.diem.oop.progetto.persistenza.DatiArchivio;
 import it.unisa.diem.oop.progetto.service.GestorePrenotazioni;
 import java.io.File;
 import java.io.IOException;
@@ -19,79 +19,47 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.stage.FileChooser;
 import javafx.util.Duration;
 
 /**
  * @class ArchivioController
- * @brief Gestisce il riepilogo dell'archivio, lo stato delle modifiche
- * e i comandi di salvataggio e caricamento (RF3.10, NF8).
- *
- * @details Il controller gestisce la barra superiore dell'applicazione,
- * visualizzando la data e l'ora correnti, il numero di aule,
- * docenti e prenotazioni e lo stato di salvataggio dell'archivio.
- *
- * Le operazioni di persistenza vengono delegate al servizio
- * applicativo GestorePrenotazioni attraverso il MainViewController.
- *
- * @invariant STILE_SALVATO != null
- * @invariant STILE_NON_SALVATO != null
- * @invariant FORMATO_OROLOGIO != null
- *
- * @note Il controller e' associato alla vista ArchivioView.fxml.
- * @note Durante l'inizializzazione, il controller principale
- * e il servizio applicativo possono non essere ancora disponibili.
+ * @brief Gestisce la barra superiore con riepilogo archivio, switch tema e comandi Salva / Carica (RF3.10, NF8).
  *
  * @author Gruppo 22
  */
 public class ArchivioController implements Initializable {
 
-    /** @brief Classe CSS utilizzata quando l'archivio risulta salvato. */
     private static final String STILE_SALVATO = "badge-salvato";
-
-    /** @brief Classe CSS utilizzata in presenza di modifiche non salvate. */
     private static final String STILE_NON_SALVATO = "badge-non-salvato";
-
-    /** @brief Formato italiano utilizzato per visualizzare data e ora. */
+    private static final String STILE_KPI_ATTIVO = "kpi-chip-active";
+    private static final String ICONA_LUNA = "icon-moon";
+    private static final String ICONA_SOLE = "icon-sun";
     private static final DateTimeFormatter FORMATO_OROLOGIO = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-    /** @brief Riferimento al controller principale dell'applicazione. */
     private MainViewController mainController;
 
-    /** @brief Etichetta contenente la data e l'ora correnti. */
     @FXML private Label lblOrologioLive;
-
-    /** @brief Etichetta indicante lo stato di salvataggio dell'archivio. */
     @FXML private Label lblStatoArchivio;
-
-    /** @brief Contatore del numero di aule registrate. */
-    @FXML private Label lblKpiAule;
-
-    /** @brief Contatore del numero di docenti registrati. */
-    @FXML private Label lblKpiDocenti;
-
-    /** @brief Contatore del numero di prenotazioni registrate. */
+    @FXML private HBox chipKpiPrenotazioni;
+    @FXML private HBox chipKpiAule;
+    @FXML private HBox chipKpiDocenti;
     @FXML private Label lblKpiPrenotazioni;
+    @FXML private Label lblKpiAule;
+    @FXML private Label lblKpiDocenti;
+    @FXML private Button btnCambiaTema;
+    @FXML private Region iconaTema;
 
     /**
-     * @brief Inizializza il controller dopo il caricamento della vista FXML.
+     * @brief Inizializza la barra superiore avviando l'orologio live e aggiornando lo stato dell'archivio.
      *
-     * @details Avvia l'orologio della barra superiore e richiede
-     * l'aggiornamento iniziale dei contatori e dello stato dell'archivio.
-     *
-     * @param url percorso utilizzato per risolvere i riferimenti
-     * relativi della radice FXML, eventualmente nullo
-     * @param rb risorse utilizzate per la localizzazione
-     * della vista, eventualmente nulle
-     *
-     * @post Se lblOrologioLive non e' nulla, viene avviato
-     * l'aggiornamento periodico dell'orologio.
-     * @post Viene invocato il metodo aggiornaStatoArchivio().
-     *
-     * @note Il metodo viene invocato automaticamente dal FXMLLoader.
-     * @note Il servizio applicativo potrebbe non essere
-     * ancora associato al controller principale.
+     * @param url percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice
+     * @param rb  risorse utilizzate per localizzare l'oggetto radice
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -100,19 +68,7 @@ public class ArchivioController implements Initializable {
     }
 
     /**
-     * @brief Avvia l'aggiornamento periodico della data e dell'ora.
-     *
-     * @details Imposta inizialmente la data e l'ora correnti
-     * nell'apposita etichetta e crea una Timeline JavaFX
-     * con aggiornamento ogni 15 secondi.
-     *
-     * @post Se lblOrologioLive non e' nulla, l'etichetta
-     * visualizza la data e l'ora nel formato dd/MM/yyyy HH:mm.
-     * @post L'aggiornamento periodico viene avviato
-     * con un numero indefinito di cicli.
-     *
-     * @note Se l'etichetta non e' disponibile,
-     * il metodo termina senza effettuare operazioni.
+     * @brief Avvia l'aggiornamento periodico dell'etichetta con data e ora correnti nella barra superiore.
      */
     private void avviaOrologioLive() {
         if (lblOrologioLive == null) {
@@ -129,19 +85,7 @@ public class ArchivioController implements Initializable {
     /**
      * @brief Collega questo sotto-controller al controller principale.
      *
-     * @details Memorizza il riferimento ricevuto e richiede
-     * l'aggiornamento dello stato dell'archivio.
-     *
      * @param mainController istanza di MainViewController
-     * che coordina l'applicazione, eventualmente nulla
-     *
-     * @post this.mainController == mainController
-     * @post Viene invocato il metodo aggiornaStatoArchivio().
-     * @post Se il gestore e' disponibile, vengono aggiornati
-     * i contatori presenti nella vista.
-     *
-     * @note Le operazioni di salvataggio e caricamento
-     * richiedono un controller principale e un gestore disponibili.
      */
     public void setMainController(MainViewController mainController) {
         this.mainController = mainController;
@@ -149,116 +93,134 @@ public class ArchivioController implements Initializable {
     }
 
     /**
-     * @brief Aggiorna i contatori sintetici e l'indicatore
-     * visivo dello stato di salvataggio.
+     * @brief Evidenzia il chip KPI corrispondente alla scheda attualmente attiva nel TabPane.
      *
-     * @details Recupera dal servizio applicativo il numero
-     * di aule, docenti e prenotazioni registrati.
+     * @param indiceTab indice della scheda (0=Prenotazioni, 1=Aule, 2=Docenti)
+     */
+    public void evidenziaTabAttiva(int indiceTab) {
+        impostaClasseKpi(chipKpiPrenotazioni, indiceTab == 0);
+        impostaClasseKpi(chipKpiAule, indiceTab == 1);
+        impostaClasseKpi(chipKpiDocenti, indiceTab == 2);
+    }
+
+    private void impostaClasseKpi(HBox chip, boolean attivo) {
+        if (chip == null) {
+            return;
+        }
+        chip.getStyleClass().remove(STILE_KPI_ATTIVO);
+        if (attivo) {
+            chip.getStyleClass().add(STILE_KPI_ATTIVO);
+        }
+    }
+
+    /**
+     * @brief Aggiorna l'icona del pulsante tema in base allo stato Chiaro/Scuro corrente.
      *
-     * Aggiorna inoltre il testo e lo stile CSS dell'indicatore
-     * di salvataggio in funzione del valore di isModificato().
-     *
-     * @post Se il gestore e' disponibile, i contatori presenti
-     * riflettono le dimensioni correnti delle collezioni.
-     * @post Se sono presenti modifiche non salvate,
-     * l'indicatore mostra il relativo messaggio e stile CSS.
-     * @post In assenza di modifiche non salvate o del gestore,
-     * l'indicatore visualizza "Salvato", se presente.
-     *
-     * @note I componenti grafici non disponibili vengono ignorati.
-     * @note In assenza del gestore, i contatori non vengono aggiornati.
-     * @note Il metodo non modifica i dati dell'archivio.
+     * @param scuro {@code true} se è attivo il tema scuro
+     */
+    public void aggiornaStatoTema(boolean scuro) {
+        if (iconaTema != null) {
+            iconaTema.getStyleClass().removeAll(ICONA_LUNA, ICONA_SOLE);
+            iconaTema.getStyleClass().add(scuro ? ICONA_SOLE : ICONA_LUNA);
+        }
+    }
+
+    /**
+     * @brief Aggiorna i contatori sintetici e l'indicatore di stato salvataggio.
      */
     public void aggiornaStatoArchivio() {
         GestorePrenotazioni gestore = mainController != null ? mainController.getGestore() : null;
         if (gestore != null) {
             if (lblKpiAule != null) {
-                lblKpiAule.setText("Aule: " + gestore.getElencoAule().size());
+                lblKpiAule.setText(String.valueOf(gestore.getElencoAule().size()));
             }
             if (lblKpiDocenti != null) {
-                lblKpiDocenti.setText("Docenti: " + gestore.getElencoDocenti().size());
+                lblKpiDocenti.setText(String.valueOf(gestore.getElencoDocenti().size()));
             }
             if (lblKpiPrenotazioni != null) {
-                lblKpiPrenotazioni.setText("Prenotazioni: " + gestore.getElencoPrenotazioni().size());
+                lblKpiPrenotazioni.setText(String.valueOf(gestore.getElencoPrenotazioni().size()));
             }
         }
         if (lblStatoArchivio == null) {
             return;
         }
         boolean nonSalvato = gestore != null && gestore.isModificato();
-        lblStatoArchivio.setText(nonSalvato ? "Modifiche non salvate" : "Salvato");
+        lblStatoArchivio.setText(nonSalvato ? "\u25CF Non salvato" : "\u25CF Salvato");
+        lblStatoArchivio.setTooltip(new Tooltip(
+                nonSalvato
+                        ? "Ci sono modifiche non ancora salvate su file"
+                        : "Tutte le modifiche sono salvate su file"
+        ));
         lblStatoArchivio.getStyleClass().removeAll(STILE_SALVATO, STILE_NON_SALVATO);
         lblStatoArchivio.getStyleClass().add(nonSalvato ? STILE_NON_SALVATO : STILE_SALVATO);
     }
 
     /**
-     * @brief Gestisce la richiesta esplicita di salvataggio
-     * dell'archivio su file locale (RF3.10).
-     *
-     * @details Verifica la disponibilita' del servizio applicativo
-     * e delega al GestorePrenotazioni il salvataggio dei dati.
-     *
-     * In caso di successo aggiorna lo stato dell'archivio
-     * e mostra un messaggio di conferma all'operatore.
-     *
-     * @post Se il salvataggio riesce, l'archivio viene
-     * scritto sul supporto persistente predefinito.
-     * @post In caso di salvataggio riuscito,
-     * isModificato() == false.
-     * @post In caso di successo, viene aggiornato
-     * l'indicatore di salvataggio.
-     *
-     * @note Se il controller principale o il gestore
-     * non sono disponibili, l'operazione non viene eseguita.
-     * @note Gli errori di salvataggio vengono intercettati
-     * e comunicati mediante una finestra di dialogo.
+     * @brief Esegue il salvataggio immediato dell'archivio su file locale mostrando un toast di conferma.
      */
-    @FXML
-    private void handleSalvaArchivio() {
+    public void eseguiSalvataggioRapido() {
         if (mainController == null || !mainController.verificaGestoreDisponibile()) {
             return;
         }
         try {
             mainController.getGestore().salvaArchivio();
             aggiornaStatoArchivio();
-            mainController.mostraInfo("Salvataggio completato", "L'archivio è stato salvato correttamente su file locale.");
+            mainController.mostraToast("Archivio salvato su file locale (Ctrl+S)");
         } catch (IOException | RuntimeException e) {
             mainController.mostraErrore("Errore salvataggio", e.getMessage());
         }
     }
 
     /**
-     * @brief Gestisce il caricamento dell'archivio da un file
-     * selezionato dall'operatore (RF3.10).
-     *
-     * @details Mostra un FileChooser per consentire
-     * la selezione del file da caricare.
-     *
-     * Prima di sostituire i dati correnti, richiede
-     * la conferma in presenza di modifiche non salvate (NF8).
-     *
-     * Confronta il percorso canonico del file selezionato
-     * con quello dell'archivio predefinito per determinare
-     * il valore del flag delle modifiche dopo il caricamento.
-     *
-     * @post Se il caricamento riesce, i dati in memoria
-     * vengono sostituiti con quelli del file selezionato.
-     * @post Se viene caricato l'archivio predefinito,
-     * isModificato() == false.
-     * @post Se viene caricato un archivio esterno,
-     * isModificato() == true.
-     * @post In caso di successo, viene richiesto
-     * l'aggiornamento complessivo dell'interfaccia grafica
-     * e viene mostrato un messaggio informativo.
-     *
-     * @note Se l'operatore annulla la selezione del file
-     * o non conferma l'operazione, il caricamento non viene eseguito.
-     * @note I formati proposti dal FileChooser sono .obj e .dat,
-     * ma e' consentita anche la selezione di altri file.
-     * @note Gli errori di lettura, deserializzazione e caricamento
-     * vengono comunicati all'operatore mediante un dialogo.
-     * @note Il caricamento di un archivio esterno non comporta
-     * il salvataggio automatico nel file predefinito.
+     * @brief Seleziona la scheda Gestione aule al clic sul relativo indicatore nell'header.
+     */
+    @FXML
+    private void handleApriTabAule() {
+        if (mainController != null) {
+            mainController.selezionaTabAule();
+        }
+    }
+
+    /**
+     * @brief Seleziona la scheda Gestione docenti al clic sul relativo indicatore nell'header.
+     */
+    @FXML
+    private void handleApriTabDocenti() {
+        if (mainController != null) {
+            mainController.selezionaTabDocenti();
+        }
+    }
+
+    /**
+     * @brief Seleziona la scheda Gestione prenotazioni al clic sul relativo indicatore nell'header.
+     */
+    @FXML
+    private void handleApriTabPrenotazioni() {
+        if (mainController != null) {
+            mainController.selezionaTabPrenotazioni();
+        }
+    }
+
+    /**
+     * @brief Alterna tra il tema chiaro e il tema scuro lineare.
+     */
+    @FXML
+    private void handleCambiaTema() {
+        if (mainController != null) {
+            mainController.alternaTema();
+        }
+    }
+
+    /**
+     * @brief Gestisce il comando di salvataggio dell'archivio corrente su file locale.
+     */
+    @FXML
+    private void handleSalvaArchivio() {
+        eseguiSalvataggioRapido();
+    }
+
+    /**
+     * @brief Gestisce il comando di caricamento di un file archivio selezionato tramite FileChooser.
      */
     @FXML
     private void handleCaricaArchivio() {
@@ -282,20 +244,19 @@ public class ArchivioController implements Initializable {
             return;
         }
 
-        if (!mainController.chiediConfermaModificheNonSalvate()) {
-            return;
-        }
-
         try {
+            DatiArchivio nuoviDati = ArchivioFile.leggiDaFileEsistente(fileSelezionato);
+
+            if (!mainController.chiediConfermaModificheNonSalvate()) {
+                return;
+            }
+
             File filePredefinito = new File(App.PERCORSO_ARCHIVIO);
             boolean stessoFileApp = fileSelezionato.getCanonicalFile().equals(filePredefinito.getCanonicalFile());
 
-            mainController.getGestore().caricaArchivioDaFile(fileSelezionato, !stessoFileApp);
+            mainController.getGestore().sostituisciArchivio(nuoviDati, !stessoFileApp);
             mainController.aggiornaTutto();
-            mainController.mostraInfo(
-                    "Caricamento completato",
-                    "Archivio caricato con successo dal file \"" + fileSelezionato.getName() + "\"."
-            );
+            mainController.mostraToast("Archivio caricato: \"" + fileSelezionato.getName() + "\"");
         } catch (IOException | ClassNotFoundException | RuntimeException e) {
             mainController.mostraErrore(
                     "Errore caricamento archivio",

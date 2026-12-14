@@ -1,7 +1,6 @@
-
 /**
  * @file MainViewController.java
- * @brief Controller JavaFX principale che coordina i sotto-controller della vista.
+ * @brief Controller JavaFX principale che coordina i sotto-controller della vista, tema visivo e notifiche toast.
  */
 package it.unisa.diem.oop.progetto.gui;
 
@@ -13,84 +12,61 @@ import java.net.URL;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
+import javafx.animation.ParallelTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.SequentialTransition;
+import javafx.animation.TranslateTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class MainViewController
- * @brief Coordina i controller di archivio, aule, docenti
- * e prenotazioni con il servizio applicativo.
- *
- * @details Rappresenta il punto di coordinamento dell'interfaccia
- * grafica dell'applicazione.
- *
- * Gestisce la comunicazione tra i sotto-controller e il servizio
- * GestorePrenotazioni, sincronizza la visualizzazione dei dati
- * e centralizza la gestione delle finestre di dialogo.
- *
- * Si occupa inoltre della gestione delle modifiche non salvate,
- * richiedendo una conferma all'operatore prima di proseguire
- * con operazioni potenzialmente distruttive.
- *
- * @note Il controller e' associato alla vista MainView.fxml.
- * @note La logica applicativa e' delegata al GestorePrenotazioni.
- * @note Il gestore e lo Stage vengono associati dopo
- * il caricamento della vista.
+ * @brief Coordina i controller di archivio, aule, docenti e prenotazioni con il servizio applicativo.
  *
  * @author Gruppo 22
  */
 public class MainViewController implements Initializable {
 
-    /** @brief Percorso del foglio di stile CSS dell'applicazione. */
     private static final String PERCORSO_CSS = "/it/unisa/diem/oop/progetto/gui/style.css";
+    private static final String CLASSE_TEMA_SCURO = "theme-dark";
 
-    /** @brief Riferimento al servizio che gestisce la logica applicativa. */
     private GestorePrenotazioni gestore;
-
-    /** @brief Riferimento alla finestra principale dell'applicazione. */
     private Stage stage;
+    private boolean temaScuro = false;
+    private SequentialTransition toastAnimazione;
 
-    /** @brief Contenitore delle schede principali dell'interfaccia. */
+    @FXML private StackPane rootPane;
     @FXML private TabPane tabPanePrincipale;
-
-    /** @brief Scheda dedicata alla gestione delle prenotazioni. */
     @FXML private Tab tabPrenotazioni;
+    @FXML private Tab tabAule;
+    @FXML private Tab tabDocenti;
 
-    /** @brief Controller della sezione relativa all'archivio. */
+    @FXML private HBox toastBox;
+    @FXML private Label lblToastMessaggio;
+
     @FXML private ArchivioController archivioController;
-
-    /** @brief Controller della sezione relativa alla gestione delle aule. */
     @FXML private AuleController auleController;
-
-    /** @brief Controller della sezione relativa alla gestione dei docenti. */
     @FXML private DocentiController docentiController;
-
-    /** @brief Controller della sezione relativa alle prenotazioni. */
     @FXML private PrenotazioniController prenotazioniController;
 
     /**
-     * @brief Collega i sotto-controller al controller principale.
+     * @brief Collega i sotto-controller caricati tramite fx:include e configura le transizioni delle schede.
      *
-     * @details Associa a ciascun sotto-controller disponibile,
-     * caricato mediante fx:include, il riferimento a questa istanza.
-     *
-     * Richiede inoltre l'aggiornamento iniziale dello stato dell'archivio.
-     *
-     * @param url percorso utilizzato per risolvere i percorsi
-     * relativi dell'oggetto radice
-     * @param rb risorse utilizzate per localizzare l'oggetto radice
-     * @post Tutti i sotto-controller presenti sono collegati
-     * al controller principale.
-     * @post Viene richiesto l'aggiornamento dello stato dell'archivio.
-     * @note Il metodo viene invocato automaticamente dal FXMLLoader.
-     * @note Eventuali sotto-controller nulli vengono ignorati.
+     * @param url percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice
+     * @param rb  risorse utilizzate per localizzare l'oggetto radice
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -106,17 +82,54 @@ public class MainViewController implements Initializable {
         if (prenotazioniController != null) {
             prenotazioniController.setMainController(this);
         }
+        configuraCambioSchede();
+        impostaTemaScuro(false);
         aggiornaStatoArchivio();
     }
 
     /**
-     * @brief Imposta il riferimento alla finestra principale.
+     * @brief Configura animazione di ingresso e sincronizzazione KPI al cambio scheda.
+     */
+    private void configuraCambioSchede() {
+        if (tabPanePrincipale == null) {
+            return;
+        }
+        tabPanePrincipale.getSelectionModel().selectedItemProperty().addListener((obs, vecchiaTab, nuovaTab) -> {
+            sincronizzaEvidenziazioneTab(nuovaTab);
+            if (nuovaTab != null && nuovaTab.getContent() != null) {
+                Node contenuto = nuovaTab.getContent();
+                contenuto.setOpacity(0.78);
+                FadeTransition fade = new FadeTransition(Duration.millis(140), contenuto);
+                fade.setFromValue(0.78);
+                fade.setToValue(1.0);
+                fade.play();
+            }
+        });
+        sincronizzaEvidenziazioneTab(tabPanePrincipale.getSelectionModel().getSelectedItem());
+    }
+
+    /**
+     * @brief Aggiorna l'indicatore KPI attivo nell'header in base alla scheda corrente.
      *
-     * @details Lo Stage viene utilizzato come proprietario
-     * delle finestre di dialogo e dei selettori di file.
+     * @param tabSelezionata scheda attualmente visibile
+     */
+    private void sincronizzaEvidenziazioneTab(Tab tabSelezionata) {
+        if (archivioController == null) {
+            return;
+        }
+        int indice = 0;
+        if (tabSelezionata == tabAule) {
+            indice = 1;
+        } else if (tabSelezionata == tabDocenti) {
+            indice = 2;
+        }
+        archivioController.evidenziaTabAttiva(indice);
+    }
+
+    /**
+     * @brief Imposta il riferimento allo Stage principale per i dialoghi e il FileChooser.
      *
-     * @param stage finestra principale JavaFX, eventualmente nulla
-     * @post getStage() == stage
+     * @param stage finestra principale JavaFX
      */
     public void setStage(Stage stage) {
         this.stage = stage;
@@ -125,26 +138,16 @@ public class MainViewController implements Initializable {
     /**
      * @brief Restituisce lo Stage principale associato alla vista.
      *
-     * @return riferimento alla finestra principale JavaFX,
-     * oppure null se non ancora associata
-     * @post Lo stato del controller rimane invariato.
+     * @return finestra principale JavaFX
      */
     public Stage getStage() {
         return stage;
     }
 
     /**
-     * @brief Collega il controller al servizio applicativo.
+     * @brief Collega il controller al servizio applicativo e carica i dati iniziali.
      *
-     * @details Memorizza il riferimento al GestorePrenotazioni
-     * e richiede l'aggiornamento delle sezioni dell'interfaccia.
-     *
-     * @param gestore istanza di GestorePrenotazioni da associare,
-     * eventualmente nulla
-     * @post getGestore() == gestore
-     * @post Se il gestore non e' nullo, vengono aggiornate
-     * le sezioni dell'interfaccia disponibili.
-     * @note Il metodo non carica direttamente i dati da file.
+     * @param gestore istanza di GestorePrenotazioni
      */
     public void setGestore(GestorePrenotazioni gestore) {
         this.gestore = gestore;
@@ -152,26 +155,18 @@ public class MainViewController implements Initializable {
     }
 
     /**
-     * @brief Restituisce il gestore delle prenotazioni associato.
+     * @brief Restituisce il gestore delle prenotazioni associato al controller.
      *
-     * @return riferimento al GestorePrenotazioni,
-     * oppure null se il servizio non e' ancora associato
-     * @post Lo stato del controller rimane invariato.
+     * @return istanza di GestorePrenotazioni
      */
     public GestorePrenotazioni getGestore() {
         return gestore;
     }
 
     /**
-     * @brief Verifica la disponibilita' del servizio applicativo.
+     * @brief Verifica che il gestore sia collegato, mostrando un errore in caso contrario.
      *
-     * @details Se il gestore non e' associato al controller,
-     * mostra un messaggio di errore all'operatore.
-     *
-     * @return true se il gestore non e' nullo, false altrimenti
-     * @post In assenza del gestore viene mostrata
-     * una finestra di dialogo di errore.
-     * @note Il metodo non modifica direttamente i dati dell'archivio.
+     * @return true se il gestore è disponibile, false altrimenti
      */
     public boolean verificaGestoreDisponibile() {
         if (gestore == null) {
@@ -182,22 +177,83 @@ public class MainViewController implements Initializable {
     }
 
     /**
-     * @brief Aggiorna tutte le sezioni dell'interfaccia grafica.
+     * @brief Indica se è attualmente attivo il tema scuro lineare.
      *
-     * @details Recupera dal servizio applicativo gli elenchi aggiornati
-     * delle aule, dei docenti e delle prenotazioni.
+     * @return {@code true} se il tema scuro è attivo, {@code false} per il tema chiaro
+     */
+    public boolean isTemaScuro() {
+        return temaScuro;
+    }
+
+    /**
+     * @brief Alterna istantaneamente tra tema chiaro predefinito e tema scuro.
+     */
+    public void alternaTema() {
+        impostaTemaScuro(!this.temaScuro);
+        mostraToast(this.temaScuro ? "Tema scuro attivato" : "Tema chiaro attivato");
+    }
+
+    /**
+     * @brief Applica il tema chiaro o scuro al nodo radice dell'applicazione.
      *
-     * Trasmette tali informazioni ai sotto-controller disponibili
-     * e aggiorna gli indicatori relativi allo stato dell'archivio.
+     * @param scuro {@code true} per il tema scuro, {@code false} per il tema chiaro
+     */
+    public void impostaTemaScuro(boolean scuro) {
+        this.temaScuro = scuro;
+        if (rootPane != null) {
+            rootPane.getStyleClass().remove(CLASSE_TEMA_SCURO);
+            if (scuro) {
+                rootPane.getStyleClass().add(CLASSE_TEMA_SCURO);
+            }
+        }
+        if (archivioController != null) {
+            archivioController.aggiornaStatoTema(scuro);
+        }
+    }
+
+    /**
+     * @brief Mostra un messaggio toast non bloccante nell'angolo inferiore destro.
      *
-     * @post Se il gestore e' disponibile, le tabelle e i selettori
-     * delle sezioni presenti vengono aggiornati con i dati correnti.
-     * @post Viene aggiornato lo stato dell'archivio,
-     * se il gestore e il relativo controller sono disponibili.
-     * @note Se il gestore e' nullo, il metodo termina
-     * senza aggiornare l'interfaccia.
-     * @note Eventuali sotto-controller nulli vengono ignorati.
-     * @note Il metodo non modifica direttamente i dati registrati.
+     * @param messaggio testo breve della notifica
+     */
+    public void mostraToast(String messaggio) {
+        if (toastBox == null || lblToastMessaggio == null || messaggio == null || messaggio.trim().isEmpty()) {
+            return;
+        }
+        if (toastAnimazione != null) {
+            toastAnimazione.stop();
+        }
+        lblToastMessaggio.setText(messaggio);
+        toastBox.setManaged(true);
+        toastBox.setVisible(true);
+        toastBox.setOpacity(0.0);
+        toastBox.setTranslateY(10.0);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.millis(160), toastBox);
+        fadeIn.setFromValue(0.0);
+        fadeIn.setToValue(1.0);
+
+        TranslateTransition slideIn = new TranslateTransition(Duration.millis(160), toastBox);
+        slideIn.setFromY(10.0);
+        slideIn.setToY(0.0);
+
+        ParallelTransition entra = new ParallelTransition(fadeIn, slideIn);
+        PauseTransition pausa = new PauseTransition(Duration.millis(2400));
+
+        FadeTransition fadeOut = new FadeTransition(Duration.millis(240), toastBox);
+        fadeOut.setFromValue(1.0);
+        fadeOut.setToValue(0.0);
+
+        toastAnimazione = new SequentialTransition(entra, pausa, fadeOut);
+        toastAnimazione.setOnFinished(e -> {
+            toastBox.setVisible(false);
+            toastBox.setManaged(false);
+        });
+        toastAnimazione.play();
+    }
+
+    /**
+     * @brief Aggiorna tutte le tabelle, i selettori e i contatori nei sotto-controller.
      */
     public void aggiornaTutto() {
         if (gestore == null) {
@@ -219,39 +275,91 @@ public class MainViewController implements Initializable {
     }
 
     /**
-     * @brief Apre la sezione delle prenotazioni applicando
-     * il filtro relativo a uno specifico docente.
-     *
-     * @details Seleziona la scheda delle prenotazioni e delega
-     * al PrenotazioniController l'applicazione del filtro.
-     *
-     * @param docente docente di cui visualizzare le prenotazioni,
-     * oppure null per non applicare il filtro sul docente
-     * @post Se i componenti di navigazione sono disponibili,
-     * viene selezionata la scheda delle prenotazioni.
-     * @post Se il PrenotazioniController e' disponibile,
-     * viene invocato il metodo di applicazione del filtro.
-     * @note Il metodo non modifica le prenotazioni registrate.
+     * @brief Passa alla scheda Gestione prenotazioni.
      */
-    public void apriPrenotazioniFiltratePerDocente(Docente docente) {
+    public void selezionaTabPrenotazioni() {
         if (tabPanePrincipale != null && tabPrenotazioni != null) {
             tabPanePrincipale.getSelectionModel().select(tabPrenotazioni);
         }
+    }
+
+    /**
+     * @brief Passa alla scheda Gestione aule.
+     */
+    public void selezionaTabAule() {
+        if (tabPanePrincipale != null && tabAule != null) {
+            tabPanePrincipale.getSelectionModel().select(tabAule);
+        }
+    }
+
+    /**
+     * @brief Passa alla scheda Gestione docenti.
+     */
+    public void selezionaTabDocenti() {
+        if (tabPanePrincipale != null && tabDocenti != null) {
+            tabPanePrincipale.getSelectionModel().select(tabDocenti);
+        }
+    }
+
+    /**
+     * @brief Esegue il salvataggio dell'archivio tramite scorciatoia da tastiera delegando ad ArchivioController.
+     */
+    public void salvaArchivioRapido() {
+        if (archivioController != null) {
+            archivioController.eseguiSalvataggioRapido();
+        }
+    }
+
+    /**
+     * @brief Passa alla scheda Prenotazioni filtrando direttamente per il docente indicato.
+     *
+     * @param docente docente di cui visualizzare le prenotazioni
+     */
+    public void apriPrenotazioniFiltratePerDocente(Docente docente) {
+        selezionaTabPrenotazioni();
         if (prenotazioniController != null) {
             prenotazioniController.applicaFiltroDocente(docente);
         }
     }
 
     /**
-     * @brief Aggiorna gli indicatori relativi allo stato dell'archivio.
+     * @brief Passa alla scheda Prenotazioni filtrando direttamente per l'aula indicata.
      *
-     * @details Delega all'ArchivioController l'aggiornamento
-     * dello stato di salvataggio e dei contatori delle entita'.
+     * @param aula aula di cui visualizzare le prenotazioni
+     */
+    public void apriPrenotazioniFiltratePerAula(Aula aula) {
+        selezionaTabPrenotazioni();
+        if (prenotazioniController != null) {
+            prenotazioniController.applicaFiltroAula(aula);
+        }
+    }
+
+    /**
+     * @brief Apre la scheda Prenotazioni preselezionando l'aula indicata nel modulo di inserimento.
      *
-     * @post Se ArchivioController e' disponibile,
-     * viene invocato il relativo metodo di aggiornamento.
-     * @note Se il sotto-controller e' nullo,
-     * non viene eseguita alcuna operazione.
+     * @param aula aula da preselezionare nel modulo
+     */
+    public void preparaNuovaPrenotazionePerAula(Aula aula) {
+        selezionaTabPrenotazioni();
+        if (prenotazioniController != null) {
+            prenotazioniController.preselezionaAulaPerNuova(aula);
+        }
+    }
+
+    /**
+     * @brief Apre la scheda Prenotazioni preselezionando il docente indicato nel modulo di inserimento.
+     *
+     * @param docente docente da preselezionare nel modulo
+     */
+    public void preparaNuovaPrenotazionePerDocente(Docente docente) {
+        selezionaTabPrenotazioni();
+        if (prenotazioniController != null) {
+            prenotazioniController.preselezionaDocentePerNuova(docente);
+        }
+    }
+
+    /**
+     * @brief Aggiorna l'indicatore di stato e i KPI dell'archivio tramite ArchivioController.
      */
     public void aggiornaStatoArchivio() {
         if (archivioController != null) {
@@ -260,21 +368,9 @@ public class MainViewController implements Initializable {
     }
 
     /**
-     * @brief Applica lo stile grafico comune a una finestra di dialogo.
+     * @brief Applica lo stile CSS applicativo, il tema corrente e la finestra proprietaria a un dialogo JavaFX.
      *
-     * @details Associa, quando disponibile, la finestra principale
-     * come proprietaria del dialogo e carica il foglio di stile CSS.
-     *
-     * @param alert finestra di dialogo da configurare
-     * @pre alert != null
-     * @pre La finestra di dialogo non deve essere gia' visualizzata
-     * quando viene impostato il proprietario.
-     * @post Se lo Stage principale e' disponibile,
-     * viene impostato come proprietario del dialogo.
-     * @post Se il foglio di stile viene trovato,
-     * viene aggiunto agli stili del DialogPane.
-     * @note L'assenza del file CSS non impedisce
-     * la configurazione del dialogo.
+     * @param alert finestra di dialogo a cui applicare lo stile
      */
     private void applicaStileDialogo(Alert alert) {
         if (stage != null) {
@@ -285,41 +381,25 @@ public class MainViewController implements Initializable {
         if (cssUrl != null) {
             pane.getStylesheets().add(cssUrl.toExternalForm());
         }
+        pane.getStyleClass().remove(CLASSE_TEMA_SCURO);
+        if (temaScuro) {
+            pane.getStyleClass().add(CLASSE_TEMA_SCURO);
+        }
     }
 
     /**
-     * @brief Gestisce la conferma in presenza di modifiche
-     * non ancora salvate (NF8).
+     * @brief Gestisce la conferma in presenza di modifiche non salvate con le opzioni Salva, Scarta e Annulla (NF8).
      *
-     * @details Se sono presenti modifiche non salvate,
-     * propone all'operatore tre possibili scelte:
-     *
-     * - Salva: salva l'archivio e consente di proseguire
-     *   soltanto se il salvataggio ha successo.
-     * - Scarta: consente di proseguire senza salvare.
-     * - Annulla: interrompe l'operazione richiesta.
-     *
-     * @return true se l'operazione richiesta puo' proseguire,
-     * false se deve essere annullata
-     * @post Se il salvataggio viene completato con successo,
-     * il gestore non presenta modifiche non salvate.
-     * @post In caso di salvataggio riuscito,
-     * viene aggiornato lo stato dell'archivio.
-     * @note Se non sono presenti modifiche, oppure il gestore
-     * non e' associato, viene restituito direttamente true.
-     * @note In caso di errore durante il salvataggio,
-     * viene mostrato un messaggio di errore e restituito false.
-     * @note La scelta Scarta autorizza l'operazione successiva,
-     * ma non elimina direttamente le modifiche dalla memoria.
+     * @return true se l'operazione richiesta può proseguire, false se va annullata
      */
     public boolean chiediConfermaModificheNonSalvate() {
         if (gestore == null || !gestore.isModificato()) {
             return true;
         }
 
-        ButtonType btnSalva = new ButtonType("Salva");
-        ButtonType btnScarta = new ButtonType("Scarta");
-        ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType btnSalva = new ButtonType("Salva", ButtonBar.ButtonData.OK_DONE);
+        ButtonType btnScarta = new ButtonType("Scarta", ButtonBar.ButtonData.OTHER);
+        ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.OTHER);
 
         Alert dialogo = new Alert(Alert.AlertType.CONFIRMATION);
         applicaStileDialogo(dialogo);
@@ -327,6 +407,24 @@ public class MainViewController implements Initializable {
         dialogo.setHeaderText("Sono presenti modifiche all'archivio non ancora salvate su file.");
         dialogo.setContentText("Vuoi salvare le modifiche prima di proseguire?");
         dialogo.getButtonTypes().setAll(btnSalva, btnScarta, btnAnnulla);
+
+        ButtonBar buttonBar = (ButtonBar) dialogo.getDialogPane().lookup(".button-bar");
+        if (buttonBar != null) {
+            buttonBar.setButtonOrder(ButtonBar.BUTTON_ORDER_NONE);
+        }
+
+        Node nodeSalva = dialogo.getDialogPane().lookupButton(btnSalva);
+        if (nodeSalva != null) {
+            nodeSalva.getStyleClass().add("btn-dialog-blu");
+        }
+        Node nodeScarta = dialogo.getDialogPane().lookupButton(btnScarta);
+        if (nodeScarta != null) {
+            nodeScarta.getStyleClass().add("btn-dialog-rosso");
+        }
+        Node nodeAnnulla = dialogo.getDialogPane().lookupButton(btnAnnulla);
+        if (nodeAnnulla != null) {
+            nodeAnnulla.getStyleClass().add("btn-dialog-giallo");
+        }
 
         Optional<ButtonType> scelta = dialogo.showAndWait();
         if (!scelta.isPresent() || scelta.get() == btnAnnulla) {
@@ -346,19 +444,11 @@ public class MainViewController implements Initializable {
     }
 
     /**
-     * @brief Mostra una finestra di conferma all'operatore.
+     * @brief Mostra una finestra di conferma con pulsanti Conferma e Annulla.
      *
-     * @details Visualizza un dialogo contenente il messaggio
-     * ricevuto e i pulsanti Conferma e Annulla.
-     *
-     * @param titolo titolo del dialogo
+     * @param titolo    titolo del dialogo
      * @param messaggio testo descrittivo dell'operazione da confermare
-     * @return true se l'operatore seleziona Conferma,
-     * false in caso di annullamento o chiusura del dialogo
-     * @post Il dialogo viene visualizzato e la risposta
-     * dell'operatore viene acquisita prima del ritorno.
-     * @note Il metodo non esegue direttamente
-     * l'operazione per cui viene richiesta conferma.
+     * @return true se l'operatore conferma, false se annulla
      */
     public boolean chiediConferma(String titolo, String messaggio) {
         ButtonType btnConferma = new ButtonType("Conferma", ButtonBar.ButtonData.OK_DONE);
@@ -378,16 +468,8 @@ public class MainViewController implements Initializable {
     /**
      * @brief Mostra una finestra di dialogo di errore (NF1).
      *
-     * @details Centralizza la comunicazione degli errori
-     * all'operatore mediante un dialogo JavaFX.
-     *
-     * @param titolo titolo della finestra
-     * @param messaggio descrizione dell'errore, eventualmente nulla
-     * @post Viene visualizzata una finestra di dialogo di errore
-     * e viene attesa la sua chiusura.
-     * @note Se il messaggio e' nullo,
-     * viene visualizzato un messaggio di errore predefinito.
-     * @note Il metodo non modifica direttamente i dati dell'archivio.
+     * @param titolo    titolo della finestra
+     * @param messaggio contenuto del messaggio
      */
     public void mostraErrore(String titolo, String messaggio) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -401,14 +483,8 @@ public class MainViewController implements Initializable {
     /**
      * @brief Mostra una finestra di dialogo informativa.
      *
-     * @details Comunica all'operatore informazioni,
-     * risultati delle operazioni o notifiche applicative.
-     *
-     * @param titolo titolo della finestra
-     * @param messaggio contenuto del messaggio informativo
-     * @post Viene visualizzata una finestra di dialogo informativa
-     * e viene attesa la sua chiusura.
-     * @note Il metodo non modifica direttamente i dati dell'archivio.
+     * @param titolo    titolo della finestra
+     * @param messaggio contenuto del messaggio
      */
     public void mostraInfo(String titolo, String messaggio) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
