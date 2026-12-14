@@ -817,33 +817,40 @@
 }
 
 /* ==========================================================================
-   CAMPI DI INPUT, COMBOBOX, DATEPICKER & POPUP (LIGHT + DARK)
+   CAMPI DI INPUT, COMBOBOX, DATEPICKER & POPUP (LIGHT + DARK - JDK 1.8)
    ========================================================================== */
 .text-field {
-    -fx-background-color: #cbd5e1, #ffffff;
-    -fx-background-insets: 0, 1;
-    -fx-background-radius: 6, 5;
-    -fx-border-color: transparent;
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
     -fx-text-fill: #0f172a;
     -fx-prompt-text-fill: #94a3b8;
     -fx-highlight-fill: #e0e7ff;
     -fx-highlight-text-fill: #0f172a;
+    -fx-display-caret: true;
     -fx-pref-height: 29px;
     -fx-padding: 3 9 3 9;
 }
 
 .text-field:hover {
-    -fx-background-color: #94a3b8, #ffffff;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #94a3b8;
 }
 
 .text-field:focused {
-    -fx-background-color: #2e2a78, #ffffff;
-    -fx-background-insets: 0, 1.5;
-    -fx-background-radius: 6, 4.5;
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-border-color: #2e2a78;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
 }
 
 .theme-dark .text-field {
-    -fx-background-color: #272c40, #0f131f;
+    -fx-background-color: #0f131f;
+    -fx-border-color: #272c40;
     -fx-text-fill: #f1f5f9;
     -fx-prompt-text-fill: #64748b;
     -fx-highlight-fill: #2e2a78;
@@ -851,27 +858,33 @@
 }
 
 .theme-dark .text-field:hover {
-    -fx-background-color: #3f4766, #0f131f;
+    -fx-background-color: #0f131f;
+    -fx-border-color: #3f4766;
 }
 
 .theme-dark .text-field:focused {
-    -fx-background-color: #6366f1, #0f131f;
-    -fx-background-insets: 0, 1.5;
-    -fx-background-radius: 6, 4.5;
+    -fx-background-color: #0f131f;
+    -fx-background-insets: 0;
+    -fx-border-color: #6366f1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
 }
 
 .combo-box-base,
 .date-picker {
-    -fx-background-color: #cbd5e1, #ffffff;
-    -fx-background-insets: 0, 1;
-    -fx-background-radius: 6, 5;
-    -fx-border-color: transparent;
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
     -fx-pref-height: 29px;
 }
 
 .combo-box-base:hover,
 .date-picker:hover {
-    -fx-background-color: #94a3b8, #ffffff;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #94a3b8;
 }
 
 .combo-box-base:focused,
@@ -879,19 +892,23 @@
 .date-picker:focused,
 .date-picker:contains-focus,
 .date-picker:showing {
-    -fx-background-color: #2e2a78, #ffffff;
-    -fx-background-insets: 0, 1.5;
-    -fx-background-radius: 6, 4.5;
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-border-color: #2e2a78;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
 }
 
 .theme-dark .combo-box-base,
 .theme-dark .date-picker {
-    -fx-background-color: #272c40, #0f131f;
+    -fx-background-color: #0f131f;
+    -fx-border-color: #272c40;
 }
 
 .theme-dark .combo-box-base:hover,
 .theme-dark .date-picker:hover {
-    -fx-background-color: #3f4766, #0f131f;
+    -fx-background-color: #0f131f;
+    -fx-border-color: #3f4766;
 }
 
 .theme-dark .combo-box-base:focused,
@@ -899,9 +916,11 @@
 .theme-dark .date-picker:focused,
 .theme-dark .date-picker:contains-focus,
 .theme-dark .date-picker:showing {
-    -fx-background-color: #6366f1, #0f131f;
-    -fx-background-insets: 0, 1.5;
-    -fx-background-radius: 6, 4.5;
+    -fx-background-color: #0f131f;
+    -fx-background-insets: 0;
+    -fx-border-color: #6366f1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 5;
 }
 
 .combo-box .list-cell {
@@ -967,6 +986,7 @@
 .theme-dark .date-picker > .text-field:focused {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
+    -fx-border-color: transparent;
     -fx-text-fill: #f1f5f9;
     -fx-prompt-text-fill: #64748b;
 }
@@ -1615,15 +1635,15 @@
 .table-view .table-row-cell:filled:selected,
 .table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
 .table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected {
-    -fx-background-color: #2e2a78, #eef2ff;
-    -fx-background-insets: 0, 0 0 0 3;
+    -fx-background-color: #2e2a78, #dbeafe;
+    -fx-background-insets: 0, 0 0 0 4;
 }
 
 .theme-dark .table-view .table-row-cell:filled:selected,
 .theme-dark .table-view > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected,
 .theme-dark .table-view:focused > .virtual-flow > .clipped-container > .sheet > .table-row-cell:filled:selected {
     -fx-background-color: #eab308, #1e2547;
-    -fx-background-insets: 0, 0 0 0 3;
+    -fx-background-insets: 0, 0 0 0 4;
 }
 
 .table-view .table-row-cell:filled .table-cell {
@@ -1861,6 +1881,73 @@
 }
 
 .dialog-pane.theme-dark > *.button-bar *.button:default:hover {
+    -fx-background-color: #4338ca;
+    -fx-text-fill: #ffffff;
+}
+
+/* ==========================================================================
+   PULSANTI COLORATI DIALOGO MODIFICHE NON SALVATE (GIALLO / ROSSO / BLU)
+   ========================================================================== */
+.dialog-pane > *.button-bar *.button.btn-dialog-blu,
+.dialog-pane > *.button-bar *.button.btn-dialog-blu:focused,
+.dialog-pane > *.button-bar *.button.btn-dialog-blu:default,
+.dialog-pane > *.button-bar *.button.btn-dialog-blu:default:focused,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-blu,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-blu:focused,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-blu:default,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-blu:default:focused {
+    -fx-background-color: #eab308;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: #0f172a;
+}
+
+.dialog-pane > *.button-bar *.button.btn-dialog-blu:hover,
+.dialog-pane > *.button-bar *.button.btn-dialog-blu:default:hover,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-blu:hover,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-blu:default:hover {
+    -fx-background-color: #ca8a04;
+    -fx-text-fill: #0f172a;
+}
+
+.dialog-pane > *.button-bar *.button.btn-dialog-rosso,
+.dialog-pane > *.button-bar *.button.btn-dialog-rosso:focused,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-rosso,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-rosso:focused {
+    -fx-background-color: #bd1e24;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane > *.button-bar *.button.btn-dialog-rosso:hover,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-rosso:hover {
+    -fx-background-color: #991b1b;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane > *.button-bar *.button.btn-dialog-giallo,
+.dialog-pane > *.button-bar *.button.btn-dialog-giallo:focused {
+    -fx-background-color: #2e2a78;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane > *.button-bar *.button.btn-dialog-giallo:hover {
+    -fx-background-color: #231f60;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-giallo,
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-giallo:focused {
+    -fx-background-color: #4f46e5;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane.theme-dark > *.button-bar *.button.btn-dialog-giallo:hover {
     -fx-background-color: #4338ca;
     -fx-text-fill: #ffffff;
 }

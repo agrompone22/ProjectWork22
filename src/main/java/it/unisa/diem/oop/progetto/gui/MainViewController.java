@@ -397,9 +397,9 @@ public class MainViewController implements Initializable {
             return true;
         }
 
-        ButtonType btnSalva = new ButtonType("Salva");
-        ButtonType btnScarta = new ButtonType("Scarta");
-        ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE);
+        ButtonType btnSalva = new ButtonType("Salva", ButtonBar.ButtonData.OK_DONE);
+        ButtonType btnScarta = new ButtonType("Scarta", ButtonBar.ButtonData.OTHER);
+        ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.OTHER);
 
         Alert dialogo = new Alert(Alert.AlertType.CONFIRMATION);
         applicaStileDialogo(dialogo);
@@ -407,6 +407,24 @@ public class MainViewController implements Initializable {
         dialogo.setHeaderText("Sono presenti modifiche all'archivio non ancora salvate su file.");
         dialogo.setContentText("Vuoi salvare le modifiche prima di proseguire?");
         dialogo.getButtonTypes().setAll(btnSalva, btnScarta, btnAnnulla);
+
+        ButtonBar buttonBar = (ButtonBar) dialogo.getDialogPane().lookup(".button-bar");
+        if (buttonBar != null) {
+            buttonBar.setButtonOrder(ButtonBar.BUTTON_ORDER_NONE);
+        }
+
+        Node nodeSalva = dialogo.getDialogPane().lookupButton(btnSalva);
+        if (nodeSalva != null) {
+            nodeSalva.getStyleClass().add("btn-dialog-blu");
+        }
+        Node nodeScarta = dialogo.getDialogPane().lookupButton(btnScarta);
+        if (nodeScarta != null) {
+            nodeScarta.getStyleClass().add("btn-dialog-rosso");
+        }
+        Node nodeAnnulla = dialogo.getDialogPane().lookupButton(btnAnnulla);
+        if (nodeAnnulla != null) {
+            nodeAnnulla.getStyleClass().add("btn-dialog-giallo");
+        }
 
         Optional<ButtonType> scelta = dialogo.showAndWait();
         if (!scelta.isPresent() || scelta.get() == btnAnnulla) {
