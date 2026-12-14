@@ -2,4 +2,5 @@ target/
 latex/
 *.class
 *.dat
+*.obj
 nbproject/private/
