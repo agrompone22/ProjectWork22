@@ -9,8 +9,8 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <HBox spacing="12.0" styleClass="section-pane"
@@ -22,7 +22,7 @@
     </padding>
 
     <!-- Colonna sinistra: Dati aula -->
-    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="295.0" minWidth="250.0" styleClass="side-scroll">
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="305.0" minWidth="270.0" styleClass="side-scroll">
         <content>
             <VBox spacing="10.0" styleClass="booking-card">
                 <VBox spacing="2.0">
@@ -60,13 +60,25 @@
 
                 <Separator styleClass="neon-separator"/>
 
-                <VBox spacing="8.0">
+                <VBox spacing="7.0">
                     <Button text="Aggiungi aula" onAction="#handleAggiungiAula"
-                            maxWidth="1.7976931348623157E308" styleClass="btn-neon-cta"/>
+                            maxWidth="1.7976931348623157E308" graphicTextGap="6.0" styleClass="btn-neon-cta">
+                        <graphic>
+                            <Region minWidth="12.0" prefWidth="12.0" maxWidth="12.0"
+                                    minHeight="12.0" prefHeight="12.0" maxHeight="12.0"
+                                    styleClass="svg-icon, icon-on-primary, icon-plus"/>
+                        </graphic>
+                    </Button>
                     <Button text="Modifica selezionata" onAction="#handleModificaAula"
                             maxWidth="1.7976931348623157E308" styleClass="btn-secondary"/>
                     <Button text="Elimina selezionata" onAction="#handleEliminaAula"
-                            maxWidth="1.7976931348623157E308" styleClass="btn-danger"/>
+                            maxWidth="1.7976931348623157E308" graphicTextGap="6.0" styleClass="btn-danger">
+                        <graphic>
+                            <Region minWidth="12.0" prefWidth="12.0" maxWidth="12.0"
+                                    minHeight="12.0" prefHeight="12.0" maxHeight="12.0"
+                                    styleClass="svg-icon, icon-on-danger, icon-trash"/>
+                        </graphic>
+                    </Button>
                     <Button text="Pulisci campi" onAction="#handlePulisciCampiAula"
                             maxWidth="1.7976931348623157E308" styleClass="btn-ghost"/>
                 </VBox>
@@ -76,17 +88,23 @@
 
     <!-- Colonna destra: Ricerca ed elenco aule -->
     <VBox spacing="10.0" HBox.hgrow="ALWAYS">
-        <FlowPane hgap="8.0" vgap="8.0" alignment="CENTER_LEFT" styleClass="toolbar-card">
-            <Label text="Cerca:" styleClass="section-label"/>
-            <TextField fx:id="txtFiltroCodiceAula" promptText="Codice" prefWidth="95.0"/>
-            <TextField fx:id="txtFiltroNomeAula" promptText="Nome" prefWidth="130.0"/>
-            <TextField fx:id="txtFiltroEdificioAula" promptText="Edificio" prefWidth="120.0"/>
-            <TextField fx:id="txtFiltroCapienzaAula" promptText="Capienza min" prefWidth="105.0"/>
-            <Button text="Cerca" onAction="#handleCercaAule" styleClass="btn-secondary"/>
-            <Button text="Reset" onAction="#handleResetFiltroAule" styleClass="btn-ghost"/>
-            <Label text="Ordina per:" styleClass="section-label"/>
-            <ComboBox fx:id="cmbOrdineAule" onAction="#handleCambiaOrdineAule" prefWidth="155.0"/>
-        </FlowPane>
+        <VBox spacing="7.0" styleClass="toolbar-card">
+            <HBox spacing="7.0" alignment="CENTER_LEFT">
+                <Label text="Cerca:" minWidth="-Infinity" styleClass="section-label"/>
+                <TextField fx:id="txtFiltroCodiceAula" promptText="Codice" minWidth="70.0" prefWidth="88.0" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtFiltroNomeAula" promptText="Nome" minWidth="95.0" prefWidth="125.0" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtFiltroEdificioAula" promptText="Edificio" minWidth="90.0" prefWidth="115.0" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtFiltroCapienzaAula" promptText="Cap. min" minWidth="75.0" prefWidth="90.0" HBox.hgrow="ALWAYS"/>
+                <Button text="Cerca" minWidth="-Infinity" onAction="#handleCercaAule" styleClass="btn-secondary"/>
+                <Button text="Reset" minWidth="-Infinity" onAction="#handleResetFiltroAule" styleClass="btn-ghost"/>
+            </HBox>
+            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                <Label text="Ordina per:" minWidth="-Infinity" styleClass="section-label"/>
+                <ComboBox fx:id="cmbOrdineAule" onAction="#handleCambiaOrdineAule" prefWidth="165.0"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblConteggioAule" text="0 aule" minWidth="-Infinity" styleClass="results-counter"/>
+            </HBox>
+        </VBox>
 
         <TableView fx:id="tabellaAule" VBox.vgrow="ALWAYS">
             <columnResizePolicy>

@@ -1,34 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 
-<BorderPane prefHeight="660.0" prefWidth="1080.0"
-            xmlns="http://javafx.com/javafx/8"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="it.unisa.diem.oop.progetto.gui.MainViewController">
+<StackPane fx:id="rootPane" prefHeight="690.0" prefWidth="1140.0" styleClass="app-shell"
+           xmlns="http://javafx.com/javafx/8"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="it.unisa.diem.oop.progetto.gui.MainViewController">
 
-    <top>
-        <fx:include fx:id="archivio" source="ArchivioView.fxml"/>
-    </top>
+    <BorderPane>
+        <top>
+            <fx:include fx:id="archivio" source="ArchivioView.fxml"/>
+        </top>
 
-    <center>
-        <TabPane fx:id="tabPanePrincipale" tabClosingPolicy="UNAVAILABLE">
+        <center>
+            <TabPane fx:id="tabPanePrincipale" tabClosingPolicy="UNAVAILABLE">
 
-            <Tab fx:id="tabPrenotazioni" text="Gestione prenotazioni">
-                <fx:include fx:id="prenotazioni" source="PrenotazioniView.fxml"/>
-            </Tab>
+                <Tab fx:id="tabPrenotazioni" text="Gestione prenotazioni">
+                    <graphic>
+                        <Region minWidth="13.0" prefWidth="13.0" maxWidth="13.0"
+                                minHeight="13.0" prefHeight="13.0" maxHeight="13.0"
+                                styleClass="svg-icon, tab-svg, icon-calendar"/>
+                    </graphic>
+                    <content>
+                        <fx:include fx:id="prenotazioni" source="PrenotazioniView.fxml"/>
+                    </content>
+                </Tab>
 
-            <Tab text="Gestione aule">
-                <fx:include fx:id="aule" source="AuleView.fxml"/>
-            </Tab>
+                <Tab fx:id="tabAule" text="Gestione aule">
+                    <graphic>
+                        <Region minWidth="13.0" prefWidth="13.0" maxWidth="13.0"
+                                minHeight="13.0" prefHeight="13.0" maxHeight="13.0"
+                                styleClass="svg-icon, tab-svg, icon-building"/>
+                    </graphic>
+                    <content>
+                        <fx:include fx:id="aule" source="AuleView.fxml"/>
+                    </content>
+                </Tab>
 
-            <Tab text="Gestione docenti">
-                <fx:include fx:id="docenti" source="DocentiView.fxml"/>
-            </Tab>
+                <Tab fx:id="tabDocenti" text="Gestione docenti">
+                    <graphic>
+                        <Region minWidth="13.0" prefWidth="13.0" maxWidth="13.0"
+                                minHeight="13.0" prefHeight="13.0" maxHeight="13.0"
+                                styleClass="svg-icon, tab-svg, icon-users"/>
+                    </graphic>
+                    <content>
+                        <fx:include fx:id="docenti" source="DocentiView.fxml"/>
+                    </content>
+                </Tab>
 
-        </TabPane>
-    </center>
+            </TabPane>
+        </center>
+    </BorderPane>
 
-</BorderPane>
+    <!-- Notifica Toast non bloccante in basso a destra -->
+    <HBox fx:id="toastBox" spacing="8.0" alignment="CENTER_LEFT"
+          maxWidth="-Infinity" maxHeight="-Infinity"
+          StackPane.alignment="BOTTOM_RIGHT"
+          mouseTransparent="true" visible="false" managed="false"
+          styleClass="app-toast">
+        <StackPane.margin>
+            <Insets right="22.0" bottom="22.0"/>
+        </StackPane.margin>
+        <Region minWidth="14.0" prefWidth="14.0" maxWidth="14.0"
+                minHeight="11.0" prefHeight="11.0" maxHeight="11.0"
+                styleClass="svg-icon, app-toast-icon, icon-check"/>
+        <Label fx:id="lblToastMessaggio" text="" styleClass="app-toast-text"/>
+    </HBox>
+
+</StackPane>

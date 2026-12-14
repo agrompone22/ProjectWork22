@@ -10,11 +10,16 @@ import it.unisa.diem.oop.progetto.model.Prenotazione;
 import it.unisa.diem.oop.progetto.model.TipoAttivita;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -25,10 +30,14 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
@@ -42,103 +51,68 @@ import javafx.util.StringConverter;
 
 /**
  * @class PrenotazioniController
- * @brief Gestisce l'interfaccia grafica relativa alle prenotazioni (RF3.0-RF3.9).
- *
- * @details Consente all'operatore di inserire prenotazioni singole
- * o ricorrenti, ricercare le aule disponibili, visualizzare e filtrare
- * le prenotazioni registrate ed eliminare singole occorrenze o serie future.
- *
- * Il controller delega la logica applicativa al servizio GestorePrenotazioni
- * attraverso il MainViewController, mantenendo separata la gestione
- * dell'interfaccia grafica dalla logica di dominio.
- *
- * @note I componenti grafici sono associati alla vista PrenotazioniView.fxml.
- * @note Le operazioni applicative richiedono un gestore disponibile.
+ * @brief Gestisce inserimento singolo/periodico, ricerca aule libere, filtro ed eliminazione delle prenotazioni (RF3.0-RF3.9).
  *
  * @author Gruppo 22
  */
 public class PrenotazioniController implements Initializable {
 
-    /** @brief Formato alternativo per l'inserimento delle date senza zeri iniziali. */
+    private enum FiltroRapido {
+        TUTTE,
+        OGGI,
+        RICORRENTI
+    }
+
+    private static final String STILE_SEG_ATTIVO = "seg-btn-active";
+    private static final String STILE_SLOT_IDLE = "slot-status-idle";
+    private static final String STILE_SLOT_FREE = "slot-status-free";
+    private static final String STILE_SLOT_BUSY = "slot-status-busy";
+    private static final String STILE_SLOT_WARN = "slot-status-warn";
     private static final DateTimeFormatter FORMATO_INPUT_FLESSIBILE = DateTimeFormatter.ofPattern("d/M/yyyy");
 
-    /** @brief Riferimento al controller principale dell'applicazione. */
     private MainViewController mainController;
+    private FiltroRapido filtroRapidoCorrente = FiltroRapido.TUTTE;
 
-    /** @brief Selettore dell'aula utilizzata per filtrare le prenotazioni. */
+    @FXML private Button btnQuickTutte;
+    @FXML private Button btnQuickOggi;
+    @FXML private Button btnQuickRicorrenti;
+    @FXML private TextField txtCercaPrenotazione;
+    @FXML private Label lblRiepilogoOre;
+    @FXML private Label lblConteggioTabella;
+
     @FXML private ComboBox<Aula> cmbFiltroAula;
-
-    /** @brief Selettore del docente utilizzato per filtrare le prenotazioni. */
     @FXML private ComboBox<Docente> cmbFiltroDocente;
 
-    /** @brief Selettore dell'aula da associare alla nuova prenotazione. */
     @FXML private ComboBox<Aula> cmbAulaPren;
-
-    /** @brief Selettore del docente responsabile della nuova prenotazione. */
     @FXML private ComboBox<Docente> cmbDocentePren;
-
-    /** @brief Selettore della tipologia di attivita'. */
     @FXML private ComboBox<TipoAttivita> cmbTipoAttivita;
-
-    /** @brief Campo contenente la denominazione dell'attivita'. */
     @FXML private TextField txtDenominazionePren;
-
-    /** @brief Selettore della data di inizio della prenotazione. */
     @FXML private DatePicker dpDataPren;
-
-    /** @brief Campo contenente l'ora di inizio della prenotazione. */
     @FXML private TextField txtOraInizio;
-
-    /** @brief Campo contenente l'ora di fine della prenotazione. */
     @FXML private TextField txtOraFine;
-
-    /** @brief Casella di selezione per abilitare la ricorrenza settimanale. */
+    @FXML private HBox boxStatoSlot;
+    @FXML private Label lblStatoSlot;
     @FXML private CheckBox chkRicorrente;
-
-    /** @brief Selettore della data di termine della ricorrenza. */
+    @FXML private VBox boxDataFineRicorrenza;
     @FXML private DatePicker dpFineRicorrenza;
 
-    /** @brief Etichetta riepilogativa della prenotazione selezionata. */
     @FXML private Label lblSelezionePren;
-
-    /** @brief Data di partenza per l'eliminazione delle occorrenze future. */
     @FXML private DatePicker dpDataEliminaSerie;
 
-    /** @brief Tabella contenente le prenotazioni visualizzate. */
     @FXML private TableView<Prenotazione> tabellaPrenotazioni;
-
-    /** @brief Colonna relativa alla data della prenotazione. */
     @FXML private TableColumn<Prenotazione, String> colDataPren;
-
-    /** @brief Colonna relativa alla fascia oraria della prenotazione. */
     @FXML private TableColumn<Prenotazione, String> colOraPren;
-
-    /** @brief Colonna relativa al codice dell'aula prenotata. */
     @FXML private TableColumn<Prenotazione, String> colAulaPren;
-
-    /** @brief Colonna relativa al docente responsabile. */
     @FXML private TableColumn<Prenotazione, String> colDocentePren;
-
-    /** @brief Colonna relativa alla tipologia di attivita'. */
     @FXML private TableColumn<Prenotazione, String> colTipoPren;
-
-    /** @brief Colonna relativa alla denominazione dell'attivita'. */
     @FXML private TableColumn<Prenotazione, String> colDenomPren;
-
-    /** @brief Colonna relativa alla data di fine ricorrenza. */
     @FXML private TableColumn<Prenotazione, String> colRicPren;
 
     /**
-     * @brief Inizializza la vista relativa alle prenotazioni.
-     *
-     * @details Configura il formato delle date, le colonne della tabella,
-     * i controlli della ricorrenza e i selettori delle entita'.
+     * @brief Inizializza la vista prenotazioni configurando formato date, tabella, ricorrenza e ComboBox.
      *
      * @param url percorso utilizzato per risolvere i percorsi relativi dell'oggetto radice
-     * @param rb risorse utilizzate per localizzare l'oggetto radice
-     * @pre I componenti FXML necessari devono essere stati inizializzati.
-     * @post La vista e' configurata per la gestione delle prenotazioni.
-     * @note Il metodo viene invocato automaticamente dal FXMLLoader.
+     * @param rb  risorse utilizzate per localizzare l'oggetto radice
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -146,27 +120,21 @@ public class PrenotazioniController implements Initializable {
         configuraTabellaPrenotazioni();
         configuraControlliDataERicorrenza();
         configuraComboBox();
+        configuraRicercaERadarLive();
     }
 
     /**
      * @brief Collega questo sotto-controller al controller principale.
      *
-     * @param mainController istanza di MainViewController da associare
-     * @post Il riferimento al controller principale viene aggiornato.
-     * @note Il riferimento deve essere disponibile per eseguire
-     * le operazioni applicative.
+     * @param mainController istanza di MainViewController
      */
     public void setMainController(MainViewController mainController) {
         this.mainController = mainController;
+        aggiornaStatoDisponibilitaLive();
     }
 
     /**
-     * @brief Applica il formato data italiano ai DatePicker della vista.
-     *
-     * @details Configura il selettore della data di prenotazione,
-     * della fine ricorrenza e della cancellazione delle serie.
-     *
-     * @post I DatePicker presenti utilizzano il convertitore italiano.
+     * @brief Applica il formato data italiano (gg/mm/aaaa) a tutti i DatePicker della vista.
      */
     private void configuraFormatoDateItaliano() {
         applicaConvertitoreItaliano(dpDataPren);
@@ -175,42 +143,20 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Configura un DatePicker per accettare e formattare date italiane.
-     *
-     * @details Supporta il formato dd/MM/yyyy e, in alternativa,
-     * il formato d/M/yyyy per l'inserimento senza zeri iniziali.
+     * @brief Configura un singolo DatePicker per accettare e formattare date in formato italiano.
      *
      * @param datePicker controllo DatePicker da configurare
-     * @post Se il controllo non e' nullo, gli viene associato
-     * un convertitore di date.
-     * @note Se il parametro e' nullo, non viene eseguita alcuna operazione.
      */
     private void applicaConvertitoreItaliano(DatePicker datePicker) {
         if (datePicker == null) {
             return;
         }
         datePicker.setConverter(new StringConverter<LocalDate>() {
-
-            /**
-             * @brief Converte una data nella sua rappresentazione testuale.
-             *
-             * @param date data da convertire
-             * @return data nel formato dd/MM/yyyy oppure stringa vuota
-             * se il parametro e' nullo
-             */
             @Override
             public String toString(LocalDate date) {
                 return (date != null) ? date.format(Prenotazione.FORMATO_DATA_IT) : "";
             }
 
-            /**
-             * @brief Converte una stringa in un oggetto LocalDate.
-             *
-             * @param string rappresentazione testuale della data
-             * @return data convertita oppure null se il testo e' nullo o vuoto
-             * @throws DateTimeParseException se il testo non puo' essere
-             * interpretato secondo i formati supportati
-             */
             @Override
             public LocalDate fromString(String string) {
                 if (string == null || string.trim().isEmpty()) {
@@ -227,9 +173,9 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Formatta una data secondo lo standard italiano dd/MM/yyyy.
+     * @brief Formatta una data secondo lo standard italiano gg/mm/aaaa.
      *
-     * @param data data da formattare, eventualmente nulla
+     * @param data data da formattare
      * @return data formattata oppure "-" se nulla
      */
     private String formattaData(LocalDate data) {
@@ -237,17 +183,7 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Configura le date iniziali e i controlli della ricorrenza.
-     *
-     * @details Imposta la data corrente nei selettori previsti.
-     * Associa inoltre un listener alla casella della ricorrenza
-     * per abilitare o disabilitare il relativo DatePicker.
-     *
-     * @post La data della prenotazione, se non impostata, coincide con oggi.
-     * @post La data iniziale di cancellazione delle serie coincide con oggi.
-     * @post Il campo di fine ricorrenza e' abilitato soltanto quando
-     * la ricorrenza e' selezionata, se entrambi i controlli sono presenti.
-     * @note Deselezionando la ricorrenza viene cancellata la data di fine.
+     * @brief Inizializza i valori predefiniti dei DatePicker e il vincolo di attivazione della fine ricorrenza.
      */
     private void configuraControlliDataERicorrenza() {
         if (dpDataPren != null && dpDataPren.getValue() == null) {
@@ -257,9 +193,18 @@ public class PrenotazioniController implements Initializable {
             dpDataEliminaSerie.setValue(LocalDate.now());
         }
         if (dpFineRicorrenza != null && chkRicorrente != null) {
-            dpFineRicorrenza.setDisable(!chkRicorrente.isSelected());
+            boolean attiva = chkRicorrente.isSelected();
+            dpFineRicorrenza.setDisable(!attiva);
+            if (boxDataFineRicorrenza != null) {
+                boxDataFineRicorrenza.setVisible(attiva);
+                boxDataFineRicorrenza.setManaged(attiva);
+            }
             chkRicorrente.selectedProperty().addListener((obs, oldVal, selezionato) -> {
                 dpFineRicorrenza.setDisable(!selezionato);
+                if (boxDataFineRicorrenza != null) {
+                    boxDataFineRicorrenza.setVisible(selezionato);
+                    boxDataFineRicorrenza.setManaged(selezionato);
+                }
                 if (!selezionato) {
                     dpFineRicorrenza.setValue(null);
                 }
@@ -268,30 +213,70 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Configura le colonne, il ridimensionamento e la selezione della tabella prenotazioni.
-     *
-     * @details Imposta il ridimensionamento vincolato delle colonne,
-     * associa le proprieta' delle prenotazioni alle colonne della tabella,
-     * configura le celle personalizzate e registra un listener per
-     * aggiornare il riepilogo della selezione.
-     *
-     * @pre La tabella e le relative colonne devono essere inizializzate.
-     * @post Le colonne visualizzano i dati delle prenotazioni.
-     * @post La selezione di una riga aggiorna il relativo riepilogo,
-     * se il componente grafico e' presente.
-     * @note Per una prenotazione ricorrente viene proposta una data
-     * di cancellazione non precedente alla data odierna.
+     * @brief Configura colonne, badge stilizzati e listener di selezione della tabella prenotazioni.
      */
     private void configuraTabellaPrenotazioni() {
-        tabellaPrenotazioni.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tabellaPrenotazioni.setPlaceholder(UiIcons.creaEmptyState(
+                "icon-calendar",
+                "Nessuna prenotazione trovata",
+                "Compila il modulo a sinistra per inserire una prenotazione o modifica i filtri."
+        ));
 
-        Label placeholder = new Label("Nessuna prenotazione presente nell'archivio.");
-        placeholder.getStyleClass().add("placeholder-label");
-        tabellaPrenotazioni.setPlaceholder(placeholder);
+        tabellaPrenotazioni.setRowFactory(tv -> {
+            TableRow<Prenotazione> row = new TableRow<>();
+            ContextMenu menu = new ContextMenu();
+
+            MenuItem itemUsaModello = new MenuItem("Usa come modello nel modulo");
+            itemUsaModello.setOnAction(e -> {
+                if (!row.isEmpty()) {
+                    compilaModuloDaPrenotazione(row.getItem());
+                }
+            });
+
+            MenuItem itemFiltraAula = new MenuItem("Filtra per questa aula");
+            itemFiltraAula.setOnAction(e -> {
+                if (!row.isEmpty() && row.getItem() != null) {
+                    applicaFiltroAula(row.getItem().getAula());
+                }
+            });
+
+            MenuItem itemFiltraDocente = new MenuItem("Filtra per questo docente");
+            itemFiltraDocente.setOnAction(e -> {
+                if (!row.isEmpty() && row.getItem() != null) {
+                    applicaFiltroDocente(row.getItem().getDocente());
+                }
+            });
+
+            MenuItem itemElimina = new MenuItem("Elimina prenotazione selezionata");
+            itemElimina.setOnAction(e -> {
+                if (!row.isEmpty()) {
+                    tabellaPrenotazioni.getSelectionModel().select(row.getItem());
+                    handleEliminaPrenotazioneSingola();
+                }
+            });
+
+            menu.getItems().addAll(
+                    itemUsaModello,
+                    itemFiltraAula,
+                    itemFiltraDocente,
+                    new SeparatorMenuItem(),
+                    itemElimina
+            );
+            row.contextMenuProperty().bind(
+                    Bindings.when(row.emptyProperty()).then((ContextMenu) null).otherwise(menu)
+            );
+            row.setOnMouseClicked(evento -> {
+                if (evento.getClickCount() == 2 && !row.isEmpty()) {
+                    compilaModuloDaPrenotazione(row.getItem());
+                }
+            });
+            return row;
+        });
 
         colDataPren.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue() != null && c.getValue().getData() != null
                         ? c.getValue().getData().format(Prenotazione.FORMATO_DATA_IT) : ""));
+        colDataPren.setCellFactory(col -> creaCellaBadge("cell-mono", Pos.CENTER_LEFT));
 
         colOraPren.setCellValueFactory(c -> {
             Prenotazione p = c.getValue();
@@ -300,29 +285,18 @@ public class PrenotazioniController implements Initializable {
             }
             return new SimpleStringProperty(p.getOraInizio() + " - " + p.getOraFine());
         });
+        colOraPren.setCellFactory(col -> creaCellaBadge("cell-mono", Pos.CENTER_LEFT));
 
         colAulaPren.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue() != null && c.getValue().getAula() != null ? c.getValue().getAula().getCodice() : ""));
-        colAulaPren.setCellFactory(col -> creaCellaBadge("cell-room-tag", Pos.CENTER));
+        colAulaPren.setCellFactory(col -> creaCellaBadge("cell-room-tag", Pos.CENTER_LEFT));
 
         colTipoPren.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue() != null && c.getValue().getTipoAttivita() != null
                         ? c.getValue().getTipoAttivita().name() : ""));
         colTipoPren.setCellFactory(col -> new TableCell<Prenotazione, String>() {
-
-            /** @brief Etichetta grafica associata alla tipologia di attivita'. */
             private final Label chip = new Label();
 
-            /**
-             * @brief Aggiorna la rappresentazione grafica della tipologia.
-             *
-             * @param tipo nome della tipologia di attivita'
-             * @param empty indica se la cella e' vuota
-             * @post La cella mostra il badge corrispondente alla tipologia,
-             * oppure viene svuotata se il contenuto non e' disponibile.
-             * @note Gli stili precedenti vengono rimossi per evitare
-             * incoerenze dovute al riutilizzo delle celle JavaFX.
-             */
             @Override
             protected void updateItem(String tipo, boolean empty) {
                 super.updateItem(tipo, empty);
@@ -334,7 +308,7 @@ public class PrenotazioniController implements Initializable {
                 chip.setText(tipo);
                 chip.getStyleClass().removeAll("chip-lezione", "chip-esame", "chip-seminario", "chip-altro");
                 chip.getStyleClass().add(classeStilePerTipo(tipo));
-                setAlignment(Pos.CENTER);
+                setAlignment(Pos.CENTER_LEFT);
                 setGraphic(chip);
                 setText(null);
             }
@@ -343,6 +317,7 @@ public class PrenotazioniController implements Initializable {
         colDenomPren.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue() != null && c.getValue().getDenominazione() != null
                         ? c.getValue().getDenominazione() : ""));
+        colDenomPren.setCellFactory(col -> creaCellaBadge("cell-primary-text", Pos.CENTER_LEFT));
 
         colDocentePren.setCellValueFactory(c -> {
             Prenotazione p = c.getValue();
@@ -353,13 +328,48 @@ public class PrenotazioniController implements Initializable {
                     p.getDocente().getCognome() + " " + p.getDocente().getNome()
             );
         });
+        colDocentePren.setCellFactory(col -> new TableCell<Prenotazione, String>() {
+            @Override
+            protected void updateItem(String nomeDocente, boolean empty) {
+                super.updateItem(nomeDocente, empty);
+                if (empty || getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                Prenotazione p = getTableView().getItems().get(getIndex());
+                setAlignment(Pos.CENTER_LEFT);
+                setGraphic(UiIcons.creaCellaDocenteConAvatar(p != null ? p.getDocente() : null, nomeDocente));
+                setText(null);
+            }
+        });
 
         colRicPren.setCellValueFactory(c -> {
             Prenotazione p = c.getValue();
             if (p == null || !p.isRicorrente() || p.getDataFineRicorrenza() == null) {
-                return new SimpleStringProperty("-");
+                return new SimpleStringProperty("");
             }
             return new SimpleStringProperty(p.getDataFineRicorrenza().format(Prenotazione.FORMATO_DATA_IT));
+        });
+        colRicPren.setCellFactory(col -> new TableCell<Prenotazione, String>() {
+            @Override
+            protected void updateItem(String dataRic, boolean empty) {
+                super.updateItem(dataRic, empty);
+                if (empty || getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                setAlignment(Pos.CENTER_LEFT);
+                if (dataRic == null || dataRic.isEmpty()) {
+                    Label dash = new Label("\u2014");
+                    dash.getStyleClass().add("cell-muted-text");
+                    setGraphic(dash);
+                } else {
+                    setGraphic(UiIcons.creaBadgeRicorrenza(dataRic));
+                }
+                setText(null);
+            }
         });
 
         tabellaPrenotazioni.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, sel) -> {
@@ -379,30 +389,16 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Crea una cella personalizzata contenente un badge CSS.
+     * @brief Crea una cella personalizzata con etichetta badge CSS per la tabella prenotazioni.
      *
-     * @param styleClass classe CSS da applicare al badge
+     * @param styleClass   classe CSS da applicare al badge
      * @param allineamento allineamento della cella
-     * @pre styleClass != null
-     * @pre allineamento != null
-     * @return nuova istanza di TableCell configurata
-     * @note La cella viene utilizzata per rappresentare graficamente
-     * un valore testuale nella tabella delle prenotazioni.
+     * @return istanza di TableCell configurata
      */
     private TableCell<Prenotazione, String> creaCellaBadge(final String styleClass, final Pos allineamento) {
         return new TableCell<Prenotazione, String>() {
-
-            /** @brief Etichetta contenente il valore visualizzato nel badge. */
             private final Label lbl = new Label();
 
-            /**
-             * @brief Aggiorna il contenuto grafico del badge.
-             *
-             * @param valore valore testuale da visualizzare
-             * @param empty indica se la cella e' vuota
-             * @post La cella mostra il valore con lo stile e l'allineamento
-             * specificati, oppure viene svuotata.
-             */
             @Override
             protected void updateItem(String valore, boolean empty) {
                 super.updateItem(valore, empty);
@@ -423,15 +419,10 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Restituisce la classe CSS associata alla tipologia di attivita'.
+     * @brief Restituisce la classe CSS associata alla tipologia di attività.
      *
-     * @details Il confronto non distingue tra maiuscole e minuscole.
-     * Per ESAME, SEMINARIO e ALTRO vengono restituiti gli stili specifici.
-     *
-     * @param tipo nome della tipologia di attivita'
-     * @return nome della classe CSS da applicare al badge
-     * @note Per LEZIONE, valori nulli o non riconosciuti viene restituito
-     * lo stile predefinito chip-lezione.
+     * @param tipo nome della tipologia di attività
+     * @return nome della classe CSS del chip
      */
     static String classeStilePerTipo(String tipo) {
         if ("ESAME".equalsIgnoreCase(tipo)) {
@@ -447,43 +438,18 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Configura i ComboBox delle aule, dei docenti e delle attivita'.
-     *
-     * @details Associa convertitori testuali agli oggetti Aula e Docente
-     * affinche' siano visualizzati in forma leggibile dall'operatore.
-     *
-     * @pre I ComboBox devono essere stati inizializzati.
-     * @post Il selettore delle attivita' contiene tutti i valori di TipoAttivita.
-     * @post La tipologia inizialmente selezionata e' LEZIONE.
-     * @post I selettori delle aule e dei docenti utilizzano
-     * i rispettivi convertitori testuali.
+     * @brief Configura i convertitori testuali e i valori iniziali dei ComboBox di aula, docente e attività.
      */
     private void configuraComboBox() {
         cmbTipoAttivita.setItems(FXCollections.observableArrayList(TipoAttivita.values()));
         cmbTipoAttivita.setValue(TipoAttivita.LEZIONE);
 
         StringConverter<Aula> aulaConverter = new StringConverter<Aula>() {
-
-            /**
-             * @brief Produce la rappresentazione testuale di un'aula.
-             *
-             * @param a aula da rappresentare
-             * @return stringa contenente codice, nome e capienza,
-             * oppure stringa vuota se l'aula e' nulla
-             */
             @Override
             public String toString(Aula a) {
                 return a == null ? "" : a.getCodice() + " - " + a.getNome() + " (" + a.getCapienza() + " posti)";
             }
 
-            /**
-             * @brief Definisce la conversione inversa da testo ad Aula.
-             *
-             * @param s rappresentazione testuale dell'aula
-             * @return sempre null
-             * @note La conversione inversa non e' implementata:
-             * le aule vengono selezionate tra gli oggetti disponibili.
-             */
             @Override
             public Aula fromString(String s) {
                 return null;
@@ -493,27 +459,11 @@ public class PrenotazioniController implements Initializable {
         cmbFiltroAula.setConverter(aulaConverter);
 
         StringConverter<Docente> docenteConverter = new StringConverter<Docente>() {
-
-            /**
-             * @brief Produce la rappresentazione testuale di un docente.
-             *
-             * @param d docente da rappresentare
-             * @return stringa contenente cognome, nome ed e-mail,
-             * oppure stringa vuota se il docente e' nullo
-             */
             @Override
             public String toString(Docente d) {
                 return d == null ? "" : d.getCognome() + " " + d.getNome() + " (" + d.getEmail() + ")";
             }
 
-            /**
-             * @brief Definisce la conversione inversa da testo a Docente.
-             *
-             * @param s rappresentazione testuale del docente
-             * @return sempre null
-             * @note La conversione inversa non e' implementata:
-             * i docenti vengono selezionati tra gli oggetti disponibili.
-             */
             @Override
             public Docente fromString(String s) {
                 return null;
@@ -524,33 +474,17 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Aggiorna la tabella delle prenotazioni e i selettori.
+     * @brief Aggiorna tabella prenotazioni e selettori preservando le selezioni correnti nei ComboBox.
      *
-     * @details Sostituisce i contenuti della tabella e dei ComboBox
-     * con gli elenchi aggiornati, tentando di preservare le selezioni
-     * precedentemente effettuate dall'operatore.
-     *
-     * @param aule elenco aggiornato delle aule
-     * @param docenti elenco aggiornato dei docenti
+     * @param aule         elenco aggiornato delle aule
+     * @param docenti      elenco aggiornato dei docenti
      * @param prenotazioni elenco aggiornato delle prenotazioni
-     * @pre aule != null
-     * @pre docenti != null
-     * @pre prenotazioni != null
-     * @pre I componenti grafici devono essere inizializzati.
-     * @post La tabella visualizza le prenotazioni ricevute.
-     * @post I ComboBox contengono gli elenchi aggiornati.
-     * @post Le selezioni precedenti sono mantenute se ancora presenti
-     * nei rispettivi elenchi, altrimenti vengono annullate.
-     * @note Le liste ricevute non vengono modificate dal metodo.
      */
     public void aggiornaPrenotazioni(List<Aula> aule, List<Docente> docenti, List<Prenotazione> prenotazioni) {
         Aula aulaSelezionataPren = cmbAulaPren.getValue();
         Aula aulaSelezionataFiltro = cmbFiltroAula.getValue();
         Docente docenteSelezionatoPren = cmbDocentePren.getValue();
         Docente docenteSelezionatoFiltro = cmbFiltroDocente.getValue();
-
-        tabellaPrenotazioni.setItems(FXCollections.observableArrayList(prenotazioni));
-        tabellaPrenotazioni.refresh();
 
         cmbAulaPren.setItems(FXCollections.observableArrayList(aule));
         cmbFiltroAula.setItems(FXCollections.observableArrayList(aule));
@@ -561,47 +495,449 @@ public class PrenotazioniController implements Initializable {
         cmbFiltroAula.setValue(aule.contains(aulaSelezionataFiltro) ? aulaSelezionataFiltro : null);
         cmbDocentePren.setValue(docenti.contains(docenteSelezionatoPren) ? docenteSelezionatoPren : null);
         cmbFiltroDocente.setValue(docenti.contains(docenteSelezionatoFiltro) ? docenteSelezionatoFiltro : null);
+
+        List<Prenotazione> filtrate = filtraListaLocale(prenotazioni);
+        tabellaPrenotazioni.setItems(FXCollections.observableArrayList(filtrate));
+        tabellaPrenotazioni.refresh();
+        aggiornaConteggioTabella(filtrate);
+        aggiornaStatoDisponibilitaLive();
     }
 
     /**
-     * @brief Applica direttamente il filtro delle prenotazioni per docente.
+     * @brief Imposta ed esegue direttamente il filtro della tabella prenotazioni per uno specifico docente.
      *
-     * @details Azzera il filtro relativo all'aula e imposta
-     * il docente ricevuto come criterio di ricerca.
-     *
-     * @param docente docente su cui filtrare, oppure null per tutti i docenti
-     * @pre I selettori devono essere stati inizializzati.
-     * @post Il filtro dell'aula viene azzerato.
-     * @post Il filtro del docente assume il valore ricevuto.
-     * @post Se il gestore e' disponibile, la tabella visualizza
-     * le prenotazioni corrispondenti al filtro.
-     * @note Il metodo non modifica le prenotazioni registrate.
+     * @param docente docente su cui filtrare le prenotazioni
      */
     public void applicaFiltroDocente(Docente docente) {
         cmbFiltroAula.setValue(null);
         cmbFiltroDocente.setValue(docente);
-        if (mainController != null && mainController.getGestore() != null) {
-            List<Prenotazione> filtrate = mainController.getGestore().filtraPrenotazioni(null, docente);
-            tabellaPrenotazioni.setItems(FXCollections.observableArrayList(filtrate));
-            tabellaPrenotazioni.refresh();
+        impostaFiltroRapido(FiltroRapido.TUTTE, false);
+        applicaFiltriCombinati(false);
+    }
+
+    /**
+     * @brief Imposta ed esegue direttamente il filtro della tabella prenotazioni per una specifica aula.
+     *
+     * @param aula aula su cui filtrare le prenotazioni
+     */
+    public void applicaFiltroAula(Aula aula) {
+        cmbFiltroAula.setValue(aula);
+        cmbFiltroDocente.setValue(null);
+        impostaFiltroRapido(FiltroRapido.TUTTE, false);
+        applicaFiltriCombinati(false);
+    }
+
+    /**
+     * @brief Preseleziona l'aula indicata nel modulo di nuova prenotazione e verifica subito gli slot.
+     *
+     * @param aula aula da preselezionare
+     */
+    public void preselezionaAulaPerNuova(Aula aula) {
+        if (cmbAulaPren != null) {
+            cmbAulaPren.setValue(aula);
+        }
+        aggiornaStatoDisponibilitaLive();
+        if (mainController != null && aula != null) {
+            mainController.mostraToast("Aula " + aula.getCodice() + " selezionata nel modulo");
         }
     }
 
     /**
-     * @brief Legge e converte la data contenuta in un DatePicker.
+     * @brief Preseleziona il docente indicato nel modulo di nuova prenotazione.
      *
-     * @details Legge il testo inserito direttamente dall'operatore
-     * e lo converte mediante il convertitore associato al controllo.
+     * @param docente docente da preselezionare
+     */
+    public void preselezionaDocentePerNuova(Docente docente) {
+        if (cmbDocentePren != null) {
+            cmbDocentePren.setValue(docente);
+        }
+        if (mainController != null && docente != null) {
+            mainController.mostraToast("Docente " + docente.getCognome() + " selezionato nel modulo");
+        }
+    }
+
+    /**
+     * @brief Copia i dati di una prenotazione esistente nel modulo sinistro per velocizzarne la duplicazione.
      *
-     * @param picker controllo DatePicker da leggere
-     * @param nomeCampo nome descrittivo del campo utilizzato nei messaggi di errore
-     * @return oggetto LocalDate letto, oppure null se il controllo
-     * e' nullo o il campo e' vuoto
-     * @post Se la conversione ha successo, il valore del DatePicker
-     * viene sincronizzato con la data inserita.
-     * @post Se il testo e' vuoto, il valore del DatePicker viene azzerato.
-     * @throws IllegalArgumentException se il testo digitato non puo'
-     * essere interpretato dal convertitore delle date
+     * @param p prenotazione sorgente da usare come modello
+     */
+    private void compilaModuloDaPrenotazione(Prenotazione p) {
+        if (p == null) {
+            return;
+        }
+        if (cmbAulaPren != null) {
+            cmbAulaPren.setValue(p.getAula());
+        }
+        if (cmbDocentePren != null) {
+            cmbDocentePren.setValue(p.getDocente());
+        }
+        if (cmbTipoAttivita != null) {
+            cmbTipoAttivita.setValue(p.getTipoAttivita());
+        }
+        if (txtDenominazionePren != null && p.getDenominazione() != null) {
+            txtDenominazionePren.setText(p.getDenominazione());
+        }
+        if (txtOraInizio != null && p.getOraInizio() != null) {
+            txtOraInizio.setText(p.getOraInizio().toString());
+        }
+        if (txtOraFine != null && p.getOraFine() != null) {
+            txtOraFine.setText(p.getOraFine().toString());
+        }
+        aggiornaStatoDisponibilitaLive();
+        if (mainController != null) {
+            mainController.mostraToast("Dati copiati nel modulo di inserimento");
+        }
+    }
+
+    /**
+     * @brief Aggiorna i contatori delle righe visualizzate e il riepilogo delle ore nella toolbar.
+     *
+     * @param visualizzate elenco delle prenotazioni attualmente filtrate in tabella
+     */
+    private void aggiornaConteggioTabella(List<Prenotazione> visualizzate) {
+        int totale = visualizzate != null ? visualizzate.size() : 0;
+        if (lblConteggioTabella != null) {
+            lblConteggioTabella.setText(totale == 1 ? "1 risultato" : totale + " risultati");
+        }
+        if (lblRiepilogoOre != null) {
+            long minuti = 0L;
+            if (visualizzate != null) {
+                for (Prenotazione p : visualizzate) {
+                    if (p != null && p.getOraInizio() != null && p.getOraFine() != null) {
+                        long diff = ChronoUnit.MINUTES.between(p.getOraInizio(), p.getOraFine());
+                        if (diff > 0L) {
+                            minuti += diff;
+                        }
+                    }
+                }
+            }
+            lblRiepilogoOre.setText(String.format(Locale.ITALIAN, "%.1f h", minuti / 60.0));
+        }
+    }
+
+    /**
+     * @brief Collega i listener live su campo ricerca testuale e controlli del modulo prenotazione.
+     */
+    private void configuraRicercaERadarLive() {
+        if (txtCercaPrenotazione != null) {
+            txtCercaPrenotazione.textProperty().addListener((obs, o, n) -> applicaFiltriCombinati(false));
+        }
+        if (cmbAulaPren != null) {
+            cmbAulaPren.valueProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+        }
+        if (dpDataPren != null) {
+            dpDataPren.valueProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+            if (dpDataPren.getEditor() != null) {
+                dpDataPren.getEditor().textProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+            }
+        }
+        if (txtOraInizio != null) {
+            txtOraInizio.textProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+        }
+        if (txtOraFine != null) {
+            txtOraFine.textProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+        }
+        if (chkRicorrente != null) {
+            chkRicorrente.selectedProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+        }
+        if (dpFineRicorrenza != null) {
+            dpFineRicorrenza.valueProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+            if (dpFineRicorrenza.getEditor() != null) {
+                dpFineRicorrenza.getEditor().textProperty().addListener((obs, o, n) -> aggiornaStatoDisponibilitaLive());
+            }
+        }
+    }
+
+    /**
+     * @brief Verifica in tempo reale la disponibilità dello slot scelto nel modulo e aggiorna il banner di stato.
+     */
+    private void aggiornaStatoDisponibilitaLive() {
+        if (boxStatoSlot == null || lblStatoSlot == null) {
+            return;
+        }
+        Aula aula = cmbAulaPren != null ? cmbAulaPren.getValue() : null;
+        String testoInizio = (txtOraInizio != null && txtOraInizio.getText() != null) ? txtOraInizio.getText().trim() : "";
+        String testoFine = (txtOraFine != null && txtOraFine.getText() != null) ? txtOraFine.getText().trim() : "";
+
+        if (aula == null || testoInizio.isEmpty() || testoFine.isEmpty()) {
+            impostaBannerStatoSlot(STILE_SLOT_IDLE, "Compila aula, data e orario per verifica live");
+            return;
+        }
+
+        LocalDate data;
+        try {
+            data = leggiDataSilenziosa(dpDataPren);
+        } catch (DateTimeParseException ex) {
+            impostaBannerStatoSlot(STILE_SLOT_WARN, "Data non valida: usa il formato gg/mm/aaaa");
+            return;
+        }
+        if (data == null) {
+            impostaBannerStatoSlot(STILE_SLOT_IDLE, "Compila aula, data e orario per verifica live");
+            return;
+        }
+
+        LocalTime inizio;
+        LocalTime fine;
+        try {
+            inizio = LocalTime.parse(testoInizio);
+            fine = LocalTime.parse(testoFine);
+        } catch (DateTimeParseException ex) {
+            impostaBannerStatoSlot(STILE_SLOT_WARN, "Orario non valido: usa il formato HH:mm (es. 08:30)");
+            return;
+        }
+        if (!fine.isAfter(inizio)) {
+            impostaBannerStatoSlot(STILE_SLOT_WARN, "L'ora di fine deve essere successiva all'inizio");
+            return;
+        }
+        if (LocalDateTime.of(data, inizio).isBefore(LocalDateTime.now())) {
+            impostaBannerStatoSlot(STILE_SLOT_WARN, "Attenzione: data e ora risultano nel passato");
+            return;
+        }
+
+        boolean ricorrente = chkRicorrente != null && chkRicorrente.isSelected();
+        LocalDate fineRic = null;
+        if (ricorrente) {
+            try {
+                fineRic = leggiDataSilenziosa(dpFineRicorrenza);
+            } catch (DateTimeParseException ex) {
+                impostaBannerStatoSlot(STILE_SLOT_WARN, "Data fine ricorrenza non valida (gg/mm/aaaa)");
+                return;
+            }
+            if (fineRic == null) {
+                impostaBannerStatoSlot(STILE_SLOT_WARN, "Inserisci la data di fine ricorrenza");
+                return;
+            }
+            if (fineRic.isBefore(data)) {
+                impostaBannerStatoSlot(STILE_SLOT_WARN, "La fine ricorrenza precede la data iniziale");
+                return;
+            }
+        }
+
+        if (mainController == null || mainController.getGestore() == null) {
+            impostaBannerStatoSlot(STILE_SLOT_IDLE, "Verifica disponibilità in attesa dell'archivio");
+            return;
+        }
+
+        List<Prenotazione> esistenti = mainController.getGestore().filtraPrenotazioni(aula, null);
+        LocalDate dataLimite = ricorrente ? fineRic : data;
+        LocalDate corrente = data;
+        int settimane = 0;
+
+        while (!corrente.isAfter(dataLimite)) {
+            settimane++;
+            for (Prenotazione p : esistenti) {
+                if (p != null && corrente.equals(p.getData())
+                        && p.getOraInizio() != null && p.getOraFine() != null
+                        && inizio.isBefore(p.getOraFine()) && fine.isAfter(p.getOraInizio())) {
+                    String dettaglioData = ricorrente ? " il " + formattaData(corrente) : "";
+                    impostaBannerStatoSlot(
+                            STILE_SLOT_BUSY,
+                            "\u25CF Occupata" + dettaglioData + ": \u00AB" + p.getDenominazione()
+                            + "\u00BB (" + p.getOraInizio() + "-" + p.getOraFine() + ")"
+                    );
+                    return;
+                }
+            }
+            corrente = corrente.plusWeeks(1);
+        }
+
+        double oreSlot = ChronoUnit.MINUTES.between(inizio, fine) / 60.0;
+        String oreTesto = String.format(Locale.ITALIAN, "%.1f h", oreSlot);
+        if (ricorrente) {
+            impostaBannerStatoSlot(
+                    STILE_SLOT_FREE,
+                    "\u25CF Libera per tutte le " + settimane + " settimane (" + oreTesto + "/slot)"
+            );
+        } else {
+            impostaBannerStatoSlot(
+                    STILE_SLOT_FREE,
+                    "\u25CF Aula " + aula.getCodice() + " disponibile (" + oreTesto + ")"
+            );
+        }
+    }
+
+    /**
+     * @brief Aggiorna classe cromatica e testo del banner di disponibilità nel modulo.
+     *
+     * @param classeStato classe CSS di stato
+     * @param messaggio   messaggio descrittivo da mostrare
+     */
+    private void impostaBannerStatoSlot(String classeStato, String messaggio) {
+        boxStatoSlot.getStyleClass().removeAll(STILE_SLOT_IDLE, STILE_SLOT_FREE, STILE_SLOT_BUSY, STILE_SLOT_WARN);
+        boxStatoSlot.getStyleClass().add(classeStato);
+        lblStatoSlot.setText(messaggio);
+    }
+
+    /**
+     * @brief Legge la data corrente di un DatePicker senza alterare il valore durante la digitazione.
+     *
+     * @param picker controllo DatePicker da ispezionare
+     * @return data convertita oppure {@code null} se vuota
+     * @throws DateTimeParseException se il testo digitato non è completo o valido
+     */
+    private LocalDate leggiDataSilenziosa(DatePicker picker) {
+        if (picker == null) {
+            return null;
+        }
+        if (picker.getEditor() != null) {
+            String testo = picker.getEditor().getText();
+            if (testo == null || testo.trim().isEmpty()) {
+                return null;
+            }
+            return picker.getConverter().fromString(testo);
+        }
+        return picker.getValue();
+    }
+
+    /**
+     * @brief Imposta il filtro rapido attivo e aggiorna lo stile del controllo segmentato.
+     *
+     * @param filtro        nuovo filtro rapido da attivare
+     * @param applicaSubito {@code true} per aggiornare immediatamente la tabella
+     */
+    private void impostaFiltroRapido(FiltroRapido filtro, boolean applicaSubito) {
+        this.filtroRapidoCorrente = filtro;
+        aggiornaStilePulsanteSegmentato(btnQuickTutte, filtro == FiltroRapido.TUTTE);
+        aggiornaStilePulsanteSegmentato(btnQuickOggi, filtro == FiltroRapido.OGGI);
+        aggiornaStilePulsanteSegmentato(btnQuickRicorrenti, filtro == FiltroRapido.RICORRENTI);
+        if (applicaSubito) {
+            applicaFiltriCombinati(false);
+        }
+    }
+
+    /**
+     * @brief Applica o rimuove la classe CSS attiva su un pulsante del selettore segmentato.
+     *
+     * @param btn    pulsante da aggiornare
+     * @param attivo {@code true} se selezionato
+     */
+    private void aggiornaStilePulsanteSegmentato(Button btn, boolean attivo) {
+        if (btn == null) {
+            return;
+        }
+        btn.getStyleClass().remove(STILE_SEG_ATTIVO);
+        if (attivo) {
+            btn.getStyleClass().add(STILE_SEG_ATTIVO);
+        }
+    }
+
+    /**
+     * @brief Applica i criteri di aula, docente e filtro rapido corrente sull'archivio.
+     *
+     * @param mostraAvvisoSeVuoto {@code true} per mostrare un avviso informativo quando il filtro non produce risultati
+     */
+    private void applicaFiltriCombinati(boolean mostraAvvisoSeVuoto) {
+        if (mainController == null || !mainController.verificaGestoreDisponibile()) {
+            return;
+        }
+        List<Prenotazione> base = mainController.getGestore().filtraPrenotazioni(
+                cmbFiltroAula.getValue(),
+                cmbFiltroDocente.getValue()
+        );
+        List<Prenotazione> filtrate = applicaFiltriSecondari(base);
+        tabellaPrenotazioni.setItems(FXCollections.observableArrayList(filtrate));
+        tabellaPrenotazioni.refresh();
+        aggiornaConteggioTabella(filtrate);
+        if (mostraAvvisoSeVuoto && filtrate.isEmpty()) {
+            mainController.mostraInfo(
+                    "Filtro prenotazioni",
+                    "Non sono state trovate prenotazioni corrispondenti al filtro selezionato."
+            );
+        }
+    }
+
+    /**
+     * @brief Applica i filtri di ComboBox, selettore rapido e ricerca testuale a una lista già caricata.
+     *
+     * @param sorgente lista completa di prenotazioni
+     * @return lista filtrata secondo le impostazioni correnti della vista
+     */
+    private List<Prenotazione> filtraListaLocale(List<Prenotazione> sorgente) {
+        if (mainController != null && mainController.getGestore() != null
+                && (cmbFiltroAula.getValue() != null || cmbFiltroDocente.getValue() != null)) {
+            return applicaFiltriSecondari(mainController.getGestore().filtraPrenotazioni(
+                    cmbFiltroAula.getValue(),
+                    cmbFiltroDocente.getValue()
+            ));
+        }
+        return applicaFiltriSecondari(sorgente);
+    }
+
+    /**
+     * @brief Restringe l'elenco fornito in base al filtro rapido (Tutte, Oggi, Ricorrenti) e alla ricerca testuale live.
+     *
+     * @param lista lista di ingresso
+     * @return sottolista filtrata
+     */
+    private List<Prenotazione> applicaFiltriSecondari(List<Prenotazione> lista) {
+        if (lista == null) {
+            return new ArrayList<>();
+        }
+        String query = (txtCercaPrenotazione != null && txtCercaPrenotazione.getText() != null)
+                ? txtCercaPrenotazione.getText().trim().toLowerCase()
+                : "";
+        if (filtroRapidoCorrente == FiltroRapido.TUTTE && query.isEmpty()) {
+            return lista;
+        }
+
+        LocalDate oggi = LocalDate.now();
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : lista) {
+            if (p == null) {
+                continue;
+            }
+            if (filtroRapidoCorrente == FiltroRapido.OGGI && !oggi.equals(p.getData())) {
+                continue;
+            }
+            if (filtroRapidoCorrente == FiltroRapido.RICORRENTI && !p.isRicorrente()) {
+                continue;
+            }
+            if (!query.isEmpty() && !corrispondeRicerca(p, query)) {
+                continue;
+            }
+            risultato.add(p);
+        }
+        return risultato;
+    }
+
+    /**
+     * @brief Verifica se denominazione, aula, docente o tipologia contengono la chiave cercata.
+     *
+     * @param p     prenotazione da verificare
+     * @param query testo minuscolo cercato
+     * @return {@code true} se corrisponde
+     */
+    private boolean corrispondeRicerca(Prenotazione p, String query) {
+        if (p.getDenominazione() != null && p.getDenominazione().toLowerCase().contains(query)) {
+            return true;
+        }
+        if (p.getTipoAttivita() != null && p.getTipoAttivita().name().toLowerCase().contains(query)) {
+            return true;
+        }
+        if (p.getAula() != null) {
+            String cod = p.getAula().getCodice() != null ? p.getAula().getCodice().toLowerCase() : "";
+            String nom = p.getAula().getNome() != null ? p.getAula().getNome().toLowerCase() : "";
+            if (cod.contains(query) || nom.contains(query)) {
+                return true;
+            }
+        }
+        if (p.getDocente() != null) {
+            String full = (p.getDocente().getCognome() + " " + p.getDocente().getNome() + " " + p.getDocente().getEmail())
+                    .toLowerCase();
+            if (full.contains(query)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @brief Legge e converte la data inserita o selezionata in un controllo DatePicker.
+     *
+     * @param picker    controllo DatePicker da leggere
+     * @param nomeCampo nome descrittivo del campo per eventuali messaggi d'errore
+     * @return oggetto LocalDate letto, oppure null se vuoto
+     * @throws IllegalArgumentException se il testo digitato non rispetta il formato gg/mm/aaaa
      */
     private LocalDate leggiDataDaPicker(DatePicker picker, String nomeCampo) {
         if (picker == null) {
@@ -627,20 +963,7 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Gestisce la ricerca delle aule disponibili (RF3.0).
-     *
-     * @details Acquisisce la data e la fascia oraria dai campi della vista,
-     * delega la ricerca al GestorePrenotazioni e mostra i risultati
-     * in una finestra modale.
-     *
-     * @pre I componenti grafici necessari devono essere inizializzati.
-     * @post Se i dati sono validi e il gestore e' disponibile,
-     * viene mostrata la finestra contenente le aule disponibili.
-     * @note Se il controller principale o il gestore non sono disponibili,
-     * l'operazione non viene eseguita.
-     * @note Gli errori di validazione e di formato vengono comunicati
-     * all'operatore attraverso finestre di dialogo.
-     * @note La ricerca non modifica l'archivio delle prenotazioni.
+     * @brief Verifica e mostra in una finestra modale le aule libere per data e fascia oraria indicate.
      */
     @FXML
     private void handleCercaAuleDisponibili() {
@@ -669,26 +992,12 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Mostra una finestra modale contenente le aule disponibili.
+     * @brief Visualizza una finestra modale con la tabella delle aule disponibili e pulsante di selezione rapida.
      *
-     * @details Visualizza una tabella con le informazioni delle aule
-     * disponibili nella data e nella fascia oraria richieste.
-     * Consente di selezionare direttamente un'aula per la prenotazione.
-     *
-     * @param data data richiesta
+     * @param data   data richiesta
      * @param inizio ora di inizio richiesta
-     * @param fine ora di fine richiesta
+     * @param fine   ora di fine richiesta
      * @param libere elenco delle aule disponibili
-     * @pre data != null
-     * @pre inizio != null && fine != null
-     * @pre fine.isAfter(inizio)
-     * @pre libere != null
-     * @pre mainController != null
-     * @post La finestra viene visualizzata in modalita' applicativa.
-     * @post Se l'operatore seleziona un'aula, il ComboBox
-     * della nuova prenotazione viene aggiornato.
-     * @note La selezione non comporta la registrazione automatica
-     * di una prenotazione.
      */
     private void mostraFinestraAuleLibere(LocalDate data, LocalTime inizio, LocalTime fine, List<Aula> libere) {
         Stage modal = new Stage();
@@ -737,8 +1046,6 @@ public class PrenotazioniController implements Initializable {
         TableColumn<Aula, String> cUsa = new TableColumn<>("Azione");
         cUsa.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodice()));
         cUsa.setCellFactory(col -> new TableCell<Aula, String>() {
-
-            /** @brief Pulsante per selezionare l'aula associata alla riga. */
             private final Button btnScegli = new Button("Seleziona");
 
             {
@@ -752,21 +1059,13 @@ public class PrenotazioniController implements Initializable {
                 });
             }
 
-            /**
-             * @brief Aggiorna la visibilita' del pulsante di selezione.
-             *
-             * @param item valore associato alla cella
-             * @param empty indica se la cella e' vuota
-             * @post Il pulsante viene mostrato per le celle non vuote
-             * e rimosso dalle celle vuote.
-             */
             @Override
             protected void updateItem(String item, boolean empty) {
                 super.updateItem(item, empty);
                 if (empty) {
                     setGraphic(null);
                 } else {
-                    setAlignment(Pos.CENTER);
+                    setAlignment(Pos.CENTER_LEFT);
                     setGraphic(btnScegli);
                 }
             }
@@ -793,6 +1092,9 @@ public class PrenotazioniController implements Initializable {
         content.getStyleClass().add("section-pane");
 
         BorderPane root = new BorderPane();
+        if (mainController != null && mainController.isTemaScuro()) {
+            root.getStyleClass().add("theme-dark");
+        }
         root.setTop(header);
         root.setCenter(content);
 
@@ -806,22 +1108,7 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Gestisce l'inserimento di una nuova prenotazione.
-     *
-     * @details Acquisisce i dati inseriti dall'operatore e costruisce
-     * una prenotazione singola oppure una prenotazione con ricorrenza
-     * settimanale, delegandone la registrazione al GestorePrenotazioni.
-     *
-     * @pre I componenti grafici necessari devono essere inizializzati.
-     * @post Se la registrazione ha successo, la prenotazione o le
-     * relative occorrenze vengono aggiunte all'archivio.
-     * @post In caso di successo, il campo denominazione viene svuotato.
-     * @post In caso di successo, viene richiesto l'aggiornamento della vista
-     * e viene mostrato un messaggio informativo.
-     * @note La validazione dei vincoli applicativi e dei conflitti
-     * temporali e' delegata al modello e al servizio applicativo.
-     * @note Gli errori vengono comunicati all'operatore mediante dialoghi.
-     * @note L'operazione non comporta il salvataggio automatico su file.
+     * @brief Gestisce la registrazione di una nuova prenotazione singola o periodica settimanale.
      */
     @FXML
     private void handleAggiungiPrenotazione() {
@@ -879,20 +1166,7 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Gestisce l'eliminazione di una singola prenotazione (RF3.8).
-     *
-     * @details Recupera la prenotazione selezionata nella tabella,
-     * mostra un riepilogo dei suoi dati e richiede conferma
-     * prima di delegare la cancellazione al servizio applicativo.
-     *
-     * @pre La tabella delle prenotazioni deve essere inizializzata.
-     * @post Se l'operazione viene confermata e completata con successo,
-     * la prenotazione selezionata viene rimossa se presente nell'archivio.
-     * @post In caso di successo, viene richiesto l'aggiornamento della vista.
-     * @note In assenza di una selezione viene mostrato un messaggio di errore.
-     * @note Se l'operatore annulla la conferma, l'archivio rimane invariato.
-     * @note L'eliminazione di una singola occorrenza non comporta
-     * la cancellazione dell'intera serie ricorrente.
+     * @brief Gestisce l'eliminazione della singola prenotazione selezionata in tabella previa conferma.
      */
     @FXML
     private void handleEliminaPrenotazioneSingola() {
@@ -928,27 +1202,7 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Gestisce la cancellazione delle occorrenze future
-     * di una serie ricorrente (RF3.9, UC16).
-     *
-     * @details Verifica che la prenotazione selezionata appartenga
-     * a una serie ricorrente, acquisisce la data di partenza
-     * e individua le occorrenze future interessate.
-     *
-     * Prima della cancellazione viene mostrato un riepilogo
-     * delle occorrenze individuate e richiesta conferma all'operatore.
-     *
-     * @pre I componenti grafici necessari devono essere inizializzati.
-     * @post Se la cancellazione viene confermata e completata con successo,
-     * vengono rimosse le occorrenze future individuate dal servizio
-     * applicativo al momento dell'eliminazione.
-     * @post Le occorrenze non interessate dalla cancellazione
-     * rimangono registrate.
-     * @post In caso di successo, viene richiesto l'aggiornamento della vista.
-     * @note Se non esistono occorrenze future da eliminare,
-     * viene mostrato un messaggio informativo.
-     * @note In assenza di conferma non viene eseguita alcuna cancellazione.
-     * @note La verifica temporale e' delegata al GestorePrenotazioni.
+     * @brief Gestisce la cancellazione delle occorrenze future di una serie ricorrente a partire da una data selezionata.
      */
     @FXML
     private void handleEliminaSerieRicorrente() {
@@ -1017,57 +1271,87 @@ public class PrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Applica i filtri di ricerca delle prenotazioni (RF3.7).
-     *
-     * @details Acquisisce l'aula e il docente selezionati
-     * e delega il filtraggio al servizio applicativo.
-     *
-     * @pre I selettori e la tabella devono essere inizializzati.
-     * @post Se il gestore e' disponibile, la tabella mostra
-     * le prenotazioni corrispondenti ai filtri selezionati.
-     * @post Se non vengono trovate prenotazioni, viene mostrato
-     * un messaggio informativo.
-     * @note I criteri non selezionati non vengono applicati.
-     * @note L'archivio delle prenotazioni rimane invariato.
+     * @brief Attiva il filtro rapido su tutte le prenotazioni.
      */
     @FXML
-    private void handleFiltraPrenotazioni() {
-        if (mainController == null || !mainController.verificaGestoreDisponibile()) {
-            return;
-        }
-        List<Prenotazione> filtrate = mainController.getGestore().filtraPrenotazioni(
-                cmbFiltroAula.getValue(),
-                cmbFiltroDocente.getValue()
-        );
-        tabellaPrenotazioni.setItems(FXCollections.observableArrayList(filtrate));
-        tabellaPrenotazioni.refresh();
-        if (filtrate.isEmpty()) {
-            mainController.mostraInfo(
-                    "Filtro prenotazioni",
-                    "Non sono state trovate prenotazioni corrispondenti al filtro selezionato."
-            );
+    private void handleQuickFiltroTutte() {
+        impostaFiltroRapido(FiltroRapido.TUTTE, true);
+    }
+
+    /**
+     * @brief Attiva il filtro rapido sulle prenotazioni della data odierna.
+     */
+    @FXML
+    private void handleQuickFiltroOggi() {
+        impostaFiltroRapido(FiltroRapido.OGGI, true);
+    }
+
+    /**
+     * @brief Attiva il filtro rapido sulle sole prenotazioni appartenenti a serie ricorrenti.
+     */
+    @FXML
+    private void handleQuickFiltroRicorrenti() {
+        impostaFiltroRapido(FiltroRapido.RICORRENTI, true);
+    }
+
+    /**
+     * @brief Compila rapidamente la fascia oraria 08:30 - 10:30 nel modulo di inserimento.
+     */
+    @FXML
+    private void handlePresetMattina1() {
+        txtOraInizio.setText("08:30");
+        txtOraFine.setText("10:30");
+        if (mainController != null) {
+            mainController.mostraToast("Fascia 08:30 - 10:30 applicata");
         }
     }
 
     /**
-     * @brief Ripristina i filtri della tabella delle prenotazioni.
-     *
-     * @details Azzera i selettori relativi all'aula e al docente
-     * e richiede l'aggiornamento complessivo della vista.
-     *
-     * @pre I selettori dei filtri devono essere inizializzati.
-     * @post Il filtro relativo all'aula viene azzerato.
-     * @post Il filtro relativo al docente viene azzerato.
-     * @post Se il controller principale e' disponibile,
-     * viene richiesto l'aggiornamento complessivo della vista.
-     * @note L'archivio delle prenotazioni rimane invariato.
+     * @brief Compila rapidamente la fascia oraria 10:30 - 12:30 nel modulo di inserimento.
+     */
+    @FXML
+    private void handlePresetMattina2() {
+        txtOraInizio.setText("10:30");
+        txtOraFine.setText("12:30");
+        if (mainController != null) {
+            mainController.mostraToast("Fascia 10:30 - 12:30 applicata");
+        }
+    }
+
+    /**
+     * @brief Compila rapidamente la fascia oraria 14:30 - 16:30 nel modulo di inserimento.
+     */
+    @FXML
+    private void handlePresetPomeriggio() {
+        txtOraInizio.setText("14:30");
+        txtOraFine.setText("16:30");
+        if (mainController != null) {
+            mainController.mostraToast("Fascia 14:30 - 16:30 applicata");
+        }
+    }
+
+    /**
+     * @brief Filtra la tabella delle prenotazioni in base all'aula e/o al docente selezionati.
+     */
+    @FXML
+    private void handleFiltraPrenotazioni() {
+        applicaFiltriCombinati(true);
+    }
+
+    /**
+     * @brief Ripristina tutti i filtri mostrando tutte le prenotazioni registrate.
      */
     @FXML
     private void handleResetFiltroPrenotazioni() {
         cmbFiltroAula.setValue(null);
         cmbFiltroDocente.setValue(null);
+        if (txtCercaPrenotazione != null) {
+            txtCercaPrenotazione.clear();
+        }
+        impostaFiltroRapido(FiltroRapido.TUTTE, false);
         if (mainController != null) {
             mainController.aggiornaTutto();
+            mainController.mostraToast("Filtri ripristinati");
         }
     }
 }

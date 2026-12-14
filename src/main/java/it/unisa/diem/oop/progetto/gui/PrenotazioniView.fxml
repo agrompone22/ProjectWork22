@@ -24,10 +24,10 @@
         <Insets top="12.0" right="14.0" bottom="12.0" left="14.0"/>
     </padding>
 
-    <!-- Colonna sinistra: Nuova prenotazione -->
-    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="305.0" minWidth="260.0" styleClass="side-scroll">
+    <!-- Colonna sinistra: Nuova prenotazione con radar conflitti live -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="305.0" minWidth="270.0" styleClass="side-scroll">
         <content>
-            <VBox spacing="10.0" styleClass="booking-card">
+            <VBox spacing="7.0" styleClass="booking-card, booking-card-accent">
                 <VBox spacing="2.0">
                     <Label text="Nuova prenotazione" styleClass="card-heading"/>
                     <Label text="Inserisci i dati per prenotare un'aula" styleClass="card-kicker"/>
@@ -35,88 +35,158 @@
 
                 <Separator styleClass="neon-separator"/>
 
-                <VBox spacing="4.0">
+                <VBox spacing="3.0">
                     <Label text="Aula *" styleClass="field-label"/>
                     <ComboBox fx:id="cmbAulaPren" promptText="Seleziona aula" maxWidth="1.7976931348623157E308"/>
                 </VBox>
 
-                <VBox spacing="4.0">
+                <VBox spacing="3.0">
                     <Label text="Docente responsabile *" styleClass="field-label"/>
                     <ComboBox fx:id="cmbDocentePren" promptText="Seleziona docente" maxWidth="1.7976931348623157E308"/>
                 </VBox>
 
-                <VBox spacing="4.0">
-                    <Label text="Tipo di attività *" styleClass="field-label"/>
-                    <ComboBox fx:id="cmbTipoAttivita" promptText="Seleziona tipo" maxWidth="1.7976931348623157E308"/>
-                </VBox>
+                <HBox spacing="8.0">
+                    <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                        <Label text="Tipo di attività *" styleClass="field-label"/>
+                        <ComboBox fx:id="cmbTipoAttivita" promptText="Seleziona tipo" maxWidth="1.7976931348623157E308"/>
+                    </VBox>
+                    <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                        <Label text="Data (gg/mm/aaaa) *" styleClass="field-label"/>
+                        <DatePicker fx:id="dpDataPren" promptText="gg/mm/aaaa" maxWidth="1.7976931348623157E308"/>
+                    </VBox>
+                </HBox>
 
-                <VBox spacing="4.0">
+                <VBox spacing="3.0">
                     <Label text="Denominazione attività *" styleClass="field-label"/>
                     <TextField fx:id="txtDenominazionePren" promptText="Es. Ingegneria del Software"/>
                 </VBox>
 
-                <VBox spacing="4.0">
-                    <Label text="Data (gg/mm/aaaa) *" styleClass="field-label"/>
-                    <DatePicker fx:id="dpDataPren" promptText="gg/mm/aaaa" maxWidth="1.7976931348623157E308"/>
+                <VBox spacing="5.0">
+                    <HBox spacing="8.0">
+                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                            <Label text="Ora inizio *" styleClass="field-label"/>
+                            <TextField fx:id="txtOraInizio" promptText="08:30"/>
+                        </VBox>
+                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                            <Label text="Ora fine *" styleClass="field-label"/>
+                            <TextField fx:id="txtOraFine" promptText="10:30"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="5.0" alignment="CENTER_LEFT">
+                        <Button text="08:30-10:30" onAction="#handlePresetMattina1" HBox.hgrow="ALWAYS"
+                                maxWidth="1.7976931348623157E308" styleClass="preset-chip"/>
+                        <Button text="10:30-12:30" onAction="#handlePresetMattina2" HBox.hgrow="ALWAYS"
+                                maxWidth="1.7976931348623157E308" styleClass="preset-chip"/>
+                        <Button text="14:30-16:30" onAction="#handlePresetPomeriggio" HBox.hgrow="ALWAYS"
+                                maxWidth="1.7976931348623157E308" styleClass="preset-chip"/>
+                    </HBox>
+                    <HBox fx:id="boxStatoSlot" spacing="6.0" alignment="CENTER_LEFT"
+                          styleClass="slot-status-box, slot-status-idle">
+                        <Label fx:id="lblStatoSlot" text="Compila aula, data e orario per verifica live"
+                               wrapText="true" styleClass="slot-status-text" HBox.hgrow="ALWAYS"/>
+                    </HBox>
                 </VBox>
 
-                <HBox spacing="8.0">
-                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                        <Label text="Ora inizio *" styleClass="field-label"/>
-                        <TextField fx:id="txtOraInizio" promptText="08:30"/>
-                    </VBox>
-                    <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                        <Label text="Ora fine *" styleClass="field-label"/>
-                        <TextField fx:id="txtOraFine" promptText="10:30"/>
-                    </VBox>
-                </HBox>
-
-                <VBox spacing="6.0" styleClass="recurrence-box">
+                <VBox spacing="5.0" styleClass="recurrence-box">
                     <CheckBox fx:id="chkRicorrente" text="Ripeti ogni settimana"/>
-                    <Label text="Data fine ricorrenza (gg/mm/aaaa)" styleClass="micro-label"/>
-                    <DatePicker fx:id="dpFineRicorrenza" promptText="gg/mm/aaaa" maxWidth="1.7976931348623157E308"/>
+                    <VBox fx:id="boxDataFineRicorrenza" spacing="3.0" visible="false" managed="false">
+                        <Label text="Data fine ricorrenza (gg/mm/aaaa)" styleClass="micro-label"/>
+                        <DatePicker fx:id="dpFineRicorrenza" promptText="gg/mm/aaaa" maxWidth="1.7976931348623157E308"/>
+                    </VBox>
                 </VBox>
 
-                <VBox spacing="8.0">
+                <VBox spacing="7.0">
                     <Button text="Cerca aule libere" onAction="#handleCercaAuleDisponibili"
-                            maxWidth="1.7976931348623157E308" styleClass="btn-cyan-outline"/>
+                            maxWidth="1.7976931348623157E308" graphicTextGap="6.0" styleClass="btn-cyan-outline">
+                        <graphic>
+                            <Region minWidth="12.0" prefWidth="12.0" maxWidth="12.0"
+                                    minHeight="12.0" prefHeight="12.0" maxHeight="12.0"
+                                    styleClass="svg-icon, icon-on-secondary, icon-search"/>
+                        </graphic>
+                    </Button>
                     <Button text="Inserisci prenotazione" onAction="#handleAggiungiPrenotazione"
-                            maxWidth="1.7976931348623157E308" styleClass="btn-neon-cta"/>
+                            maxWidth="1.7976931348623157E308" graphicTextGap="6.0" styleClass="btn-neon-cta">
+                        <graphic>
+                            <Region minWidth="12.0" prefWidth="12.0" maxWidth="12.0"
+                                    minHeight="12.0" prefHeight="12.0" maxHeight="12.0"
+                                    styleClass="svg-icon, icon-on-primary, icon-plus"/>
+                        </graphic>
+                    </Button>
                 </VBox>
             </VBox>
         </content>
     </ScrollPane>
 
-    <!-- Colonna destra: Elenco prenotazioni, filtri e cancellazioni -->
+    <!-- Colonna destra: Filtri rapidi + ricerca live + SRS, tabella prenotazioni e comandi eliminazione -->
     <VBox spacing="10.0" HBox.hgrow="ALWAYS">
 
-        <FlowPane hgap="8.0" vgap="8.0" alignment="CENTER_LEFT" styleClass="toolbar-card">
-            <Label text="Filtra per:" styleClass="section-label"/>
-            <ComboBox fx:id="cmbFiltroAula" promptText="Tutte le aule" prefWidth="175.0"/>
-            <ComboBox fx:id="cmbFiltroDocente" promptText="Tutti i docenti" prefWidth="215.0"/>
-            <Button text="Filtra" onAction="#handleFiltraPrenotazioni" styleClass="btn-secondary"/>
-            <Button text="Mostra tutte" onAction="#handleResetFiltroPrenotazioni" styleClass="btn-ghost"/>
-        </FlowPane>
+        <VBox spacing="7.0" styleClass="toolbar-card">
+            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                <HBox spacing="2.0" alignment="CENTER_LEFT" minWidth="-Infinity" styleClass="segmented-group">
+                    <Button fx:id="btnQuickTutte" text="Tutte" minWidth="-Infinity"
+                            onAction="#handleQuickFiltroTutte" styleClass="seg-btn, seg-btn-active"/>
+                    <Button fx:id="btnQuickOggi" text="Oggi" minWidth="-Infinity"
+                            onAction="#handleQuickFiltroOggi" styleClass="seg-btn"/>
+                    <Button fx:id="btnQuickRicorrenti" text="Ricorrenti" minWidth="-Infinity"
+                            onAction="#handleQuickFiltroRicorrenti" styleClass="seg-btn"/>
+                </HBox>
+                <TextField fx:id="txtCercaPrenotazione" promptText="Cerca attività, aula o docente..."
+                           HBox.hgrow="ALWAYS" maxWidth="280.0" minWidth="130.0"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblRiepilogoOre" text="0,0 h" minWidth="-Infinity" styleClass="hours-pill"/>
+                <Label fx:id="lblConteggioTabella" text="0 risultati" minWidth="-Infinity" styleClass="results-counter"/>
+            </HBox>
+
+            <FlowPane hgap="8.0" vgap="6.0" alignment="CENTER_LEFT">
+                <Label text="Filtra per:" minWidth="-Infinity" styleClass="section-label"/>
+                <ComboBox fx:id="cmbFiltroAula" promptText="Tutte le aule" prefWidth="155.0"/>
+                <ComboBox fx:id="cmbFiltroDocente" promptText="Tutti i docenti" prefWidth="190.0"/>
+                <Button text="Filtra" minWidth="-Infinity" onAction="#handleFiltraPrenotazioni" styleClass="btn-secondary"/>
+                <Button text="Mostra tutte" minWidth="-Infinity" onAction="#handleResetFiltroPrenotazioni" styleClass="btn-ghost"/>
+            </FlowPane>
+        </VBox>
 
         <TableView fx:id="tabellaPrenotazioni" VBox.vgrow="ALWAYS">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
             <columns>
-                <TableColumn fx:id="colDataPren" text="Data" minWidth="95.0" prefWidth="110.0"/>
-                <TableColumn fx:id="colOraPren" text="Orario" minWidth="105.0" prefWidth="120.0"/>
-                <TableColumn fx:id="colAulaPren" text="Aula" minWidth="75.0" prefWidth="90.0"/>
-                <TableColumn fx:id="colTipoPren" text="Tipo" minWidth="95.0" prefWidth="110.0"/>
-                <TableColumn fx:id="colDenomPren" text="Denominazione" minWidth="135.0" prefWidth="195.0"/>
-                <TableColumn fx:id="colDocentePren" text="Docente" minWidth="140.0" prefWidth="195.0"/>
-                <TableColumn fx:id="colRicPren" text="Fine ricorrenza" minWidth="100.0" prefWidth="118.0"/>
+                <TableColumn fx:id="colDataPren" text="Data" minWidth="88.0" prefWidth="96.0"/>
+                <TableColumn fx:id="colOraPren" text="Orario" minWidth="102.0" prefWidth="110.0"/>
+                <TableColumn fx:id="colAulaPren" text="Aula" minWidth="64.0" prefWidth="74.0"/>
+                <TableColumn fx:id="colTipoPren" text="Tipo" minWidth="92.0" prefWidth="98.0"/>
+                <TableColumn fx:id="colDenomPren" text="Denominazione" minWidth="110.0" prefWidth="155.0"/>
+                <TableColumn fx:id="colDocentePren" text="Docente" minWidth="120.0" prefWidth="160.0"/>
+                <TableColumn fx:id="colRicPren" text="Fine ricorrenza" minWidth="112.0" prefWidth="118.0"/>
             </columns>
         </TableView>
 
-        <FlowPane hgap="10.0" vgap="8.0" alignment="CENTER_LEFT" styleClass="toolbar-card">
-            <Label fx:id="lblSelezionePren" text="Nessuna prenotazione selezionata" styleClass="selection-status"/>
-            <Region prefWidth="8.0"/>
-            <Button text="Elimina selezionata" onAction="#handleEliminaPrenotazioneSingola" styleClass="btn-danger"/>
-            <Label text="Cancella serie futura dal:" styleClass="section-label"/>
-            <DatePicker fx:id="dpDataEliminaSerie" promptText="gg/mm/aaaa" prefWidth="135.0"/>
-            <Button text="Elimina serie futura" onAction="#handleEliminaSerieRicorrente" styleClass="btn-danger"/>
-        </FlowPane>
+        <VBox spacing="7.0" styleClass="action-dock">
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Label fx:id="lblSelezionePren" text="Nessuna prenotazione selezionata" styleClass="selection-status"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Elimina selezionata" minWidth="-Infinity" onAction="#handleEliminaPrenotazioneSingola"
+                        graphicTextGap="6.0" styleClass="btn-danger">
+                    <graphic>
+                        <Region minWidth="12.0" prefWidth="12.0" maxWidth="12.0"
+                                minHeight="12.0" prefHeight="12.0" maxHeight="12.0"
+                                styleClass="svg-icon, icon-on-danger, icon-trash"/>
+                    </graphic>
+                </Button>
+            </HBox>
+            <HBox spacing="8.0" alignment="CENTER_LEFT">
+                <Label text="Cancella serie futura dal:" minWidth="-Infinity" styleClass="section-label"/>
+                <DatePicker fx:id="dpDataEliminaSerie" promptText="gg/mm/aaaa" prefWidth="132.0"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Elimina serie futura" minWidth="-Infinity" onAction="#handleEliminaSerieRicorrente"
+                        graphicTextGap="6.0" styleClass="btn-danger">
+                    <graphic>
+                        <Region minWidth="12.0" prefWidth="12.0" maxWidth="12.0"
+                                minHeight="12.0" prefHeight="12.0" maxHeight="12.0"
+                                styleClass="svg-icon, icon-on-danger, icon-trash"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
     </VBox>
 </HBox>
